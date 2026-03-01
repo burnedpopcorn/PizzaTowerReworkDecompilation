@@ -1,0 +1,11 @@
+{
+  "resourceType": "GMScript",
+  "resourceVersion": "1.0",
+  "name": "scr_pizzafaceboss_states",
+  "isDnD": false,
+  "isCompatibility": false,
+  "parent": {
+    "name": "Pizzahead States",
+    "path": "folders/Scripts/Boss/Pizzahead States.yy",
+  },
+}

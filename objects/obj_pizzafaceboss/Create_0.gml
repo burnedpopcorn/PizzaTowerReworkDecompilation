@@ -1,0 +1,97 @@
+event_inherited();
+player_hurtstates[? UnknownEnum.Value_42] = 30;
+player_hurtstates[? UnknownEnum.Value_41] = 50;
+player_hurtstates[? UnknownEnum.Value_104] = 20;
+player_hurtstates[? UnknownEnum.Value_121] = 30;
+player_hurtstates[? UnknownEnum.Value_47] = 60;
+boss_hurtstates[? UnknownEnum.Value_240] = 60;
+boss_hurtstates[? UnknownEnum.Value_241] = 50;
+boss_hurtstates[? UnknownEnum.Value_242] = 50;
+boss_hurtstates[? UnknownEnum.Value_244] = 50;
+boss_hurtstates[? UnknownEnum.Value_245] = 50;
+hitlist = ds_list_create();
+image_speed = 0.35;
+max_hp = 3600;
+hp = max_hp;
+shot = 0;
+phase = 0;
+has_attacked = 0;
+floatdir = 1;
+attackbuffermax = 180;
+attackbuffer = attackbuffermax;
+phase1attacks = [UnknownEnum.Value_222, UnknownEnum.Value_224, UnknownEnum.Value_223, UnknownEnum.Value_225];
+lostattacks = array_length(phase1attacks);
+parrycount = 0;
+transitionstate = 0;
+bombtimer = 0;
+hasbomb = 0;
+bombgrabID = -4;
+knightbuffer = 0;
+spawnpool = [obj_forknight, obj_cheeseslime];
+hitplayer = 0;
+
+function player_hurt(arg0, arg1)
+{
+    var _prevstate = state;
+    
+    if (phase < 2)
+    {
+        SUPER_player_hurt(arg0, arg1);
+    }
+    else if ((arg1.state != states.backbreaker || arg1.parry_inst == -4) && arg1.state != states.Parry && ds_list_find_index(hitlist, arg1) == -1)
+    {
+        ds_list_add(hitlist, arg1);
+        SUPER_player_hurt(arg0, arg1);
+        state = _prevstate;
+        hitplayer = 1;
+    }
+}
+
+function boss_hurt(arg0, arg1)
+{
+    if (phase == 0)
+    {
+        SUPER_boss_hurt(arg0, arg1);
+    }
+    else
+    {
+        var _removehp = 1;
+        
+        with (arg1)
+        {
+            if (state != states.lungeattack && state != states.knightpep)
+            {
+                scr_pummel();
+            }
+            else if (state == states.knightpep && vsp > 0 && y < (other.y - 30))
+            {
+                sprite_index = spr_knightpep_doublejump;
+                image_index = 0;
+                vsp = -11;
+                movespeed = 6;
+            }
+            else if (state != states.lungeattack && state != states.Parry)
+            {
+                _removehp = 0;
+            }
+            
+            if (state == states.lungeattack)
+                movespeed = 4;
+        }
+        
+        if (_removehp)
+        {
+            hp -= arg0;
+            scr_soundeffect(sfx_killingblow);
+        }
+    }
+}
+
+function boss_hurt_noplayer(arg0)
+{
+    if (inv_timer <= 0)
+    {
+        hp -= arg0;
+        inv_timer = 10;
+    }
+}
