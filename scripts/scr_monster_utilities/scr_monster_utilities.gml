@@ -52,8 +52,8 @@ function scr_puppet_appear(arg0)
     
     x = arg0.x + (abs(_xdir) * arg0.xscale);
     y = arg0.y;
-    state = UnknownEnum.Value_216;
-    substate = UnknownEnum.Value_135;
+    state = states.robotintro;
+    substate = states.fall;
     
     while (place_meeting(x, y, obj_solid))
     {
@@ -115,7 +115,7 @@ function scr_monsterinvestigate(arg0, arg1, arg2)
             }
             else
             {
-                state = UnknownEnum.Value_215;
+                state = states.robotidle;
                 image_xscale *= -1;
                 instance_create(x, y, obj_patroller);
             }
@@ -124,7 +124,7 @@ function scr_monsterinvestigate(arg0, arg1, arg2)
     }
     
     if (scr_monster_detect(300, room_height, targetplayer))
-        state = UnknownEnum.Value_216;
+        state = states.robotintro;
 }
 
 function scr_monster_detect_audio()
@@ -133,7 +133,7 @@ function scr_monster_detect_audio()
     {
         if (!point_in_camera(x, y, view_camera[0]))
         {
-            state = UnknownEnum.Value_217;
+            state = states.robotroaming;
             investigatestate = 0;
         }
         else
@@ -142,13 +142,13 @@ function scr_monster_detect_audio()
             
             if (object_index == obj_blobmonster)
             {
-                state = UnknownEnum.Value_135;
+                state = states.fall;
                 gravdir *= -1;
                 chase = 0;
             }
             else
             {
-                state = UnknownEnum.Value_216;
+                state = states.robotintro;
             }
         }
     }

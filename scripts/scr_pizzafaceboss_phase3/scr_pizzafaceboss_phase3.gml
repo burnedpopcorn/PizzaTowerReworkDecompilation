@@ -11,11 +11,11 @@ function boss_pizzahead_phase3normal()
     else
     {
         attackbuffer = 30;
-        state = UnknownEnum.Value_243;
+        state = states.pizzahead_bigkick;
         
         switch (state)
         {
-            case UnknownEnum.Value_239:
+            case states.pizzahead_spinningrun:
                 sprite_index = spr_pizzahead_dash;
                 
                 if (x != targetplayer.x)
@@ -23,7 +23,7 @@ function boss_pizzahead_phase3normal()
                 
                 break;
             
-            case UnknownEnum.Value_243:
+            case states.pizzahead_bigkick:
                 if (x != targetplayer.x)
                     image_xscale = sign(targetplayer.x - x);
                 
@@ -51,21 +51,21 @@ function boss_pizzahead_spinningrun()
     
     if (abs(x - targetplayer.x) < 200)
     {
-        state = choose(UnknownEnum.Value_240, UnknownEnum.Value_242, UnknownEnum.Value_244);
+        state = choose(states.pizzahead_spinningkick, states.pizzahead_groundpunch, states.pizzahead_slamhead);
         ds_list_clear(hitlist);
         
         switch (state)
         {
-            case UnknownEnum.Value_240:
+            case states.pizzahead_spinningkick:
                 kickbuffer = 20;
                 sprite_index = spr_pizzahead_spinningkick;
                 break;
             
-            case UnknownEnum.Value_242:
+            case states.pizzahead_groundpunch:
                 sprite_index = spr_pizzahead_groundpunch;
                 break;
             
-            case UnknownEnum.Value_244:
+            case states.pizzahead_slamhead:
                 sprite_index = spr_pizzahead_headslam;
                 slambuffer = 30;
                 break;
@@ -91,7 +91,7 @@ function boss_pizzahead_spinningkick()
         if (!hitplayer && irandom(100) > 50)
         {
             hsp = image_xscale * 10;
-            state = UnknownEnum.Value_241;
+            state = states.pizzahead_spinningpunch;
             kickbuffer = 20;
             sprite_index = spr_pizzahead_spinningpunch;
         }
@@ -161,7 +161,7 @@ function boss_pizzahead_slamhead()
         if (!hitplayer)
         {
             hsp = image_xscale * 10;
-            state = UnknownEnum.Value_245;
+            state = states.pizzahead_slamhead2;
             sprite_index = spr_pizzahead_headslam2;
         }
     }

@@ -2,7 +2,7 @@ event_inherited();
 spr_dead = spr_hillbilly_dead;
 monsterid = 3;
 use_hallway = 1;
-state = UnknownEnum.Value_215;
+state = states.robotidle;
 hsp = 0;
 vsp = 0;
 grav = 0.5;

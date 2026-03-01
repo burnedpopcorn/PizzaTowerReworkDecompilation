@@ -17,7 +17,7 @@ switch (state)
             var old_substate = substate;
             
             while (substate == old_substate)
-                substate = choose(states.walk, states.idle, states.turn, states.Throw);
+                substate = choose(states.walk, states.idle, states.turn, states.pizzagoblinthrow);
             
             if (substate == states.walk)
             {
@@ -65,8 +65,8 @@ switch (state)
                 
                 break;
             
-            case states.Throw:
-                state = states.Throw;
+            case states.pizzagoblinthrow:
+                state = states.pizzagoblinthrow;
                 substate_buffer = 0;
                 image_index = 0;
                 sprite_index = spr_pizzaslug_cough;
@@ -95,7 +95,7 @@ switch (state)
         scr_enemy_stun();
         break;
     
-    case states.Throw:
+    case states.pizzagoblinthrow:
         scr_pizzagoblin_throw();
         break;
     

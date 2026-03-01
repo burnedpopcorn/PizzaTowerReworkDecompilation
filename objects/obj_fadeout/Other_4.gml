@@ -29,7 +29,7 @@ if (obj_player.state == states.taxi)
     }
 }
 
-if (obj_player.state == UnknownEnum.Value_152)
+if (obj_player.state == states.policetaxi)
 {
     with (obj_player)
     {

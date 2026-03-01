@@ -87,9 +87,9 @@ function Wave(arg0, arg1, arg2, arg3)
     return arg0 + a4 + (sin((((current_time * 0.001) + (arg2 * arg3)) / arg2) * (2 * pi)) * a4);
 }
 
-function distance_to_pos(arg0, arg1, arg2, arg3, arg4, arg5)
+function distance_to_pos(_x1, _y1, _x2, _y2, _distX, _distY)
 {
-    return abs(arg0 - arg2) <= arg4 && abs(arg1 - arg3) <= arg5;
+    return abs(_x1 - _x2) <= _distX && abs(_y1 - _y2) <= _distY;
 }
 
 function distance_between_points(arg0, arg1, arg2, arg3)

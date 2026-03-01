@@ -56,7 +56,7 @@ switch (state)
         scr_enemy_stun();
         break;
     
-    case states.Throw:
+    case states.pizzagoblinthrow:
         scr_pizzagoblin_throw();
         break;
     
@@ -100,7 +100,7 @@ var targetplayer = global.coop ? instance_nearest(x, y, obj_player) : obj_player
 if (bombreset > 0)
     bombreset--;
 
-if (x != targetplayer.x && state != states.Throw && bombreset == 0 && grounded)
+if (x != targetplayer.x && state != states.pizzagoblinthrow && bombreset == 0 && grounded)
 {
     if ((targetplayer.x > (x - 400) && targetplayer.x < (x + 400)) && (y <= (targetplayer.y + 20) && y >= (targetplayer.y - 20)))
     {
@@ -109,7 +109,7 @@ if (x != targetplayer.x && state != states.Throw && bombreset == 0 && grounded)
             sprite_index = spr_ufogrounded_shoot;
             image_index = 0;
             image_xscale = -sign(x - targetplayer.x);
-            state = states.Throw;
+            state = states.pizzagoblinthrow;
         }
     }
 }

@@ -5,7 +5,7 @@ col_max = 20;
 
 function player_hurt(arg0, arg1)
 {
-    if (!collisioned && arg1.state != UnknownEnum.Value_145)
+    if (!collisioned && arg1.state != states.arenaround)
     {
         var _prevstate = arg1.state;
         col_buffer = col_max;

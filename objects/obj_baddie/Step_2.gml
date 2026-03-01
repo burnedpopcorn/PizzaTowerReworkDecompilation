@@ -23,7 +23,7 @@ if (sprite_index == walkspr && hsp != 0 && floor(image_index) == (image_number -
 
 if (state == states.walk)
     image_speed = 0.35 + (global.baddiespeed * 0.05);
-else if (state != UnknownEnum.Value_128)
+else if (state != states.charge)
     image_speed = 0.35;
 
 if (dodgebuffer > 0)
@@ -35,7 +35,7 @@ with (instance_nearest(x, y, obj_player))
     {
         other.stunned = 0;
         
-        if (other.state != states.Throw && !other.provoked && other.bombreset > 0)
+        if (other.state != states.pizzagoblinthrow && !other.provoked && other.bombreset > 0)
         {
             other.bombreset = 0;
             other.provoked = 1;
@@ -43,7 +43,7 @@ with (instance_nearest(x, y, obj_player))
         
         other.scaredbuffer = 0;
     }
-    else if (other.state != states.Throw)
+    else if (other.state != states.pizzagoblinthrow)
     {
         other.provoked = 0;
     }

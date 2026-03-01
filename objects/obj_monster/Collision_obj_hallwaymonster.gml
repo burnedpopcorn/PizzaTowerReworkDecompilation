@@ -1,4 +1,4 @@
-if (state != UnknownEnum.Value_216 && state != UnknownEnum.Value_218 && state != UnknownEnum.Value_217 && !hallway && use_hallway && image_xscale == sign(other.image_xscale))
+if (state != states.robotintro && state != states.robotchase && state != states.robotroaming && !hallway && use_hallway && image_xscale == sign(other.image_xscale))
 {
     var _destroy = 0;
     

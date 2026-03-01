@@ -7,7 +7,7 @@ switch (state)
         scr_enemy_idle();
         break;
     
-    case UnknownEnum.Value_128:
+    case states.charge:
         scr_enemy_charge();
         break;
     
@@ -31,7 +31,7 @@ switch (state)
         scr_enemy_stun();
         break;
     
-    case states.Throw:
+    case states.pizzagoblinthrow:
         scr_pizzagoblin_throw();
         break;
     
@@ -72,13 +72,13 @@ if (ragebuffer > 0)
 
 if ((player.x > (x - 200) && player.x < (x + 200)) && (player.y <= (y + 400) && player.y >= (y - 60)))
 {
-    if (x != player.x && state != states.Throw && bombreset == 0)
+    if (x != player.x && state != states.pizzagoblinthrow && bombreset == 0)
     {
         if (state == states.walk || state == states.idle)
         {
             sprite_index = spr_ufolive_shoot;
             image_index = 0;
-            state = states.Throw;
+            state = states.pizzagoblinthrow;
         }
     }
 }
@@ -86,7 +86,7 @@ if ((player.x > (x - 200) && player.x < (x + 200)) && (player.y <= (y + 400) && 
 if (flash == 1 && alarm[2] <= 0)
     alarm[2] = 0.15 * room_speed;
 
-if (state == states.Throw || state == states.rage)
+if (state == states.pizzagoblinthrow || state == states.rage)
 {
     hsp = 0;
     vsp = 0;

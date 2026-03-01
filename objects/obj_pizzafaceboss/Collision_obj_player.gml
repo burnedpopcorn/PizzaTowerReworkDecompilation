@@ -1,6 +1,6 @@
 if (phase == 0 && attacking)
 {
-    if (state == UnknownEnum.Value_226)
+    if (state == states.pizzaface_ram)
     {
         if (other.state == states.backbreaker && other.parry_inst != -4)
         {
@@ -52,15 +52,15 @@ if (phase == 0 && attacking)
                         
                         switch (choseattack)
                         {
-                            case UnknownEnum.Value_223:
+                            case states.pizzaface_mouth:
                                 sprite_index = spr_pizzafaceword;
                                 break;
                             
-                            case UnknownEnum.Value_224:
+                            case states.pizzaface_eyes:
                                 sprite_index = spr_sausageman_idle;
                                 break;
                             
-                            case UnknownEnum.Value_225:
+                            case states.pizzaface_nose:
                                 sprite_index = spr_shroomcollect;
                                 break;
                         }

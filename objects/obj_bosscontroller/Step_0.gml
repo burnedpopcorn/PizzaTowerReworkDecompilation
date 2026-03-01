@@ -76,7 +76,7 @@ switch (state)
         }
         else if (use_countdown)
         {
-            state = UnknownEnum.Value_145;
+            state = states.arenaround;
         }
         else
         {
@@ -94,7 +94,7 @@ switch (state)
         
         break;
     
-    case UnknownEnum.Value_145:
+    case states.arenaround:
         if (timer_buffer > 0)
         {
             timer_buffer--;
@@ -136,9 +136,9 @@ switch (state)
                     y = hitY;
                 }
                 
-                if (colliding && state != UnknownEnum.Value_180 && state != UnknownEnum.Value_181)
+                if (colliding && state != states.boss_cardboard && state != states.boss_cardboardend)
                 {
-                    state = UnknownEnum.Value_145;
+                    state = states.arenaround;
                     attack_cooldown = attack_max[phase - 1];
                 }
             }

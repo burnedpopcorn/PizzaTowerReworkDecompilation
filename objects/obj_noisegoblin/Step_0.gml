@@ -7,7 +7,7 @@ switch (state)
         scr_enemy_idle();
         break;
     
-    case UnknownEnum.Value_128:
+    case states.charge:
         scr_enemy_charge();
         break;
     
@@ -31,7 +31,7 @@ switch (state)
         scr_enemy_stun();
         break;
     
-    case states.Throw:
+    case states.pizzagoblinthrow:
         scr_pizzagoblin_throw();
         break;
     
@@ -70,7 +70,7 @@ targetplayer = global.coop ? instance_nearest(x, y, obj_player) : obj_player1;
 if (sprite_index == spr_archergoblin_shoot)
     image_xscale = -sign(x - targetplayer.x);
 
-if (x != targetplayer.x && targetplayer.state != states.bombpep && state != states.Throw && bombreset == 0 && grounded)
+if (x != targetplayer.x && targetplayer.state != states.bombpep && state != states.pizzagoblinthrow && bombreset == 0 && grounded)
 {
     if ((targetplayer.x > (x - 200) && targetplayer.x < (x + 200)) && (y <= (targetplayer.y + 200) && y >= (targetplayer.y - 200)))
     {
@@ -79,14 +79,14 @@ if (x != targetplayer.x && targetplayer.state != states.bombpep && state != stat
             sprite_index = spr_archergoblin_shoot;
             image_index = 0;
             image_xscale = -sign(x - targetplayer.x);
-            state = states.Throw;
+            state = states.pizzagoblinthrow;
         }
     }
 }
 
 if (instance_exists(obj_player2))
 {
-    if (x != obj_player2.x && obj_player2.state != states.bombpep && state != states.Throw && bombreset == 0 && grounded)
+    if (x != obj_player2.x && obj_player2.state != states.bombpep && state != states.pizzagoblinthrow && bombreset == 0 && grounded)
     {
         if ((obj_player2.x > (x - 200) && obj_player2.x < (x + 200)) && (y <= (obj_player2.y + 200) && y >= (obj_player2.y - 200)))
         {
@@ -95,7 +95,7 @@ if (instance_exists(obj_player2))
                 sprite_index = spr_archergoblin_shoot;
                 image_index = 0;
                 image_xscale = -sign(x - obj_player2.x);
-                state = states.Throw;
+                state = states.pizzagoblinthrow;
             }
         }
     }

@@ -1,11 +1,11 @@
-if (state == UnknownEnum.Value_219)
+if (state == states.flushidle)
 {
-    state = UnknownEnum.Value_220;
+    state = states.flushtransition;
     var _found = 0;
     
     with (obj_flush)
     {
-        if (state == UnknownEnum.Value_219 && trigger == other.trigger)
+        if (state == states.flushidle && trigger == other.trigger)
             _found = 1;
     }
     

@@ -7,7 +7,7 @@ switch (state)
         scr_enemy_idle();
         break;
     
-    case UnknownEnum.Value_128:
+    case states.charge:
         scr_enemy_charge();
         break;
     
@@ -31,7 +31,7 @@ switch (state)
         scr_enemy_stun();
         break;
     
-    case states.Throw:
+    case states.pizzagoblinthrow:
         scr_pizzagoblin_throw();
         break;
     
@@ -75,7 +75,7 @@ if (bombreset > 0)
 
 var targetplayer = global.coop ? instance_nearest(x, y, obj_player) : obj_player1;
 
-if (x != targetplayer.x && state != states.Throw && obj_player.state != states.tumble && bombreset <= 0 && grounded)
+if (x != targetplayer.x && state != states.pizzagoblinthrow && obj_player.state != states.tumble && bombreset <= 0 && grounded)
 {
     if ((targetplayer.x > (x - 80) && targetplayer.x < (x + 80)) && (y <= (targetplayer.y + 100) && y >= (targetplayer.y - 100)))
     {
@@ -84,12 +84,12 @@ if (x != targetplayer.x && state != states.Throw && obj_player.state != states.t
             image_index = 0;
             sprite_index = spr_pepgoblin_kick;
             image_xscale = -sign(x - targetplayer.x);
-            state = states.Throw;
+            state = states.pizzagoblinthrow;
         }
     }
 }
 
-if (grounded && state == states.Throw && floor(image_index) == 3)
+if (grounded && state == states.pizzagoblinthrow && floor(image_index) == 3)
     vsp = -5;
 
 if (boundbox == 0)

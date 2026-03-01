@@ -1,6 +1,6 @@
 function scr_enemy_ratgrabbed()
 {
-    if (state == UnknownEnum.Value_204)
+    if (state == states.ratgrabbed)
     {
         visible = false;
         x = ratplayerid.x;
@@ -8,7 +8,7 @@ function scr_enemy_ratgrabbed()
         sprite_index = stunfallspr;
         
         if (state != states.stun)
-            state = UnknownEnum.Value_204;
+            state = states.ratgrabbed;
         
         if (ratplayerid.state == states.ratmountspit && ratplayerid.image_index > 5)
         {

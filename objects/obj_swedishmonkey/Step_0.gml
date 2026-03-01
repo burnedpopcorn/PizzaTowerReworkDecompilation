@@ -7,7 +7,7 @@ switch (state)
         scr_enemy_idle();
         break;
     
-    case UnknownEnum.Value_128:
+    case states.charge:
         scr_enemy_charge();
         break;
     
@@ -31,7 +31,7 @@ switch (state)
         scr_enemy_stun();
         break;
     
-    case states.Throw:
+    case states.pizzagoblinthrow:
         scr_pizzagoblin_throw();
         break;
     
@@ -78,13 +78,13 @@ if (state != states.stun)
 if (bombreset > 0)
     bombreset--;
 
-if (state != states.Throw && bombreset == 0 && grounded)
+if (state != states.pizzagoblinthrow && bombreset == 0 && grounded)
 {
     if (state == states.walk || state == states.idle)
     {
         image_index = 0;
         sprite_index = spr_swedishmonkey_eat;
-        state = states.Throw;
+        state = states.pizzagoblinthrow;
     }
 }
 

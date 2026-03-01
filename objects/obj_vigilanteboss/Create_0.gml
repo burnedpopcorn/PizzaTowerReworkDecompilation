@@ -1,5 +1,5 @@
 event_inherited();
-state = UnknownEnum.Value_145;
+state = states.arenaround;
 player_hurtstates[? UnknownEnum.Value_42] = 30;
 player_hurtstates[? UnknownEnum.Value_41] = 50;
 player_hurtstates[? UnknownEnum.Value_104] = 20;
@@ -9,7 +9,7 @@ boss_hurtstates[? UnknownEnum.Value_102] = 30;
 boss_hurtstates[? UnknownEnum.Value_82] = 30;
 boss_hurtstates[? UnknownEnum.Value_42] = 30;
 boss_hurtstates[? UnknownEnum.Value_80] = 60;
-boss_hurtstates[? UnknownEnum.Value_166] = 20;
+boss_hurtstates[? states.boss_millionpunch] = 20;
 boss_hurtstates[? UnknownEnum.Value_108] = 60;
 phase = 1;
 max_phase = 6;
@@ -40,8 +40,8 @@ normalattack_max[5] = 60;
 cancel_buffer = 0;
 cancel_max = ds_map_create();
 cancel_maxdefault = 60;
-cancel_max[? UnknownEnum.Value_166] = millionpunch_max / 2;
-cancel_max[? UnknownEnum.Value_164] = 10;
+cancel_max[? states.boss_millionpunch] = millionpunch_max / 2;
+cancel_max[? states.boss_groundpunchstart] = 10;
 cancel_max[? UnknownEnum.Value_1] = 30;
 cancel_max[? UnknownEnum.Value_103] = 120;
 combo_count = 0;
@@ -152,7 +152,7 @@ function player_hurt(arg0, arg1)
                 alarm[1] = 15;
             }
             
-            if (hitstate == UnknownEnum.Value_160)
+            if (hitstate == states.boss_superattack)
             {
                 hithsp = 0;
                 hitvsp = 0;

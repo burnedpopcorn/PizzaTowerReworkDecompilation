@@ -29,7 +29,7 @@ switch (state)
         scr_enemy_stun();
         break;
     
-    case states.Throw:
+    case states.pizzagoblinthrow:
         scr_pizzagoblin_throw();
         break;
     
@@ -95,7 +95,7 @@ switch (state)
         
         break;
     
-    case UnknownEnum.Value_128:
+    case states.charge:
         hsp = Approach(hsp, 0, 0.5);
         
         if (sprite_index == spr_soldier_shootstart && floor(image_index) == (image_number - 1))
@@ -147,7 +147,7 @@ switch (state)
                 
                 sprite_index = spr_soldier_shootstart;
                 image_index = 0;
-                state = UnknownEnum.Value_128;
+                state = states.charge;
                 bullet_count = bullet_max;
                 can_fire = 1;
             }

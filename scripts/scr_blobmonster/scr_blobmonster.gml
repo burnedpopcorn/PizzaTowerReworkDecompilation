@@ -23,7 +23,7 @@ function scr_blob_normal()
         {
             image_yscale *= -1;
             y -= (46 * image_yscale);
-            state = UnknownEnum.Value_135;
+            state = states.fall;
         }
     }
     else if (place_meeting(x + hsp, y, obj_hallway))

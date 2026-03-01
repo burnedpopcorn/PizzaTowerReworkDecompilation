@@ -2,14 +2,14 @@ image_speed = 0.35;
 
 switch (state)
 {
-    case UnknownEnum.Value_215:
+    case states.robotidle:
         sprite_index = spr_monstertomato_idle;
         x = camera_get_view_x(view_camera[0]) + 480;
         y = camera_get_view_y(view_camera[0]) + ys;
         
         switch (substate)
         {
-            case UnknownEnum.Value_135:
+            case states.fall:
                 ys += 2;
                 
                 if (ys > 440)
@@ -20,7 +20,7 @@ switch (state)
                     if (pid != -4)
                     {
                         playerid = pid;
-                        substate = UnknownEnum.Value_141;
+                        substate = states.chase;
                     }
                     else
                     {
@@ -49,7 +49,7 @@ switch (state)
                 
                 break;
             
-            case UnknownEnum.Value_141:
+            case states.chase:
                 ys -= 10;
                 
                 if (ys < -100)
@@ -60,19 +60,19 @@ switch (state)
         
         break;
     
-    case UnknownEnum.Value_216:
+    case states.robotintro:
         switch (substate)
         {
-            case UnknownEnum.Value_135:
+            case states.fall:
                 sprite_index = spr_monstertomato_chase;
                 
                 if (grounded && vsp > 0)
-                    substate = UnknownEnum.Value_141;
+                    substate = states.chase;
                 
                 scr_collide();
                 break;
             
-            case UnknownEnum.Value_141:
+            case states.chase:
                 sprite_index = spr_monstertomato_chase;
                 var dir = point_direction(x, y, playerid.x, playerid.y);
                 x += lengthdir_x(6, dir);
@@ -87,4 +87,4 @@ switch (state)
         break;
 }
 
-depth = (state == UnknownEnum.Value_215) ? 100 : -6;
+depth = (state == states.robotidle) ? 100 : -6;

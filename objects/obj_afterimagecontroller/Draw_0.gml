@@ -13,11 +13,11 @@ for (var i = 0; i < ds_list_size(global.afterimage_list); i++)
                 a = alpha;
                 shader_set(shd_firemouth_afterimage);
             }
-            else if (identifier == afterimagetype.blue)
+            else if (identifier == afterimagetype.blur)
             {
                 a = alpha;
                 
-                if (playerid != -4)
+                if (playerid != noone)
                 {
                     shader_set(global.Pal_Shader);
                     pal_swap_set(playerid.spr_palette, playerid.paletteselect, 0);
@@ -26,7 +26,7 @@ for (var i = 0; i < ds_list_size(global.afterimage_list); i++)
             
             draw_sprite_ext(sprite_index, image_index, x, y, image_xscale, 1, 0, image_blend, a);
             
-            if (identifier == afterimagetype.firemouth || (identifier == afterimagetype.blue && playerid != -4))
+            if (identifier == afterimagetype.firemouth || (identifier == afterimagetype.blur && playerid != noone))
                 shader_reset();
         }
     }

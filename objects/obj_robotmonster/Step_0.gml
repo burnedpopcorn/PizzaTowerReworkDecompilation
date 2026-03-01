@@ -1,6 +1,6 @@
 switch (state)
 {
-    case UnknownEnum.Value_215:
+    case states.robotidle:
         targetplayer = instance_nearest(x, y, obj_player);
         image_speed = 0.35;
         sprite_index = spr_monstershroom_walk;
@@ -12,11 +12,11 @@ switch (state)
         scr_monster_detect_audio();
         
         if (scr_monster_detect(300, room_height, targetplayer))
-            state = UnknownEnum.Value_216;
+            state = states.robotintro;
         
         break;
     
-    case UnknownEnum.Value_216:
+    case states.robotintro:
         sprite_index = spr_monstershroom_chase;
         
         if (x != targetplayer.x && grounded)
@@ -33,23 +33,23 @@ switch (state)
             vsp = -14;
         
         if (!point_in_camera(x, y, view_camera[0]))
-            state = UnknownEnum.Value_218;
+            state = states.robotchase;
         
         break;
     
-    case UnknownEnum.Value_218:
+    case states.robotchase:
         targetplayer = instance_nearest(x, y, obj_player);
         hsp = image_xscale * 6;
         
         if (place_meeting(x + sign(hsp), y, obj_monstersolid) && (!place_meeting(x + sign(hsp), y, obj_monsterslope) || place_meeting(x + sign(hsp), y - 4, obj_solid)))
-            state = UnknownEnum.Value_215;
+            state = states.robotidle;
         
         if (scr_monster_detect(300, room_height, targetplayer))
-            state = UnknownEnum.Value_216;
+            state = states.robotintro;
         
         break;
     
-    case UnknownEnum.Value_217:
+    case states.robotroaming:
         scr_monsterinvestigate(10, spr_monstershroom_chase, spr_monstershroom_idle);
         break;
 }

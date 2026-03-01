@@ -1,11 +1,11 @@
 event_inherited();
-state = UnknownEnum.Value_145;
+state = states.arenaround;
 player_hurtstates[? UnknownEnum.Value_42] = 30;
 player_hurtstates[? UnknownEnum.Value_41] = 50;
 player_hurtstates[? UnknownEnum.Value_104] = 20;
 player_hurtstates[? UnknownEnum.Value_121] = 30;
 boss_hurtstates[? UnknownEnum.Value_83] = 60;
-boss_hurtstates[? UnknownEnum.Value_157] = 90;
+boss_hurtstates[? states.boss_supershoulderbash] = 90;
 boss_hurtstates[? UnknownEnum.Value_76] = 200;
 boss_hurtstates[? UnknownEnum.Value_80] = 30;
 boss_hurtstates[? UnknownEnum.Value_108] = 70;
@@ -134,7 +134,7 @@ function player_hurt(arg0, arg1)
         var _prevstate = state;
         SUPER_player_hurt(arg0, arg1);
         
-        if (_prevstate == states.shoulderbash || _prevstate == UnknownEnum.Value_157 || _prevstate == states.shoulder || _prevstate == states.superslam)
+        if (_prevstate == states.shoulderbash || _prevstate == states.boss_supershoulderbash || _prevstate == states.shoulder || _prevstate == states.superslam)
         {
             with (obj_camera)
             {
@@ -186,14 +186,14 @@ function player_hurt(arg0, arg1)
             }
             
             sprite_index = spr_idle;
-            state = UnknownEnum.Value_162;
+            state = states.boss_fistmatch;
             hitX = x;
             hitY = y;
             hsp = 0;
             vsp = 0;
             movespeed = 0;
             other.sprite_index = other.idlespr;
-            other.state = UnknownEnum.Value_162;
+            other.state = states.boss_fistmatch;
             other.image_xscale = -xscale;
             other.hitX = x + (xscale * 16);
             other.hitY = y;

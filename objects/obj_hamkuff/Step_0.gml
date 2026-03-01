@@ -20,7 +20,7 @@ switch (state)
         
         with (playerid)
         {
-            if (state == UnknownEnum.Value_152)
+            if (state == states.policetaxi)
             {
                 other.state = states.walk;
             }
@@ -65,7 +65,7 @@ switch (state)
         scr_enemy_stun();
         break;
     
-    case states.Throw:
+    case states.pizzagoblinthrow:
         scr_pizzagoblin_throw();
         break;
     

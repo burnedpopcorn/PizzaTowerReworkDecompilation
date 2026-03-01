@@ -35,7 +35,7 @@ switch (state)
         scr_enemy_staggered();
         break;
     
-    case states.Throw:
+    case states.pizzagoblinthrow:
         scr_pizzagoblin_throw();
         break;
     

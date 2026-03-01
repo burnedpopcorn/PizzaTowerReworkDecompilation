@@ -9,7 +9,7 @@ function create_afterimage(arg0, arg1, arg2, arg3)
         alarm: [15, 3, -1],
         image_blend: choose(global.afterimage_color1, global.afterimage_color2),
         image_xscale: 1,
-        identifier: UnknownEnum.Value_0,
+        identifier: afterimagetype.normal,
         visible: true,
         alpha: 1
     };
@@ -29,7 +29,7 @@ function create_mach3effect(arg0, arg1, arg2, arg3)
         image_blend: choose(global.mach_color1, global.mach_color2),
         image_xscale: 1,
         visible: true,
-        identifier: UnknownEnum.Value_1,
+        identifier: afterimagetype.mach3effect,
         playerid: obj_player1,
         alpha: 1
     };
@@ -106,14 +106,14 @@ function create_blur_afterimage(arg0, arg1, arg2, arg3, arg4)
     
     with (b)
     {
-        identifier = afterimagetype.blue;
+        identifier = afterimagetype.blur;
         alarm[0] = -1;
         alarm[1] = -1;
         alarm[2] = -1;
         image_blend = c_white;
         image_xscale = arg4;
         alpha = 0.8;
-        playerid = -4;
+        playerid = noone;
     }
     
     return b;

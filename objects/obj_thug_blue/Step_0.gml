@@ -23,19 +23,19 @@ if (state == states.walk)
             
             image_index = 0;
             sprite_index = spr_shrimp_knife;
-            state = states.Throw;
+            state = states.pizzagoblinthrow;
             bombreset = 0;
             hsp = 0;
         }
     }
     else
     {
-        state = UnknownEnum.Value_141;
+        state = states.chase;
         sprite_index = walkspr;
         image_index = 0;
     }
 }
-else if (state == UnknownEnum.Value_141)
+else if (state == states.chase)
 {
     move = sign(targetplayer.x - x);
     
@@ -71,7 +71,7 @@ else if (state == UnknownEnum.Value_141)
     {
         if ((targetplayer.x > (x - attackthreshold_x) && targetplayer.x < (x + attackthreshold_x)) && (targetplayer.y > (y - attackthreshold_y) && targetplayer.y < (y + attackthreshold_y)) && (inst_front == -4 || (inst_front != -4 && x > inst_front.x && targetplayer.x > inst_front.x) || (inst_front != -4 && x < inst_front.x && targetplayer.x < inst_front.x)))
         {
-            state = UnknownEnum.Value_128;
+            state = states.charge;
             hsp = 0;
             attack_count = attack_max;
         }
@@ -101,7 +101,7 @@ else if (state == UnknownEnum.Value_141)
         image_index = 0;
     }
     
-    if (((inst_front != -4 || inst_up != -4) || (inst_down == -4 && inst_down2 == -4)) && targetplayer.y <= (y + 32) && grounded && state != UnknownEnum.Value_128)
+    if (((inst_front != -4 || inst_up != -4) || (inst_down == -4 && inst_down2 == -4)) && targetplayer.y <= (y + 32) && grounded && state != states.charge)
     {
         vsp = -11;
         sprite_index = spr_shrimp_jump;
@@ -110,7 +110,7 @@ else if (state == UnknownEnum.Value_141)
     }
 }
 
-if (state == UnknownEnum.Value_128)
+if (state == states.charge)
 {
     if (attack_count > 0)
     {
@@ -121,7 +121,7 @@ if (state == UnknownEnum.Value_128)
         image_index = 0;
         sprite_index = spr_shrimp_knife;
         bombreset = 0;
-        state = states.Throw;
+        state = states.pizzagoblinthrow;
         hsp = 0;
     }
 }
@@ -153,7 +153,7 @@ switch (state)
         scr_enemy_stun();
         break;
     
-    case states.Throw:
+    case states.pizzagoblinthrow:
         scr_pizzagoblin_throw();
         break;
     

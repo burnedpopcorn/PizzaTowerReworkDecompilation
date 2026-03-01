@@ -54,7 +54,7 @@ function boss_pizzahead_phase2normal()
     
     if (place_meeting(x + (sign(hsp) * 82), y, obj_solid))
     {
-        state = UnknownEnum.Value_228;
+        state = states.pizzahead_look;
         fish = 1;
         lookbuffer = 80;
         saveddir = -image_xscale;
@@ -84,7 +84,7 @@ function boss_pizzahead_look()
     else
     {
         fishingbuffer = 60;
-        state = UnknownEnum.Value_229;
+        state = states.pizzahead_fishing;
     }
 }
 
@@ -98,33 +98,33 @@ function boss_pizzahead_fishing()
     }
     else
     {
-        state = choose(UnknownEnum.Value_235, UnknownEnum.Value_236, UnknownEnum.Value_238, UnknownEnum.Value_237, UnknownEnum.Value_231, UnknownEnum.Value_232, UnknownEnum.Value_233, UnknownEnum.Value_234);
+        state = choose(states.pizzahead_sexypicture, states.pizzahead_pullinglevel, states.pizzahead_surprisebox, states.pizzahead_eat, states.pizzahead_bombrun, states.pizzahead_npcthrow, states.pizzahead_portraitthrow, states.pizzahead_enguarde);
         
         switch (state)
         {
-            case UnknownEnum.Value_231:
+            case states.pizzahead_bombrun:
                 sprite_index = spr_pizzahead_bombrun;
                 bombtimer = 200;
                 hasbomb = 1;
                 break;
             
-            case UnknownEnum.Value_232:
+            case states.pizzahead_npcthrow:
                 shot = 0;
                 image_xscale *= -1;
                 break;
             
-            case UnknownEnum.Value_233:
+            case states.pizzahead_portraitthrow:
                 shot = 0;
                 portraitthrow = 50;
                 image_xscale *= -1;
                 break;
             
-            case UnknownEnum.Value_235:
+            case states.pizzahead_sexypicture:
                 substate = 0;
                 picturebuffer = 70;
                 break;
             
-            case UnknownEnum.Value_237:
+            case states.pizzahead_eat:
                 substate = 0;
                 eatbuffer = 150;
                 eatID = instance_create(x, y, obj_pizzahead_eathitbox);
@@ -134,7 +134,7 @@ function boss_pizzahead_fishing()
                 
                 break;
             
-            case UnknownEnum.Value_236:
+            case states.pizzahead_pullinglevel:
                 substate = 0;
                 pullbuffer = 60;
                 
@@ -146,13 +146,13 @@ function boss_pizzahead_fishing()
                 
                 break;
             
-            case UnknownEnum.Value_238:
+            case states.pizzahead_surprisebox:
                 sprite_index = spr_pizzahead_surprisebox;
                 image_index = 0;
                 shot = 0;
                 break;
             
-            case UnknownEnum.Value_234:
+            case states.pizzahead_enguarde:
                 var ty = 402;
                 var tx, xs;
                 

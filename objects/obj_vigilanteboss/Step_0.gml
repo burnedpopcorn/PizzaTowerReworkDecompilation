@@ -1,18 +1,18 @@
 targetplayer = global.coop ? instance_nearest(x, y, obj_player) : obj_player1;
 
-if (hp <= 0 && state != UnknownEnum.Value_145 && state != UnknownEnum.Value_162)
+if (hp <= 0 && state != states.arenaround && state != states.boss_fistmatch)
 {
     if (!thrown && !destroyable)
         boss_destroy(lastplayerid);
 }
 
-if ((state == states.mach1 || state == states.machslide || state == states.crouchslide || state == states.uppunch || state == states.punch || state == UnknownEnum.Value_166 || state == states.handstandjump) && alarm[0] <= 0)
+if ((state == states.mach1 || state == states.machslide || state == states.crouchslide || state == states.uppunch || state == states.punch || state == states.boss_millionpunch || state == states.handstandjump) && alarm[0] <= 0)
     alarm[0] = 6;
 
 if (chooseparry_buffer > 0)
     chooseparry_buffer--;
 
-if (important && honor && nexthonor && phase > 3 && state != UnknownEnum.Value_160)
+if (important && honor && nexthonor && phase > 3 && state != states.boss_superattack)
 {
     var ch = 0;
     
@@ -49,7 +49,7 @@ switch (phase)
 
 switch (state)
 {
-    case UnknownEnum.Value_145:
+    case states.arenaround:
         grav = 0.5;
         state_boss_arenaround();
         honor = nexthonor;
@@ -60,7 +60,7 @@ switch (state)
         normal_func();
         break;
     
-    case UnknownEnum.Value_149:
+    case states.float:
         grav = 0.5;
         boss_vigilante_float();
         break;
@@ -100,7 +100,7 @@ switch (state)
         boss_vigilante_dynamite();
         break;
     
-    case UnknownEnum.Value_128:
+    case states.charge:
         grav = 0.5;
         boss_vigilante_charge();
         break;
@@ -110,7 +110,7 @@ switch (state)
         boss_vigilante_punch();
         break;
     
-    case UnknownEnum.Value_164:
+    case states.boss_groundpunchstart:
         grav = 0.5;
         boss_vigilante_groundpunchstart();
         break;
@@ -130,7 +130,7 @@ switch (state)
         boss_vigilante_freefallland();
         break;
     
-    case UnknownEnum.Value_166:
+    case states.boss_millionpunch:
         grav = 0.5;
         boss_vigilante_millionpunch();
         break;
@@ -145,12 +145,12 @@ switch (state)
         boss_vigilante_handstandjump();
         break;
     
-    case UnknownEnum.Value_158:
+    case states.boss_superattackstart:
         grav = 0.5;
         boss_vigilante_superattackstart();
         break;
     
-    case UnknownEnum.Value_160:
+    case states.boss_superattack:
         grav = 0.5;
         boss_vigilante_superattack();
         break;
@@ -198,7 +198,7 @@ switch (state)
         break;
 }
 
-if (hitstate == UnknownEnum.Value_160 || state == UnknownEnum.Value_160)
+if (hitstate == states.boss_superattack || state == states.boss_superattack)
 {
     with (lastplayerid)
     {
@@ -207,10 +207,10 @@ if (hitstate == UnknownEnum.Value_160 || state == UnknownEnum.Value_160)
             if (sprite_index == spr_player_pistolshot && image_index > (image_number - 1))
                 sprite_index = spr_player_pistolidle;
             
-            if (sprite_index != spr_player_pistolshot && sprite_index != spr_idle && other.state == UnknownEnum.Value_160 && other.duel_buffer > 0)
+            if (sprite_index != spr_player_pistolshot && sprite_index != spr_idle && other.state == states.boss_superattack && other.duel_buffer > 0)
                 sprite_index = spr_idle;
         }
     }
 }
 
-attacking = state == states.revolver || state == states.mach1 || state == UnknownEnum.Value_128 || state == states.punch || state == UnknownEnum.Value_164 || state == UnknownEnum.Value_166 || state == states.freefall || state == states.uppunch || state == states.handstandjump || state == UnknownEnum.Value_160 || state == UnknownEnum.Value_158 || state == states.crouchslide;
+attacking = state == states.revolver || state == states.mach1 || state == states.charge || state == states.punch || state == states.boss_groundpunchstart || state == states.boss_millionpunch || state == states.freefall || state == states.uppunch || state == states.handstandjump || state == states.boss_superattack || state == states.boss_superattackstart || state == states.crouchslide;

@@ -17,13 +17,13 @@ switch (state)
     case states.transitioncutscene:
         if (floor(image_index) == (image_number - 1))
         {
-            state = UnknownEnum.Value_135;
+            state = states.fall;
             sprite_index = spr_grabbiehand_fall;
         }
         
         break;
     
-    case UnknownEnum.Value_135:
+    case states.fall:
         var spd = 12;
         shootdir = angle_rotate(shootdir, point_direction(x, y, targetplayer.x, targetplayer.y), turnspeed);
         hsp = lengthdir_x(spd, shootdir);

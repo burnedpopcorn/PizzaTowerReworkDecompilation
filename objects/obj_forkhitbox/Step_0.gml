@@ -103,7 +103,7 @@ with (ID)
             break;
         
         case obj_ninja:
-            if (state != UnknownEnum.Value_128 && state != states.punch)
+            if (state != states.charge && state != states.punch)
                 instance_destroy(other);
             
             if (state == states.punch)
@@ -132,13 +132,13 @@ with (ID)
             break;
         
         case obj_pickle:
-            if (state != states.Throw)
+            if (state != states.pizzagoblinthrow)
                 instance_destroy(other);
             
             break;
         
         case obj_noisecrusher:
-            if (state != UnknownEnum.Value_127)
+            if (state != states.bounce)
             {
                 hitboxcreate = 0;
                 instance_destroy(other);
@@ -150,7 +150,7 @@ with (ID)
         case obj_fencer:
         case obj_pizzice:
         case obj_ancho:
-            if (state != UnknownEnum.Value_128 && state != states.rage)
+            if (state != states.charge && state != states.rage)
             {
                 hitboxcreate = 0;
                 instance_destroy(other);

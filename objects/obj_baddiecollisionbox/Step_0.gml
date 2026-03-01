@@ -84,10 +84,10 @@ for (var i = 0; i < 2; i++)
                     }
                 }
                 
-                if (instance_exists(other.baddieID) && other.baddieID.state != UnknownEnum.Value_204 && !other.baddieID.invincible && state == states.ratmountattack)
+                if (instance_exists(other.baddieID) && other.baddieID.state != states.ratgrabbed && !other.baddieID.invincible && state == states.ratmountattack)
                 {
                     other.baddieID.ratplayerid = id;
-                    other.baddieID.state = UnknownEnum.Value_204;
+                    other.baddieID.state = states.ratgrabbed;
                     ratgrabbedID = other.baddieID.id;
                     state = states.ratmount;
                 }

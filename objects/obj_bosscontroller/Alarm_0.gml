@@ -33,7 +33,7 @@ if (minutes == 0 && seconds == 0)
         round_count++;
         minutes = maxminutes;
         seconds = maxseconds;
-        state = UnknownEnum.Value_145;
+        state = states.arenaround;
         timer_buffer = timer_max;
         
         with (par_boss)
@@ -41,8 +41,8 @@ if (minutes == 0 && seconds == 0)
             phase++;
             phase = clamp(phase, 0, max_phase);
             
-            if (colliding && state != UnknownEnum.Value_180 && state != UnknownEnum.Value_181)
-                state = UnknownEnum.Value_145;
+            if (colliding && state != states.boss_cardboard && state != states.boss_cardboardend)
+                state = states.arenaround;
         }
     }
     else if (instance_exists(bossID))
@@ -86,5 +86,5 @@ if (minutes == 0 && seconds == 0)
     }
 }
 
-if (state != UnknownEnum.Value_145 && state != states.victory && state != states.transitioncutscene)
+if (state != states.arenaround && state != states.victory && state != states.transitioncutscene)
     alarm[0] = room_speed;

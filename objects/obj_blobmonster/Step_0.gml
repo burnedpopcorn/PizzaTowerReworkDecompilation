@@ -2,7 +2,7 @@ image_speed = 0.35;
 
 switch (state)
 {
-    case UnknownEnum.Value_215:
+    case states.robotidle:
         targetplayer = instance_nearest(x, y, obj_player);
         image_speed = 0.35;
         sprite_index = spr_monstercheese_walk;
@@ -13,7 +13,7 @@ switch (state)
         
         if (gravdir > 0)
         {
-            state = UnknownEnum.Value_135;
+            state = states.fall;
             gravdir *= -1;
             chase = 0;
         }
@@ -22,28 +22,28 @@ switch (state)
         
         if (scr_monster_detect(300, room_height, targetplayer))
         {
-            state = UnknownEnum.Value_135;
+            state = states.fall;
             gravdir = 1;
             chase = 1;
         }
         
         break;
     
-    case UnknownEnum.Value_135:
+    case states.fall:
         sprite_index = spr_monstercheese_idle;
         hsp = 0;
         
         if (place_meeting(x, y + (1 * gravdir), obj_solid))
         {
             if (chase)
-                state = UnknownEnum.Value_216;
+                state = states.robotintro;
             else
-                state = UnknownEnum.Value_215;
+                state = states.robotidle;
         }
         
         break;
     
-    case UnknownEnum.Value_216:
+    case states.robotintro:
         sprite_index = spr_monstercheese_chase;
         
         if (x != targetplayer.x && grounded)
@@ -60,24 +60,24 @@ switch (state)
             vsp = -14;
         
         if (!point_in_camera(x, y, view_camera[0]))
-            state = UnknownEnum.Value_218;
+            state = states.robotchase;
         
         break;
     
-    case UnknownEnum.Value_218:
+    case states.robotchase:
         targetplayer = instance_nearest(x, y, obj_player);
         hsp = image_xscale * 6;
         sprite_index = spr_monstercheese_chase;
         
         if (place_meeting(x + sign(hsp), y, obj_monstersolid) && (!place_meeting(x + sign(hsp), y, obj_monsterslope) || place_meeting(x + sign(hsp), y - 4, obj_solid)))
-            state = UnknownEnum.Value_215;
+            state = states.robotidle;
         
         if (scr_monster_detect(300, room_height, targetplayer))
-            state = UnknownEnum.Value_216;
+            state = states.robotintro;
         
         break;
     
-    case UnknownEnum.Value_217:
+    case states.robotroaming:
         scr_monsterinvestigate(10, spr_monstercheese_chase, spr_monstercheese_idle);
         break;
 }

@@ -147,7 +147,7 @@ switch (state)
         grav = 0.5;
         break;
     
-    case states.Throw:
+    case states.pizzagoblinthrow:
         scr_pizzagoblin_throw();
         break;
     

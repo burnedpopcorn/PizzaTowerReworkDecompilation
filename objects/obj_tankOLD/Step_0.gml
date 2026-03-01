@@ -33,14 +33,14 @@ if (inv_timer > 0)
 else
     invincible = 0;
 
-if (state == UnknownEnum.Value_128)
+if (state == states.charge)
 {
     if (image_index > (image_number - 1))
     {
         ram_spd = 0;
         sprite_index = spr_tank_charge;
         image_index = 0;
-        state = UnknownEnum.Value_141;
+        state = states.chase;
     }
 }
 
@@ -62,7 +62,7 @@ if (state == states.idle)
         }
     }
 }
-else if (state == UnknownEnum.Value_141)
+else if (state == states.chase)
 {
     invincible = 1;
     
@@ -109,7 +109,7 @@ switch (state)
         scr_enemy_stun();
         break;
     
-    case states.Throw:
+    case states.pizzagoblinthrow:
         scr_pizzagoblin_throw();
         break;
     
@@ -132,7 +132,7 @@ if (state != states.stun)
 if (bombreset > 0)
     bombreset--;
 
-if (state == UnknownEnum.Value_142)
+if (state == states.spawnenemy)
 {
     if (floor(image_index) == 5 && bombreset == 0)
     {
@@ -171,7 +171,7 @@ if (state == states.walk && bombreset == 0 && forcespawn == 0)
                 image_xscale = -sign(x - targetplayer.x);
             
             forcespawn = 1;
-            state = states.Throw;
+            state = states.pizzagoblinthrow;
             break;
         
         case 1:
@@ -183,7 +183,7 @@ if (state == states.walk && bombreset == 0 && forcespawn == 0)
             sprite_index = spr_tank_chargestart;
             image_index = 0;
             ram_count = ram_max;
-            state = UnknownEnum.Value_128;
+            state = states.charge;
             forcespawn = 1;
             
             if (slide_buffer <= 0)
@@ -206,7 +206,7 @@ if (state == states.walk && bombreset == 0 && forcespawn == 1)
     if (x != targetplayer.x)
         image_xscale = -sign(x - targetplayer.x);
     
-    state = UnknownEnum.Value_142;
+    state = states.spawnenemy;
     forcespawn = 0;
 }
 

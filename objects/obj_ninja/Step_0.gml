@@ -4,7 +4,7 @@ switch (state)
         scr_enemy_idle();
         break;
     
-    case UnknownEnum.Value_128:
+    case states.charge:
         scr_enemy_charge();
         break;
     
@@ -28,7 +28,7 @@ switch (state)
         scr_enemy_stun();
         break;
     
-    case states.Throw:
+    case states.pizzagoblinthrow:
         scr_pizzagoblin_throw();
         break;
     
@@ -161,7 +161,7 @@ if (sprite_index == spr_pizzaboy)
             image_xscale = -sign(x - targetplayer.x);
             sprite_index = spr_ninja_uppercut;
             image_index = 0;
-            state = UnknownEnum.Value_128;
+            state = states.charge;
             roaming = 1;
             vsp = -14;
             hsp = image_xscale * 4;

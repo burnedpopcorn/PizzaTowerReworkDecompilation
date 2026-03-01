@@ -18,7 +18,7 @@ function state_boss_chainsaw()
     }
 }
 
-function state_boss_walk(arg0)
+function state_boss_walk(_func)
 {
     image_speed = 0.35;
     sprite_index = fallspr;
@@ -37,15 +37,13 @@ function state_boss_walk(arg0)
         {
             if (attack_cooldown <= 0)
             {
-                arg0();
+                _func();
                 
                 if (object_index != obj_mrstickboss)
                     image_xscale = (targetplayer.x != x) ? sign(targetplayer.x - x) : targetxscale;
             }
             else
-            {
                 state = states.normal;
-            }
         }
     }
 }
@@ -69,9 +67,7 @@ function state_boss_arenaround()
     var is_playerside = (targetplayer.x > (room_width / 2)) ? (x > (room_width / 5)) : (x < (room_width - (room_width / 5)));
     
     if (is_playerside)
-    {
         hsp = (targetplayer.x > (room_width / 2)) ? -normal_spd : normal_spd;
-    }
     else if (!is_playerside && hsp != 0)
     {
         image_xscale = -sign(hsp);
@@ -84,18 +80,14 @@ function state_boss_arenaround()
         image_xscale = sign(hsp);
     }
     else if (grounded)
-    {
         sprite_index = idlespr;
-    }
     else
-    {
         sprite_index = fallspr;
-    }
 }
 
-function boss_decide_taunt(arg0)
+function boss_decide_taunt(_dist)
 {
-    var b = distance_to_pos(x, y, targetplayer.x, targetplayer.y, arg0, arg0);
+    var b = distance_to_pos(x, y, targetplayer.x, targetplayer.y, _dist, _dist);
     
     if (b && chooseparry_buffer <= 0)
     {
@@ -193,9 +185,7 @@ function state_player_arenaround()
     var is_bossside = (x < (room_width / 2)) ? (x > (room_width / 5)) : (x < (room_width - (room_width / 5)));
     
     if (is_bossside)
-    {
         hsp = (x < (room_width / 2)) ? -_normal_spd : _normal_spd;
-    }
     else if (!is_bossside && hsp != 0)
     {
         xscale = -sign(hsp);

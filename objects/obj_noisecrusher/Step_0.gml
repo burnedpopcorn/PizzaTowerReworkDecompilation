@@ -4,7 +4,7 @@ switch (state)
         scr_enemy_idle();
         break;
     
-    case UnknownEnum.Value_127:
+    case states.bounce:
         scr_enemy_bounce();
         break;
     
@@ -38,7 +38,7 @@ if (attack <= 0 && state == states.idle)
 {
     sprite_index = jumpprepspr;
     image_index = 0;
-    state = UnknownEnum.Value_127;
+    state = states.bounce;
 }
 
 if (global.bosshealth == 5)

@@ -1,3 +1,3 @@
-state = UnknownEnum.Value_219;
+state = states.flushidle;
 type = 0;
 trigger = 1;

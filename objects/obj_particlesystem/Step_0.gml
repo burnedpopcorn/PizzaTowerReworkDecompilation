@@ -22,9 +22,7 @@ if (!ds_list_empty(global.debris_list))
                     i--;
                     q = undefined;
                 }
-                else
-                {
-                }
+                else { }
             }
         }
     }
@@ -62,9 +60,7 @@ if (!ds_list_empty(global.collect_list))
                     i--;
                     b = undefined;
                 }
-                else
-                {
-                }
+                else { }
             }
         }
     }

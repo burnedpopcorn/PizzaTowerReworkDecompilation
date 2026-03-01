@@ -10,7 +10,7 @@ if (instance_exists(ID))
     
     with (ID)
     {
-        if (state != UnknownEnum.Value_141 && state != states.rage)
+        if (state != states.chase && state != states.rage)
         {
             hitboxcreate = 0;
             instance_destroy(other);

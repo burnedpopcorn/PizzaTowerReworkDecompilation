@@ -23,12 +23,12 @@ switch (state)
             y = Approach(y, yto, abs(lengthdir_y(32, dir)));
             
             if (x == xto && y == yto)
-                state = UnknownEnum.Value_141;
+                state = states.chase;
         }
         
         break;
     
-    case UnknownEnum.Value_141:
+    case states.chase:
         if (!instance_exists(trapid) || (distance_to_object(obj_player1) > trapid.player_distance_threshold && trapid.object_index != obj_tvtrap))
             state = states.normal;
         
@@ -37,9 +37,9 @@ switch (state)
             switch (object_index)
             {
                 case obj_anchortrap:
-                    if (state != UnknownEnum.Value_135 && state != states.jump && obj_player1.x > (x - 100) && obj_player1.x < (x + 100) && obj_player1.y > y && obj_player1.y < (y + 500))
+                    if (state != states.fall && state != states.jump && obj_player1.x > (x - 100) && obj_player1.x < (x + 100) && obj_player1.y > y && obj_player1.y < (y + 500))
                     {
-                        state = UnknownEnum.Value_135;
+                        state = states.fall;
                         vsp = 10;
                     }
                     
@@ -61,4 +61,4 @@ switch (state)
         break;
 }
 
-visible = state != UnknownEnum.Value_141;
+visible = state != states.chase;

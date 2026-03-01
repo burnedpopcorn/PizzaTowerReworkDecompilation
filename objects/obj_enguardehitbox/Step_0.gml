@@ -18,5 +18,5 @@ else if (col_buffer == 0)
     collisioned = 0;
 }
 
-if (baddieID.state != UnknownEnum.Value_234)
+if (baddieID.state != states.pizzahead_enguarde)
     instance_destroy();

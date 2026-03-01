@@ -25,7 +25,7 @@ switch (state)
         scr_enemy_stun();
         break;
     
-    case states.Throw:
+    case states.pizzagoblinthrow:
         scr_pizzagoblin_throw();
         break;
     
@@ -33,7 +33,7 @@ switch (state)
         scr_enemy_grabbed();
         break;
     
-    case UnknownEnum.Value_141:
+    case states.chase:
         scr_enemy_chase();
         break;
     
@@ -67,7 +67,7 @@ if (state != states.stun)
 if (flash == 1 && alarm[2] <= 0)
     alarm[2] = 0.15 * room_speed;
 
-if (state != UnknownEnum.Value_141)
+if (state != states.chase)
     momentum = 0;
 
 if (state == states.walk || state == states.idle)
@@ -81,7 +81,7 @@ if (state == states.walk || state == states.idle)
         if (targetplayer.x != x)
             image_xscale = -sign(x - targetplayer.x);
         
-        state = UnknownEnum.Value_141;
+        state = states.chase;
     }
 }
 

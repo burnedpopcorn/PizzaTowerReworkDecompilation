@@ -34,7 +34,7 @@ switch (state)
         exit;
         break;
     
-    case UnknownEnum.Value_145:
+    case states.arenaround:
         draw_set_halign(fa_center);
         var str = concat("ROUND ", round_count);
         draw_text(480 + irandom_range(-1, 1), 78 + irandom_range(-1, 1), str);

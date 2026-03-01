@@ -20,20 +20,20 @@ function boss_pizzaface_phase1_decideattack()
             
             switch (state)
             {
-                case UnknownEnum.Value_222:
+                case states.pizzaface_moustache:
                     shot = 0;
                     break;
                 
-                case UnknownEnum.Value_224:
+                case states.pizzaface_eyes:
                     eyesbuffer = -1;
                     break;
                 
-                case UnknownEnum.Value_223:
+                case states.pizzaface_mouth:
                     mouthbuffer = 20;
                     mouthcount = 5;
                     break;
                 
-                case UnknownEnum.Value_225:
+                case states.pizzaface_nose:
                     movespeed = 6;
                     momentum = 0;
                     nosebuffer = 480;
@@ -43,7 +43,7 @@ function boss_pizzaface_phase1_decideattack()
         else
         {
             has_attacked = 0;
-            state = UnknownEnum.Value_226;
+            state = states.pizzaface_ram;
             ramdir = point_direction(targetplayer.x, targetplayer.y, x, y);
         }
     }
@@ -67,7 +67,7 @@ function boss_pizzaface_phase1normal()
     else
     {
         transitioncutscene = 0;
-        state = UnknownEnum.Value_227;
+        state = states.pizzaface_phase2transition;
     }
 }
 

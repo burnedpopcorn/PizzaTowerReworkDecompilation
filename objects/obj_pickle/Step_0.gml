@@ -10,7 +10,7 @@ switch (state)
         scr_enemy_idle();
         break;
     
-    case UnknownEnum.Value_128:
+    case states.charge:
         scr_enemy_charge();
         break;
     
@@ -35,7 +35,7 @@ switch (state)
         scr_enemy_stun();
         break;
     
-    case states.Throw:
+    case states.pizzagoblinthrow:
         image_alpha = 1;
         scr_pizzagoblin_throw();
         break;
@@ -45,7 +45,7 @@ switch (state)
         scr_enemy_grabbed();
         break;
     
-    case UnknownEnum.Value_141:
+    case states.chase:
         scr_enemy_chase();
         break;
 }
@@ -70,7 +70,7 @@ if (state != states.grabbed)
 if (state != states.stun)
     thrown = 0;
 
-if (state != UnknownEnum.Value_141 && image_alpha >= 1)
+if (state != states.chase && image_alpha >= 1)
     scr_scareenemy();
 
 if (bombreset > 0)
@@ -91,12 +91,12 @@ if (bombreset == 0 && state == states.walk)
     {
         attacking = 1;
         pos = sign(x - targetplayer.x);
-        state = UnknownEnum.Value_141;
+        state = states.chase;
         fade = 1;
     }
 }
 
-if (state == UnknownEnum.Value_141)
+if (state == states.chase)
 {
     if (fade)
     {
@@ -164,7 +164,7 @@ if (state == UnknownEnum.Value_141)
             if (image_xscale == 0)
                 image_xscale = old_xscale;
             
-            state = states.Throw;
+            state = states.pizzagoblinthrow;
             
             if (global.stylethreshold >= 3 && cloneid == -4)
             {
@@ -182,7 +182,7 @@ if (state == UnknownEnum.Value_141)
                     bombreset = 0;
                     image_index = 0;
                     image_xscale = other.image_xscale;
-                    state = states.Throw;
+                    state = states.pizzagoblinthrow;
                     hsp = other.image_xscale * 2;
                     vsp = -6;
                 }

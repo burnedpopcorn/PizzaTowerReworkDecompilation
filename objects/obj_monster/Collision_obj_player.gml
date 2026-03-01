@@ -1,4 +1,4 @@
-if (state == UnknownEnum.Value_216)
+if (state == states.robotintro)
 {
     if (!global.panic && !instance_exists(obj_fadeout))
     {
