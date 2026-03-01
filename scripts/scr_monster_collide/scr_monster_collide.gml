@@ -3,9 +3,7 @@ function scr_monster_collide()
     repeat (abs(vsp))
     {
         if (!scr_monster_solid(x, y + sign(vsp)))
-        {
             y += sign(vsp);
-        }
         else
         {
             vsp = 0;
@@ -22,9 +20,7 @@ function scr_monster_collide()
             y++;
         
         if (!scr_monster_solid(x + sign(hsp), y))
-        {
             x += sign(hsp);
-        }
         else
         {
             hsp = 0;
@@ -38,28 +34,28 @@ function scr_monster_collide()
     grounded = scr_monster_solid(x, y + 1);
 }
 
-function scr_monster_solid(arg0, arg1)
+function scr_monster_solid(_x, _y)
 {
     var old_x = x;
     var old_y = y;
-    x = arg0;
-    y = arg1;
+    x = _x;
+    y = _y;
     
     if (place_meeting(x, y, obj_monstersolid))
     {
         x = old_x;
         y = old_y;
-        return 1;
+        return true;
     }
     
     if (check_slope(obj_monsterslope))
     {
         x = old_x;
         y = old_y;
-        return 1;
+        return true;
     }
     
     x = old_x;
     y = old_y;
-    return 0;
+    return false;
 }

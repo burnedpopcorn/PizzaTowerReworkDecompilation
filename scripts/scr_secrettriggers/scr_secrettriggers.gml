@@ -1,28 +1,27 @@
-function secret_add(arg0, arg1)
+function secret_add(_create_func, _func)
 {
     with (obj_secretmanager)
     {
-        ds_list_add(secrettriggers, [arg1]);
+        ds_list_add(secrettriggers, [_func]);
         
-        if (arg0 != -4)
-            method(id, arg0)();
+        if (_create_func != noone)
+            method(id, _create_func)();
     }
 }
 
-function secret_add_touchall(arg0, arg1, arg2)
+function secret_add_touchall(_room, _trigger, _touchallID)
 {
     with (obj_secretmanager)
-        ds_list_add(touchall, [arg0, arg1, arg2]);
+        ds_list_add(touchall, [_room, _trigger, _touchallID]);
 }
 
-function secret_add_touchall_requirement(arg0, arg1)
-{
-    touchrequirement[arg0] = [arg1, 0];
+function secret_add_touchall_requirement(_idx, _trigger) {
+    touchrequirement[_idx] = [_trigger, 0];
 }
 
 function secret_check_touchall()
 {
-    if (touchrequirement != -4 && is_array(touchrequirement))
+    if (touchrequirement != noone && is_array(touchrequirement))
     {
         for (var xx = 0; xx < array_length(touchrequirement); xx++)
         {
@@ -40,53 +39,53 @@ function secret_check_touchall()
                 touchrequirement[xx][1] = 1;
         }
         
-        var b = 1;
+        var b = true;
         
         for (var i = 0; i < array_length(touchrequirement); i++)
         {
             if (!touchrequirement[i][1])
             {
-                b = 0;
+                b = false;
                 break;
             }
         }
         
         if (b)
-            return 1;
+            return true;
     }
     
-    return 0;
+    return false;
 }
 
-function secret_check_trigger(arg0)
+function secret_check_trigger(_secret_trigger)
 {
     with (obj_secrettrigger)
     {
-        if (trigger == arg0 && !active)
-            return 0;
+        if (trigger == _secret_trigger && !active)
+            return false;
     }
     
-    return 1;
+    return true;
 }
 
-function secret_open_portal(arg0)
+function secret_open_portal(_secret_trigger)
 {
     with (obj_secretportal)
     {
-        if (trigger == arg0 && ds_list_find_index(global.saveroom, id) == -1 && !place_meeting(x, y, obj_marbleblock) && !place_meeting(x, y, obj_secretblock) && !place_meeting(x, y, obj_secretbigblock) && !place_meeting(x, y, obj_secretmetalblock) && !place_meeting(x, y, obj_secretdestroyable))
+        if (trigger == _secret_trigger && ds_list_find_index(global.saveroom, id) == -1 && !place_meeting(x, y, obj_marbleblock) && !place_meeting(x, y, obj_secretblock) && !place_meeting(x, y, obj_secretbigblock) && !place_meeting(x, y, obj_secretmetalblock) && !place_meeting(x, y, obj_secretdestroyable))
             active = 1;
     }
 }
 
-function secret_close_portal(arg0, arg1 = 0)
+function secret_close_portal(_secret_trigger, _fast = false)
 {
     with (obj_secretportal)
     {
-        if (trigger == arg0 && sprite_index != spr_pizzaportalend && sprite_index != spr_pizzaportal_disappear)
+        if (trigger == _secret_trigger && sprite_index != spr_pizzaportalend && sprite_index != spr_pizzaportal_disappear)
         {
             sprite_index = spr_pizzaportal_disappear;
             
-            if (!arg1)
+            if (!_fast)
                 image_index = 0;
             else
                 image_index = 7;
@@ -96,9 +95,9 @@ function secret_close_portal(arg0, arg1 = 0)
     }
 }
 
-function secret_close_portalID(arg0)
+function secret_close_portalID(_portalID)
 {
-    with (arg0)
+    with (_portalID)
     {
         sprite_index = spr_pizzaportal_disappear;
         image_index = 7;

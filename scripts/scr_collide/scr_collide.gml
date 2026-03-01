@@ -23,9 +23,7 @@ function scr_collide()
     repeat (abs(vsp_final))
     {
         if (!scr_solid(x, y + sign(vsp_final)))
-        {
             y += sign(vsp_final);
-        }
         else
         {
             vsp = 0;
@@ -45,9 +43,7 @@ function scr_collide()
             y++;
         
         if (!scr_solid(x + sign(hsp_final), y))
-        {
             x += sign(hsp_final);
-        }
         else
         {
             hsp = 0;
@@ -58,11 +54,11 @@ function scr_collide()
     if (vsp < 10)
         vsp += grav;
     
-    if (platformid != -4)
+    if (platformid != noone)
     {
         if (vsp < 0 || !instance_exists(platformid) || !place_meeting(x, y + 12 + (abs(platformid.v_velocity) * 2), platformid))
         {
-            platformid = -4;
+            platformid = noone;
             y = floor(y);
         }
         else
@@ -118,6 +114,6 @@ function scr_collide()
     grounded |= scr_solid(x, y + 1);
     grounded |= (!place_meeting(x, y, obj_platform) && place_meeting(x, y + 1, obj_platform));
     
-    if (platformid != -4 || (place_meeting(x, y + 1, obj_movingplatform) && !place_meeting(x, y - 2, obj_movingplatform)))
+    if (platformid != noone || (place_meeting(x, y + 1, obj_movingplatform) && !place_meeting(x, y - 2, obj_movingplatform)))
         grounded = 1;
 }

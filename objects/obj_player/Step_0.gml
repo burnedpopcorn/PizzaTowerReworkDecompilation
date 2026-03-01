@@ -1,3 +1,4 @@
+// set previous values
 prevhsp = hsp;
 prevmove = move;
 prevmovespeed = movespeed;
@@ -5,256 +6,7 @@ previcemovespeed = icemovespeed;
 prevstate = state;
 prevxscale = xscale;
 
-enum states
-{
-	normal = 0,
-	revolver = 1,
-	dynamite = 2,
-	boots = 3,
-	grabbed = 4,
-	tumble = 5,
-	finishingblow = 6,
-	ejected = 7,
-	transitioncutscene = 8,
-	fireass = 9,
-	firemouth = 10,
-	mort = 11,
-	mortjump = 12,
-	mortattack = 13,
-	morthook = 14,
-	hook = 15,
-	ghost = 16,
-	ghostpossess = 17,
-	titlescreen = 18,
-	hookshot = 19,
-	tacklecharge = 20,
-	cheeseball = 21,
-	cheeseballclimbwall = 22,
-	slap = 23,
-	cheesepep = 24,
-	cheesepepstick = 25,
-	cheesepepjump = 26,
-	cheesepepfling = 27,
-	cheesepeplaunch = 28,
-	cheesepepstickside = 29,
-	cheesepepstickup = 30,
-	rideweenie = 31,
-	motorcycle = 32,
-	boxxedpep = 33,
-	boxxedpepspin = 34,
-	boxxedpepjump = 35,
-	pistolaim = 36,
-	climbwall = 37,
-	knightpepslopes = 38,
-	portal = 39,
-	secondjump = 40,
-	chainsawbump = 41,
-	handstandjump = 42,
-	lungeattack = 43,
-	lungegrab = 44,
-	dashtumble = 45,
-	gottreasure = 46,
-	knightpep = 47,
-	knightpepattack = 48,
-	knightpepbump = 49,
-	meteorpep = 50,
-	bombpep = 51,
-	bombgrab = 52,
-	bombpepside = 53,
-	bombpepup = 54,
-	grabbing = 55,
-	chainsawpogo = 56,
-	shotgunjump = 57,
-	pogo = 58,
-	stunned = 59,
-	highjump = 60,
-	chainsaw = 61,
-	facestomp = 62,
-	mach4 = 63,
-	timesup = 64,
-	machroll = 65,
-	shotgun = 66,
-	shotguncrouch = 67,
-	shotguncrouchjump = 68,
-	shotgunshoot = 69,
-	shotgundash = 70,
-	shotgunfreefall = 71,
-	pistol = 72,
-	machfreefall = 73,
-	throwing = 74,
-	slam = 75,
-	superslam = 76,
-	skateboard = 77,
-	grind = 78,
-	grab = 79,
-	punch = 80,
-	backkick = 81,
-	uppunch = 82,
-	shoulder = 83,
-	backbreaker = 84,
-	graffiti = 85,
-	bossdefeat = 86,
-	pizzathrow = 87,
-	bossintro = 88,
-	gameover = 89,
-	keyget = 90,
-	tackle = 91,
-	jump = 92,
-	ladder = 93,
-	slipnslide = 94,
-	comingoutdoor = 95,
-	smirk = 96,
-	Sjump = 97,
-	victory = 98,
-	Sjumpprep = 99,
-	crouch = 100,
-	crouchjump = 101,
-	crouchslide = 102,
-	mach1 = 103,
-	mach2 = 104,
-	machslide = 105,
-	bump = 106,
-	hurt = 107,
-	freefall = 108,
-	hang = 109,
-	turning = 110,
-	freefallland = 111,
-	door = 112,
-	barrel = 113,
-	barreljump = 114,
-	barrelclimbwall = 115,
-	barrelslide = 116,
-	current = 117,
-	boulder = 118,
-	taxi = 119,
-	runonball = 120,
-	mach3 = 121,
-	freefallprep = 122,
-	Sjumpland = 123,
-	faceplant = 124,
-	rage = 125,
-	idle = 126,
-	bounce = 127,
-	charge = 128,
-	pizzagoblinthrow = 129,
-	turn = 130,
-	hitceiling = 131,
-	hitwall = 132,
-	unknown_1 = 133,
-	walk = 134,
-	fall = 135,
-	land = 136,
-	hit = 137,
-	stun = 138,
-	recovery = 139,
-	stomped = 140,
-	chase = 141,
-	spawnenemy = 142,
-	arena = 143,
-	arenaintro = 144,
-	arenaround = 145,
-	actor = 146,
-	Parry = 147,
-	golf = 148,
-	float = 149,
-	tube = 150,
-	unused_2 = 151,
-	policetaxi = 152,
-	shoulderbash = 153,
-	pummel = 154,
-	staggered = 155,
-	thrown = 156,
-	boss_supershoulderbash = 157,
-	boss_superattackstart = 158,
-	boss_superattackcharge = 159,
-	boss_superattack = 160,
-	boss_shoulderturn = 161,
-	boss_fistmatch = 162,
-	boss_fistmatchend = 163,
-	boss_groundpunchstart = 164,
-	slipbanan = 165,
-	boss_millionpunch = 166,
-	boss_skateboardturn = 167,
-	boss_bombkick = 168,
-	boss_bombpogo = 169,
-	boss_jetpackstart = 170,
-	boss_jetpack = 171,
-	boss_jetpackcancel = 172,
-	boss_jetpackspin = 173,
-	boss_shield = 174,
-	boss_helicopterhat = 175,
-	boss_panicjump = 176,
-	boss_smokebombstart = 177,
-	boss_smokebombcrawl = 178,
-	boss_springshoes = 179,
-	boss_cardboard = 180,
-	boss_cardboardend = 181,
-	boss_mockery = 182,
-	bombdelete = 183,
-	rocket = 184,
-	rocketslide = 185,
-	gotoplayer = 186,
-	trickjump = 187,
-	totem = 188,
-	underground = 189,
-	ridecow = 190,
-	ratmount = 191,
-	ratmountjump = 192,
-	ratmountattack = 193,
-	ratmountspit = 194,
-	ratmountclimbwall = 195,
-	ratmounthurt = 196,
-	ratmountgroundpound = 197,
-	ratmountbounce = 198,
-	unused_3 = 199,
-	ratmountballoon = 200,
-	ratmounttumble = 201,
-	ratmountgrind = 202,
-	ratmounttrickjump = 203,
-	ratgrabbed = 204,
-	blockstance = 205,
-	balloon = 206,
-	debugstate = 207,
-	trashjumpprep = 208,
-	trashjump = 209,
-	trashroll = 210,
-	stringfling = 211,
-	stringjump = 212,
-	noisejetpack = 213,
-	spiderweb = 214,
-	robotidle = 215,
-	robotintro = 216,
-	robotroaming = 217,
-	robotchase = 218,
-	flushidle = 219,
-	flushtransition = 220,
-	animatronic = 221,
-	pizzaface_moustache = 222,
-	pizzaface_mouth = 223,
-	pizzaface_eyes = 224,
-	pizzaface_nose = 225,
-	pizzaface_ram = 226,
-	pizzaface_phase2transition = 227,
-	pizzahead_look = 228,
-	pizzahead_fishing = 229,
-	unused_4 = 230,
-	pizzahead_bombrun = 231,
-	pizzahead_npcthrow = 232,
-	pizzahead_portraitthrow = 233,
-	pizzahead_enguarde = 234,
-	pizzahead_sexypicture = 235,
-	pizzahead_pullinglevel = 236,
-	pizzahead_eat = 237,
-	pizzahead_surprisebox = 238,
-	pizzahead_spinningrun = 239,
-	pizzahead_spinningkick = 240,
-	pizzahead_spinningpunch = 241,
-	pizzahead_groundpunch = 242,
-	pizzahead_bigkick = 243,
-	pizzahead_slamhead = 244,
-	pizzahead_slamhead2 = 245,
-}
-
+// run state funcs
 switch (state)
 {
     case states.normal:
@@ -916,9 +668,7 @@ if (verticalbuffer > 0)
     verticalbuffer--;
 
 if (!scr_slope())
-{
     angle = 0;
-}
 else if (!place_meeting(x, y + 1, obj_solid))
 {
     with (instance_place(x, y + 1, obj_slope))
@@ -931,20 +681,14 @@ else if (!place_meeting(x, y + 1, obj_solid))
                 other.angle = -15;
         }
         else if (sign(image_xscale) == 1)
-        {
             other.angle = 30;
-        }
         else
-        {
             other.angle = -30;
-        }
     }
 }
 
 if (grounded && vsp > 0)
-{
     icemomentum = place_meeting(x, y + 1, obj_iceblock) || place_meeting(x, y + 1, obj_iceblockslope);
-}
 else if (icemomentum)
 {
     if (xscale != dir && movespeed != 0 && state == states.jump)
@@ -1016,9 +760,7 @@ if (state == states.lungeattack)
     lunge_buffer = 14;
 
 if (blur_effect > 0)
-{
     blur_effect--;
-}
 else if (state == states.tumble || state == states.ratmountbounce || state == states.ratmountattack || state == states.handstandjump || ((state == states.barrelslide && movespeed >= barrel_rollspeed_threshold) || (state == states.grab && sprite_index == spr_swingding && swingdingdash <= 0) || (state == states.punch && (sprite_index == spr_player_breakdanceuppercut || sprite_index == spr_player_breakdanceuppercutend)) || state == states.freefall || state == states.lungeattack))
 {
     blur_effect = 2;
@@ -1054,9 +796,7 @@ if (invhurt_buffer > 0)
 if (state == states.hurt)
 {
     if (hurt_buffer > 0)
-    {
         hurt_buffer--;
-    }
     else
     {
         invhurt_buffer = invhurt_max;
@@ -1150,9 +890,7 @@ if (pogochargeactive == 1)
     pogocharge--;
 }
 else
-{
     flashflicker = 0;
-}
 
 if (state != states.throwing)
     kickbomb = 0;
@@ -1298,6 +1036,7 @@ if (object_index == obj_player1)
         global.style -= 0.05;
 }
 
+#region Player Input Buffers
 if (key_jump && !grounded && (state == states.mach2 || state == states.mach3) && (state != (states.climbwall & walljumpbuffer)) <= 0)
     input_buffer_walljump = 24;
 
@@ -1324,6 +1063,7 @@ if (input_down_buffer > 0)
 
 if (input_buffer_walljump > 0)
     input_buffer_walljump--;
+#endregion
 
 if (key_particles == 1)
     create_particle(x + random_range(-25, 25), y + random_range(-35, 25), particle.keyparticles, 0);
@@ -1455,14 +1195,10 @@ if (character != "M")
             mask_index = spr_crouchmask;
     }
     else if (place_meeting(x, y, obj_solid))
-    {
         mask_index = spr_crouchmask;
-    }
 }
 else
-{
     mask_index = spr_pepperman_mask;
-}
 
 if (character == "S" && state == states.bombpep)
     mask_index = spr_player_mask;

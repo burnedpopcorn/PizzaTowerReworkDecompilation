@@ -5,9 +5,7 @@ function boss_pizzahead_phase3normal()
     hitplayer = 0;
     
     if (attackbuffer > 0)
-    {
         attackbuffer--;
-    }
     else
     {
         attackbuffer = 30;
@@ -78,9 +76,7 @@ function boss_pizzahead_spinningkick()
     hsp = Approach(hsp, 0, 0.3);
     
     if (kickbuffer > 0)
-    {
         kickbuffer--;
-    }
     else
     {
         state = states.normal;
@@ -103,9 +99,7 @@ function boss_pizzahead_spinningpunch()
     hsp = Approach(hsp, 0, 0.3);
     
     if (kickbuffer > 0)
-    {
         kickbuffer--;
-    }
     else
     {
         state = states.normal;
@@ -133,9 +127,7 @@ function boss_pizzahead_bigkick()
     hsp = 0;
     
     if (kickbuffer > 0)
-    {
         kickbuffer--;
-    }
     else
     {
         state = states.normal;
@@ -148,9 +140,7 @@ function boss_pizzahead_slamhead()
     hsp = Approach(hsp, 0, 1);
     
     if (slambuffer > 0)
-    {
         slambuffer--;
-    }
     else
     {
         state = states.normal;

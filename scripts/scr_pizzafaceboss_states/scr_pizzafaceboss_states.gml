@@ -1,9 +1,7 @@
 function boss_pizzaface_phase1_decideattack()
 {
     if (attackbuffer > 0)
-    {
         attackbuffer--;
-    }
     else
     {
         attackbuffer = attackbuffermax;
@@ -11,9 +9,9 @@ function boss_pizzaface_phase1_decideattack()
         if (!has_attacked && lostattacks > 0)
         {
             has_attacked = 1;
-            var choseattack = -4;
+            var choseattack = noone;
             
-            while (choseattack == -4)
+            while (choseattack == noone)
                 choseattack = phase1attacks[irandom_range(1, array_length(phase1attacks)) - 1];
             
             state = choseattack;
@@ -61,9 +59,7 @@ function boss_pizzaface_phase1normal()
         floatdir *= -1;
     
     if (hp > ((max_hp / 3) * 2))
-    {
         boss_pizzaface_phase1_decideattack();
-    }
     else
     {
         transitioncutscene = 0;
@@ -90,9 +86,7 @@ function boss_pizzaface_moustache()
     hsp = 0;
     
     if (!grounded)
-    {
         vsp = 10;
-    }
     else if (!shot && !instance_exists(obj_moustachehitbox))
     {
         shot = 1;
@@ -117,9 +111,7 @@ function boss_pizzaface_eyes()
     vsp = 0;
     
     if (x == (room_width / 2) && !grounded)
-    {
         vsp = 10;
-    }
     else if (grounded)
     {
         if (eyesbuffer == -1)
@@ -139,13 +131,9 @@ function boss_pizzaface_eyes()
             }
         }
         else if (eyesbuffer > 0)
-        {
             eyesbuffer--;
-        }
         else
-        {
             state = states.normal;
-        }
     }
 }
 
@@ -157,9 +145,7 @@ function boss_pizzaface_mouth()
     if (mouthcount > 0)
     {
         if (mouthbuffer > 0)
-        {
             mouthbuffer--;
-        }
         else
         {
             mouthcount--;
@@ -168,9 +154,7 @@ function boss_pizzaface_mouth()
         }
     }
     else
-    {
         state = states.normal;
-    }
 }
 
 function boss_pizzaface_nose()

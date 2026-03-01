@@ -7,7 +7,7 @@ with (other)
     else if (!isgustavo && state != states.ghost && state != states.ghostpossess && state != states.actor && state != states.Parry && state != states.gotoplayer)
     {
         scr_losepoints();
-        tv_push_prompt_once(tv_create_prompt("This is the ghost transformation text", UnknownEnum.Value_2, 2070, 3), "ghost");
+        tv_push_prompt_once(tv_create_prompt("This is the ghost transformation text", tvprompt.transfo, spr_tv_ghost, 3), "ghost");
         grav = grav / 2;
         state = states.ghost;
         sprite_index = spr_ghostidle;

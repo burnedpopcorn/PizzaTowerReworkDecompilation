@@ -11,7 +11,7 @@ if (sprite_index == spr_boxcrusher_fall)
 else if (sprite_index == spr_boxcrusher_land)
 {
     if (other.state != states.boxxedpep)
-        tv_push_prompt_once(tv_create_prompt("This is the boxxed transformation text", UnknownEnum.Value_2, 2614, 3), "boxxedpep");
+        tv_push_prompt_once(tv_create_prompt("This is the boxxed transformation text", tvprompt.transfo, spr_tv_boxxedpep, 3), "boxxedpep");
     
     other.state = states.boxxedpep;
     

@@ -1,7 +1,7 @@
-function scr_string_split(arg0, arg1)
+function scr_string_split(_string, _string_split)
 {
-    my_string = arg0;
-    explode = arg1;
+    my_string = _string;
+    explode = _string_split;
     numbers = string_count(explode, my_string);
     
     for (i = 0; i < numbers; i += 1)

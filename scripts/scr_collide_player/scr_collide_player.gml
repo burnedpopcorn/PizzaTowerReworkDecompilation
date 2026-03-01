@@ -8,9 +8,7 @@ function scr_collide_player()
     repeat (abs(vsp_final))
     {
         if (!scr_solid_player(x, y + sign(vsp_final)))
-        {
             y += sign(vsp_final);
-        }
         else
         {
             vsp = 0;
@@ -30,9 +28,7 @@ function scr_collide_player()
             y++;
         
         if (!scr_solid_player(x + sign(hsp_final), y))
-        {
             x += sign(hsp_final);
-        }
         else
         {
             hsp = 0;
@@ -43,11 +39,11 @@ function scr_collide_player()
     if (vsp < 20)
         vsp += grav;
     
-    if (platformid != -4)
+    if (platformid != noone)
     {
         if (vsp < -1 || !instance_exists(platformid) || (!place_meeting(x, y + 16, platformid) || !place_meeting(x, y + 32, platformid)))
         {
-            platformid = -4;
+            platformid = noone;
             y = floor(y);
         }
         else
@@ -95,6 +91,6 @@ function scr_collide_player()
     grinding = !place_meeting(x, y, obj_grindrail) && place_meeting(x, y + 1, obj_grindrail);
     grounded |= grinding;
     
-    if (platformid != -4 || (place_meeting(x, y + 1, obj_movingplatform) && !place_meeting(x, y - 3, obj_movingplatform)) || place_meeting(x, y + 8, 79 && !place_meeting(x, y + 6, obj_movingplatform)))
+    if (platformid != noone || (place_meeting(x, y + 1, obj_movingplatform) && !place_meeting(x, y - 3, obj_movingplatform)) || place_meeting(x, y + 8, 79 && !place_meeting(x, y + 6, obj_movingplatform)))
         grounded = 1;
 }

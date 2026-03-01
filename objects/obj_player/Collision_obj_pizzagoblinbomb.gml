@@ -17,7 +17,7 @@ if (state != states.boxxedpepspin)
                 playerid = other.id;
             }
             
-            tv_push_prompt_once(tv_create_prompt("This is the bomb transformation text", UnknownEnum.Value_2, 2463, 3), "bombpep");
+            tv_push_prompt_once(tv_create_prompt("This is the bomb transformation text", tvprompt.transfo, spr_tv_bombpep, 3), "bombpep");
         }
     }
 }

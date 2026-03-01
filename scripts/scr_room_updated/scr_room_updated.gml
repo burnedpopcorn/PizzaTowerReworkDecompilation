@@ -1,4 +1,4 @@
-function scr_room_updated(arg0)
+function scr_room_updated(_room)
 {
     with (obj_player)
     {
@@ -8,5 +8,5 @@ function scr_room_updated(arg0)
         verticalhallway = savedverticalhallway;
     }
     
-    room_goto_live(arg0);
+    room_goto_live(_room);
 }

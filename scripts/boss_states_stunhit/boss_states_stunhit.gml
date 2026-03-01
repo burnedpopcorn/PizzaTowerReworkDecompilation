@@ -2,13 +2,8 @@ function state_boss_stun()
 {
     switch (hp)
     {
-        case -1:
-            grav = 1.1;
-            break;
-        
-        case -2:
-            grav = 1.3;
-            break;
+        case -1: grav = 1.1; break;
+        case -2: grav = 1.3; break;
     }
     
     stunned -= 1;

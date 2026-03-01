@@ -1,28 +1,28 @@
-function scr_solid(arg0, arg1)
+function scr_solid(_x, _y)
 {
     var old_x = x;
     var old_y = y;
-    x = arg0;
-    y = arg1;
+    x = _x;
+    y = _y;
     
     if (place_meeting(x, y, obj_solid) || place_meeting(x, y, obj_ghostwall) || place_meeting(x, y, obj_mach3solid))
     {
         x = old_x;
         y = old_y;
-        return 1;
+        return true;
     }
     
     if (y > old_y && place_meeting(x, y, obj_platform))
     {
         var num = instance_place_list(x, y, obj_platform, global.instancelist, false);
-        var _collided = 0;
+        var _collided = false;
         
         for (var i = 0; i < num; i++)
         {
             var b = global.instancelist[| i];
             
             if (id != b.id && !place_meeting(x, old_y, b) && place_meeting(x, y, b))
-                _collided = 1;
+                _collided = true;
         }
         
         ds_list_clear(global.instancelist);
@@ -31,7 +31,7 @@ function scr_solid(arg0, arg1)
         {
             x = old_x;
             y = old_y;
-            return 1;
+            return true;
         }
     }
     
@@ -39,17 +39,17 @@ function scr_solid(arg0, arg1)
     {
         x = old_x;
         y = old_y;
-        return 1;
+        return true;
     }
     
     x = old_x;
     y = old_y;
-    return 0;
+    return false;
 }
 
-function check_slope(arg0)
+function check_slope(_obj)
 {
-    var slope = instance_place(x, y, arg0);
+    var slope = instance_place(x, y, _obj);
     
     if (slope)
     {
@@ -76,19 +76,19 @@ function check_slope(arg0)
             slope = slope_start - round(m * (object_side - bbox_left));
             
             if (other.bbox_bottom >= slope)
-                return 1;
+                return true;
         }
     }
     
-    return 0;
+    return false;
 }
 
-function scr_solid_slope(arg0, arg1)
+function scr_solid_slope(_x, _y)
 {
     var old_x = x;
     var old_y = y;
-    x = arg0;
-    y = arg1;
+    x = _x;
+    y = _y;
     
     if (check_slope(obj_slope))
     {
@@ -98,11 +98,11 @@ function scr_solid_slope(arg0, arg1)
         {
             x = old_x;
             y = old_y;
-            return 1;
+            return true;
         }
     }
     
     x = old_x;
     y = old_y;
-    return 0;
+    return false;
 }

@@ -1,14 +1,14 @@
-function scr_solid_player(arg0, arg1)
+function scr_solid_player(_x, _y)
 {
     var old_x = x;
     var old_y = y;
-    x = arg0;
-    y = arg1;
+    x = _x;
+    y = _y;
     
     if (place_meeting(x, y, obj_solid))
     {
         var num = instance_place_list(x, y, obj_solid, global.instancelist, false);
-        var _collided = 0;
+        var _collided = false;
         
         for (var i = 0; i < num; i++)
         {
@@ -18,18 +18,18 @@ function scr_solid_player(arg0, arg1)
             {
                 case obj_ghostwall:
                     if (state != states.ghost)
-                        _collided = 1;
+                        _collided = true;
                     
                     break;
                 
                 case obj_mach3solid:
                     if (state != states.mach3 && (state != states.machslide || sprite_index != spr_mach3boost) && (state != states.chainsaw || tauntstoredstate != states.mach3))
-                        _collided = 1;
+                        _collided = true;
                     
                     break;
                 
                 default:
-                    _collided = 1;
+                    _collided = true;
             }
             
             if (_collided)
@@ -42,21 +42,21 @@ function scr_solid_player(arg0, arg1)
         {
             x = old_x;
             y = old_y;
-            return 1;
+            return true;
         }
     }
     
     if (y > old_y && state != states.ladder && place_meeting(x, y, obj_platform))
     {
         var num = instance_place_list(x, y, obj_platform, global.instancelist, false);
-        var _collided = 0;
+        var _collided = false;
         
         for (var i = 0; i < num; i++)
         {
             var b = global.instancelist[| i];
             
             if (!place_meeting(x, old_y, b) && place_meeting(x, y, b))
-                _collided = 1;
+                _collided = true;
         }
         
         ds_list_clear(global.instancelist);
@@ -65,7 +65,7 @@ function scr_solid_player(arg0, arg1)
         {
             x = old_x;
             y = old_y;
-            return 1;
+            return true;
         }
     }
     
@@ -75,7 +75,7 @@ function scr_solid_player(arg0, arg1)
         {
             x = old_x;
             y = old_y;
-            return 1;
+            return true;
         }
     }
     
@@ -83,7 +83,7 @@ function scr_solid_player(arg0, arg1)
     {
         x = old_x;
         y = old_y;
-        return 1;
+        return true;
     }
     
     if (check_slope_player(obj_grindrailslope))
@@ -92,18 +92,18 @@ function scr_solid_player(arg0, arg1)
         {
             x = old_x;
             y = old_y;
-            return 1;
+            return true;
         }
     }
     
     x = old_x;
     y = old_y;
-    return 0;
+    return false;
 }
 
-function check_slope_player(arg0)
+function check_slope_player(_obj)
 {
-    var slope = instance_place(x, y, arg0);
+    var slope = instance_place(x, y, _obj);
     
     if (slope)
     {
@@ -130,9 +130,9 @@ function check_slope_player(arg0)
             slope = slope_start - round(m * (object_side - bbox_left));
             
             if (other.bbox_bottom >= slope)
-                return 1;
+                return true;
         }
     }
     
-    return 0;
+    return false;
 }

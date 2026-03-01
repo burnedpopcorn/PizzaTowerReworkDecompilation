@@ -1,9 +1,15 @@
+enum noise_dist
+{
+	none = 0,
+	close = 1,
+	far = 2,
+	anywhere = 3,
+}
+
 function boss_noise_decide_attack()
 {
     if (attack_cooldown > 0)
-    {
         attack_cooldown--;
-    }
     else if (attack_cooldown == 0)
     {
         current_attack = get_attack();
@@ -16,12 +22,10 @@ function boss_noise_decide_attack()
 function get_attack()
 {
     var chance = irandom(100) > 40;
-    var c = UnknownEnum.Value_0;
+    var c = states.normal;
     
     if (chance)
-    {
         c = attack_pool[phase - 1][irandom(array_length(attack_pool[phase - 1]) - 1)];
-    }
     else
     {
         var minphase = !angry ? 0 : 6;
@@ -33,12 +37,13 @@ function get_attack()
     return c;
 }
 
+#region Do Attack Functions
 function boss_noise_do_attack()
 {
     targetstunned = 0;
     state = current_attack;
     attack_cooldown = attack_max[phase - 1];
-    current_behaviour = UnknownEnum.Value_0;
+    current_behaviour = noise_dist.none;
     image_xscale = (targetplayer.x != x) ? sign(targetplayer.x - x) : image_xscale;
     
     if (!angry)
@@ -261,7 +266,8 @@ function noise_do_attack_angry()
             break;
     }
 }
-
+#endregion
+#region Behaviour Functions
 function noise_behaviour_none()
 {
     move = 0;
@@ -294,13 +300,9 @@ function noise_behaviour_none()
             image_speed = 0.6;
     }
     else if (movespeed > 0)
-    {
         movespeed -= 0.1;
-    }
     else if (movespeed <= 0)
-    {
         movespeed = 0;
-    }
     
     sprite_index = (hsp != 0) ? walkspr : idlespr;
     image_xscale = (hsp != 0) ? sign(hsp) : image_xscale;
@@ -330,13 +332,9 @@ function noise_behaviour_close()
             image_speed = 0.6;
     }
     else if (movespeed > 0)
-    {
         movespeed -= 0.1;
-    }
     else if (movespeed <= 0)
-    {
         movespeed = 0;
-    }
     
     sprite_index = (hsp != 0) ? walkspr : idlespr;
     image_xscale = (hsp != 0) ? sign(hsp) : image_xscale;
@@ -384,30 +382,29 @@ function noise_behaviour_far()
         }
     }
     else
-    {
         boss_noise_do_attack();
-    }
 }
-
+#endregion
+#region State Functions
 function boss_noise_normal()
 {
     boss_noise_decide_attack();
     
     switch (current_behaviour)
     {
-        case UnknownEnum.Value_0:
+        case noise_dist.none:
             noise_behaviour_none();
             break;
         
-        case UnknownEnum.Value_1:
+        case noise_dist.close:
             noise_behaviour_close();
             break;
         
-        case UnknownEnum.Value_3:
+        case noise_dist.anywhere:
             noise_behaviour_anywhere();
             break;
         
-        case UnknownEnum.Value_2:
+        case noise_dist.far:
             noise_behaviour_far();
             break;
     }
@@ -446,9 +443,7 @@ function boss_noise_handstandjump()
     if (spin_count > 0 || spinskateboard)
     {
         if (spin_buffer > 0)
-        {
             spin_buffer--;
-        }
         else if (spinskateboard)
         {
             state = states.skateboard;
@@ -483,9 +478,7 @@ function boss_noise_crouchslide()
     hsp = image_xscale * movespeed;
     
     if (movespeed > 0)
-    {
         movespeed -= 0.35;
-    }
     else
     {
         movespeed = 0;
@@ -725,15 +718,11 @@ function boss_noise_pogo()
             bombpogoinst = 1;
         }
         else if (dx > tx)
-        {
             bombpogoinst = 0;
-        }
     }
     
     if (pogo_buffer > 0)
-    {
         pogo_buffer--;
-    }
     else if (grounded)
     {
         movespeed = normal_spd;
@@ -820,13 +809,9 @@ function boss_noise_jetpackspin()
             movespeed += 0.1;
     }
     else if (movespeed > 0)
-    {
         movespeed -= 0.1;
-    }
     else
-    {
         movespeed = 0;
-    }
     
     if (hsp != 0)
         image_xscale = sign(hsp);
@@ -851,3 +836,4 @@ function boss_noise_jetpackspin()
         }
     }
 }
+#endregion

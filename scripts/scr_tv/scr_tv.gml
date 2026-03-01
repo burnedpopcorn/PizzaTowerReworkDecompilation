@@ -1,3 +1,10 @@
+enum tvprompt
+{
+	normal = 0,
+	trigger = 1,
+	transfo = 2,
+}
+
 function tv_set_idle()
 {
     with (obj_tv)
@@ -17,33 +24,33 @@ function tv_reset()
     }
 }
 
-function tv_create_prompt(arg0, arg1, arg2, arg3)
+function tv_create_prompt(_text, _type, _sprite, _scroll_speed)
 {
-    return [arg0, arg1, arg2, arg3];
+    return [_text, _type, _sprite, _scroll_speed];
 }
 
-function tv_push_prompt(arg0, arg1, arg2, arg3)
+function tv_push_prompt(_text, _type, _sprite, _scroll_speed)
 {
     with (obj_tv)
     {
-        var b = [arg0, arg1, arg2, arg3];
+        var b = [_text, _type, _sprite, _scroll_speed];
         var play = 0;
         
         switch (arg1)
         {
-            case UnknownEnum.Value_0:
+            case tvprompt.normal:
                 play = 1;
                 ds_list_insert(tvprompts_list, 0, b);
                 break;
             
-            case UnknownEnum.Value_1:
+            case tvprompt.trigger:
                 var placed = 0;
                 
                 for (var i = 0; i < ds_list_size(tvprompts_list); i++)
                 {
                     var b2 = tvprompts_list[| i];
                     
-                    if (b2[1] == UnknownEnum.Value_2)
+                    if (b2[1] == tvprompt.transfo)
                     {
                         if (i == 0)
                             play = 1;
@@ -59,7 +66,7 @@ function tv_push_prompt(arg0, arg1, arg2, arg3)
                 
                 break;
             
-            case UnknownEnum.Value_2:
+            case tvprompt.transfo:
                 ds_list_add(tvprompts_list, b);
                 break;
         }
@@ -69,45 +76,44 @@ function tv_push_prompt(arg0, arg1, arg2, arg3)
     }
 }
 
-function tv_push_prompt_array(arg0)
+function tv_push_prompt_array(_array)
 {
-    for (var i = 0; i < array_length(arg0); i++)
+    for (var i = 0; i < array_length(_array); i++)
     {
         with (obj_tv)
         {
-            var b = arg0[i];
+            var b = _array[i];
             tv_push_prompt(b[0], b[1], b[2], b[3]);
         }
     }
 }
 
-function tv_push_prompt_once(arg0, arg1)
+function tv_push_prompt_once(_prompt, _save_entry)
 {
     with (obj_tv)
     {
-        if (special_prompts == -4)
-            return 0;
+        if (special_prompts == noone)
+            return false;
         
-        var b = special_prompts[? arg1];
+        var b = special_prompts[? _save_entry];
         
         if (is_undefined(b))
-            return 0;
+            return false;
         
         if (b != 1)
         {
-            tv_push_prompt(arg0[0], arg0[1], arg0[2], arg0[3]);
-            special_prompts[? arg1] = 1;
+            tv_push_prompt(_prompt[0], _prompt[1], _prompt[2], _prompt[3]);
+            special_prompts[? _save_entry] = 1;
             ini_open_from_string(obj_savesystem.ini_str);
-            ini_write_real("Prompts", arg1, 1);
+            ini_write_real("Prompts", _save_entry, 1);
             obj_savesystem.ini_str = ini_close();
-            return 1;
+            return true;
         }
         
-        return 0;
+        return false;
     }
 }
 
-function tv_default_condition()
-{
+function tv_default_condition() {
     return place_meeting(x, y, obj_player);
 }

@@ -1,8 +1,8 @@
 depth = -500;
-DEBUG = 1;
+DEBUG = true;
 
 if (parameter_count() > 2)
-    DEBUG = 1;
+    DEBUG = true;
 
 if (!DEBUG)
 {
@@ -11,7 +11,7 @@ if (!DEBUG)
     for (var i = 0; i < n; i++)
     {
         if (parameter_string(i) == "-debug")
-            DEBUG = 1;
+            DEBUG = true;
     }
 }
 
@@ -21,10 +21,14 @@ if (!DEBUG)
 if (DEBUG)
 {
     active = 0;
+	
+	#region Give Key Command
     GIVEKEY = new DebugCommand("givekey", "", "", function()
     {
         global.key_inv = 1;
     });
+	#endregion
+	#region Load Test Command
     LOADTEST = new DebugCommand("loadtest", "", "", function()
     {
         with (obj_debugcontroller)
@@ -33,24 +37,30 @@ if (DEBUG)
             DoCommand("player_room rm_testing4 A");
         }
     });
-    SETCOMBO = new DebugCommand("set_combo", "Set the combo", "<combo> <combotime:optional>", function(arg0, arg1)
+	#endregion
+	#region Set Combo Command
+    SETCOMBO = new DebugCommand("set_combo", "Set the combo", "<combo> <combotime:optional>", function(_combo, _combotime)
     {
-        if (arg0 == undefined)
+        if (_combo == undefined)
             exit;
         
-        if (arg1 == undefined)
-            arg1 = 60;
+        if (_combotime == undefined)
+            _combotime = 60;
         
-        global.combo = arg0;
-        global.combotime = arg1;
+        global.combo = _combo;
+        global.combotime = _combotime;
         
         with (obj_player)
             supercharge = 10;
     });
+	#endregion
+	#region Give Heat Command
     GIVEHEAT = new DebugCommand("giveheat", "Gives heat", "", function()
     {
         global.style += 100;
     });
+	#endregion
+	#region Give All Toppins Command
     ALLTOPPINS = new DebugCommand("alltoppins", "Adds all the toppins", "", function()
     {
         if (!instance_exists(obj_pizzakincheese))
@@ -74,18 +84,20 @@ if (DEBUG)
         global.pineapplefollow = 1;
         global.shroomfollow = 1;
     });
-    PANIC = new DebugCommand("panic", "Toggles pizza time", "<minutes> <seconds>", function(arg0, arg1)
+	#endregion
+	#region Start Pizza Time Command
+    PANIC = new DebugCommand("panic", "Toggles pizza time", "<minutes> <seconds>", function(_minutes, _seconds)
     {
-        if (arg0 != undefined)
+        if (_minutes != undefined)
         {
-            arg0 = get_number_string(arg0);
-            global.minutes = arg0;
+            _minutes = get_number_string(_minutes);
+            global.minutes = _minutes;
         }
         
-        if (arg1 != undefined)
+        if (_seconds != undefined)
         {
-            arg1 = get_number_string(arg1);
-            global.seconds = clamp(arg1, 0, 60);
+            _seconds = get_number_string(_seconds);
+            global.seconds = clamp(_seconds, 0, 60);
         }
         
         global.panic = !global.panic;
@@ -93,152 +105,152 @@ if (DEBUG)
         if (global.panic)
             obj_camera.alarm[1] = 60;
     });
-    SHOW_COLLISIONS = new DebugCommand("showcollisions", "Shows the collisions", "<bool>", function(arg0)
+	#endregion
+	#region Show Collisions Command
+    SHOW_COLLISIONS = new DebugCommand("showcollisions", "Shows the collisions", "<bool>", function(_showcollisions)
     {
-        if (arg0 == undefined)
+        if (_showcollisions == undefined)
             exit;
         
-        arg0 = get_bool(arg0);
+        _showcollisions = get_bool(_showcollisions);
         
-        if (arg0 != undefined)
+        if (_showcollisions != undefined)
         {
-            showcollisions = arg0;
+            showcollisions = _showcollisions;
             event_perform(ev_other, ev_room_start);
         }
     });
-    SHOW_HUD = new DebugCommand("showhud", "Shows the HUD", "<bool>", function(arg0)
+	#endregion
+	#region Show HUD Command
+    SHOW_HUD = new DebugCommand("showhud", "Shows the HUD", "<bool>", function(_showhud)
     {
-        if (arg0 == undefined)
+        if (_showhud == undefined)
             exit;
         
-        arg0 = get_bool(arg0);
-        show_debug_message(!arg0);
+        _showhud = get_bool(_showhud);
+        show_debug_message(!_showhud);
         
-        if (arg0 != undefined)
+        if (_showhud != undefined)
         {
-            showhud = arg0;
+            showhud = _showhud;
             
             with (obj_tv)
             {
-                visible = arg0;
+                visible = _showhud;
                 show_debug_message(visible);
             }
             
             with (obj_camera)
             {
-                visible = arg0;
+                visible = _showhud;
                 show_debug_message(visible);
             }
             
             with (obj_roomname)
             {
-                visible = arg0;
+                visible = _showhud;
                 show_debug_message(visible);
             }
             
             with (obj_pigtotal)
             {
-                visible = arg0;
+                visible = _showhud;
                 show_debug_message(visible);
             }
         }
     });
-    PLAYER_ROOM = new DebugCommand("player_room", "Go to given room", "<targetRoom> <targetDoor>", function(arg0, arg1)
+	#endregion
+	#region Warp to Room Command
+    PLAYER_ROOM = new DebugCommand("player_room", "Go to given room", "<targetRoom> <targetDoor>", function(_targetRoom, _targetDoor)
     {
-        if (arg0 == undefined)
+        if (_targetRoom == undefined)
             exit;
         
-        if (arg1 == undefined)
+        if (_targetDoor == undefined)
             exit;
         
-        arg0 = asset_get_index(arg0);
+        _targetRoom = asset_get_index(_targetRoom);
         
-        if (arg0 == -1)
+        if (_targetRoom == -1)
             exit;
         
         with (obj_player)
         {
-            targetRoom = arg0;
-            targetDoor = arg1;
+            targetRoom = _targetRoom;
+            targetDoor = _targetDoor;
         }
         
         instance_create(x, y, obj_fadeout);
     });
-    CAMERA_ZOOM = new DebugCommand("camera_zoom", "Zoom", "<targetzoom> <spd>", function(arg0, arg1)
+	#endregion
+	#region Camera Zoom Command
+    CAMERA_ZOOM = new DebugCommand("camera_zoom", "Zoom", "<targetzoom> <spd>", function(_targetzoom, _spd)
     {
-        if (arg0 == undefined)
+        if (_targetzoom == undefined)
             exit;
         
-        if (arg1 != undefined)
-            arg1 = get_number_string(arg1);
+        if (_spd != undefined)
+            _spd = get_number_string(_spd);
         
         with (obj_camera)
         {
-            targetzoom = arg0;
+            targetzoom = _targetzoom;
             targetzoom = clamp(targetzoom, 0, max_zoom);
             
-            if (arg1 != undefined)
-                zoomspd = abs(arg1);
+            if (_spd != undefined)
+                zoomspd = abs(_spd);
         }
     });
+	#endregion
+	#region Destroy All Ice Blocks Command
     DESTROYICE = new DebugCommand("destroyice", "", "", function()
     {
         instance_destroy(obj_iceblock);
         instance_destroy(obj_iceblockslope);
     });
-    HARDMODE = new DebugCommand("hardmode", "Toggles hardmode", "<bool>", function(arg0)
+	#endregion
+	#region Enable Hard Mode
+    HARDMODE = new DebugCommand("hardmode", "Toggles hardmode", "<bool>", function(_hardmode)
     {
-        if (arg0 == undefined)
+        if (_hardmode == undefined)
             exit;
         
-        arg0 = get_bool(arg0);
-        show_debug_message(!arg0);
+        _hardmode = get_bool(_hardmode);
+        show_debug_message(!_hardmode);
         
-        if (arg0 != undefined)
+        if (_hardmode != undefined)
         {
-            global.hardmode = arg0;
+            global.hardmode = _hardmode;
             
             with (obj_hardmode)
                 event_perform(ev_other, ev_room_start);
         }
     });
-    PLAYER_SET_STATE = new DebugCommand("player_set_state", "Changes the player state", "<states.state>", function(arg0)
+	#endregion
+	#region Set Player State Command
+    PLAYER_SET_STATE = new DebugCommand("player_set_state", "Changes the player state", "<states.state>", function(_state)
     {
-        if (arg0 == undefined)
+        if (_state == undefined)
             exit;
         
-        arg0 = state_map[? arg0];
+        _state = state_map[? _state];
         
-        if (!is_undefined(arg0))
+        if (!is_undefined(_state))
         {
             with (obj_player)
             {
                 if (object_index == obj_player1 || global.coop)
                 {
-                    state = arg0;
+                    state = _state;
                     var _spr = sprite_index;
                     
-                    switch (arg0)
+                    switch (_state)
                     {
-                        case UnknownEnum.Value_0:
-                            _spr = spr_idle;
-                            break;
-                        
-                        case UnknownEnum.Value_24:
-                            _spr = spr_cheesepep_idle;
-                            break;
-                        
-                        case UnknownEnum.Value_47:
-                            _spr = spr_knightpepidle;
-                            break;
-                        
-                        case UnknownEnum.Value_10:
-                            _spr = spr_firemouth;
-                            break;
-                        
-                        case UnknownEnum.Value_191:
-                            _spr = spr_player_ratmountidle;
-                            break;
+                        case states.normal: _spr = spr_idle; break;
+                        case states.cheesepep: _spr = spr_cheesepep_idle; break;
+                        case states.knightpep: _spr = spr_knightpepidle; break;
+                        case states.firemouth: _spr = spr_firemouth; break;
+                        case states.ratmount: _spr = spr_player_ratmountidle; break;
                     }
                     
                     sprite_index = _spr;
@@ -247,15 +259,19 @@ if (DEBUG)
             }
         }
     });
+	#endregion
+	
     active = 0;
     showcollisions = 1;
     showhud = 1;
+	
     state_map = ds_map_create();
-    state_map[? "states.normal"] = UnknownEnum.Value_0;
-    state_map[? "states.cheesepep"] = UnknownEnum.Value_24;
-    state_map[? "states.knightpep"] = UnknownEnum.Value_47;
-    state_map[? "states.firemouth"] = UnknownEnum.Value_10;
-    state_map[? "states.ratmount"] = UnknownEnum.Value_191;
+    state_map[? "states.normal"] = states.normal;
+    state_map[? "states.cheesepep"] = states.cheesepep;
+    state_map[? "states.knightpep"] = states.knightpep;
+    state_map[? "states.firemouth"] = states.firemouth;
+    state_map[? "states.ratmount"] = states.ratmount;
+	
     command_list = ds_list_create();
     ds_list_add(command_list, DESTROYICE, SHOW_HUD, SHOW_COLLISIONS, PLAYER_ROOM, CAMERA_ZOOM, HARDMODE, PLAYER_SET_STATE, PANIC, ALLTOPPINS, GIVEHEAT);
     ds_list_add(command_list, SETCOMBO, GIVEKEY, LOADTEST);
@@ -266,22 +282,23 @@ if (DEBUG)
     search_w = 0;
     keyboard_string = "";
     
-    function FindCommand(arg0)
+	#region Command Functions
+    function FindCommand(_command)
     {
         for (var i = 0; i < ds_list_size(command_list); i++)
         {
             var b = command_list[| i];
             
-            if (b.command_id == arg0)
+            if (b.command_id == _command)
                 return b;
         }
         
         return undefined;
     }
     
-    function DoCommand(arg0)
+    function DoCommand(_command_str)
     {
-        var commands = string_split(arg0, " ");
+        var commands = string_split(_command_str, " ");
         
         if (array_length(commands) > 1)
         {
@@ -289,72 +306,74 @@ if (DEBUG)
             
             if (c != undefined)
             {
-                TextList_Add(UnknownEnum.Value_1, arg0);
+                TextList_Add(UnknownEnum.Value_1, _command_str);
                 array_delete(commands, 0, 2);
                 c.Invoke(commands);
-                return 1;
+                return true;
             }
             else
             {
-                TextList_Add(UnknownEnum.Value_0, arg0);
+                TextList_Add(UnknownEnum.Value_0, _command_str);
                 TextList_Add(UnknownEnum.Value_3, "Invalid command");
             }
         }
         else
         {
-            TextList_Add(UnknownEnum.Value_0, arg0);
+            TextList_Add(UnknownEnum.Value_0, _command_str);
             TextList_Add(UnknownEnum.Value_3, "No text typed");
         }
         
-        return 0;
+        return false;
     }
-    
-    function GetDouble(arg0)
+    #endregion
+	#region String to Value Functions
+    function GetDouble(_str)
     {
-        var n = string_digits(arg0);
+        var n = string_digits(_str);
         
         if (n != undefined && n != "")
         {
-            n = real(arg0);
+            n = real(_str);
             return n;
         }
         
         return undefined;
     }
     
-    function get_bool(arg0)
+    function get_bool(_str)
     {
-        if (arg0 == "true")
+        if (_str == "true")
         {
-            arg0 = 1;
-            return arg0;
+            _str = true;
+            return _str;
         }
-        else if (arg0 == "false")
+        else if (_str == "false")
         {
-            arg0 = 0;
-            return arg0;
+            _str = false;
+            return _str;
         }
-        else if (is_real(real(string_digits(arg0))))
+        else if (is_real(real(string_digits(_str))))
         {
-            arg0 = bool(real(string_digits(arg0)));
-            return arg0;
+            _str = bool(real(string_digits(_str)));
+            return _str;
         }
         
         return undefined;
     }
     
-    function get_number_string(arg0)
+    function get_number_string(_str)
     {
-        var n = arg0;
+        var n = _str;
         
-        if (is_string(arg0))
+        if (is_string(_str))
         {
-            n = real(string_digits(arg0));
+            n = real(string_digits(_str));
             
-            if (string_char_at(arg0, 1) == "-")
-                n = -real(string_digits(arg0));
+            if (string_char_at(_str, 1) == "-")
+                n = -real(string_digits(_str));
         }
         
         return n;
     }
+	#endregion
 }

@@ -25,9 +25,7 @@ function boss_pizzaface_phase2transition()
             vsp = 0;
             
             if (transitionbuffer > 0)
-            {
                 transitionbuffer--;
-            }
             else
             {
                 transitionstate++;
@@ -73,9 +71,7 @@ function boss_pizzahead_look()
     sprite_index = spr_pizzahead_look;
     
     if (lookbuffer > 0)
-    {
         lookbuffer--;
-    }
     else if (!fish)
     {
         image_xscale *= -1;
@@ -93,9 +89,7 @@ function boss_pizzahead_fishing()
     sprite_index = spr_pizzahead_fishing;
     
     if (fishingbuffer > 0)
-    {
         fishingbuffer--;
-    }
     else
     {
         state = choose(states.pizzahead_sexypicture, states.pizzahead_pullinglevel, states.pizzahead_surprisebox, states.pizzahead_eat, states.pizzahead_bombrun, states.pizzahead_npcthrow, states.pizzahead_portraitthrow, states.pizzahead_enguarde);
@@ -204,9 +198,7 @@ function boss_pizzahead_bombrun()
             image_xscale = sign(hsp);
         
         if (bombtimer > 0)
-        {
             bombtimer--;
-        }
         else
         {
             state = states.normal;
@@ -279,13 +271,9 @@ function boss_pizzahead_npcthrow()
         npcbuffer = 50;
     }
     else if (npcbuffer > 0)
-    {
         npcbuffer--;
-    }
     else
-    {
         state = states.normal;
-    }
 }
 
 function boss_pizzahead_portraitthrow()
@@ -311,13 +299,9 @@ function boss_pizzahead_portraitthrow()
             npcbuffer = 50;
         }
         else if (npcbuffer > 0)
-        {
             npcbuffer--;
-        }
         else
-        {
             state = states.normal;
-        }
     }
 }
 
@@ -336,9 +320,7 @@ function boss_pizzahead_enguarde()
     momentum = Approach(momentum, 0, 0.05);
     
     if (enguard_buffer > 0)
-    {
         enguard_buffer--;
-    }
     else
     {
         state = states.normal;
@@ -356,9 +338,7 @@ function boss_pizzahead_enguarde()
 function boss_pizzahead_sexypicture()
 {
     if (picturebuffer > 0)
-    {
         picturebuffer--;
-    }
     else if (substate == 0)
     {
         substate++;
@@ -383,9 +363,7 @@ function boss_pizzahead_pullinglevel()
         sprite_index = spr_pizzahead_pullinglevel1;
         
         if (pullbuffer > 0)
-        {
             pullbuffer--;
-        }
         else
         {
             pullbuffer = 200;
@@ -398,9 +376,7 @@ function boss_pizzahead_pullinglevel()
         sprite_index = spr_pizzahead_pullinglevel2;
         
         if (spawnbuffer > 0)
-        {
             spawnbuffer--;
-        }
         else
         {
             spawnbuffer = 40;
@@ -415,9 +391,7 @@ function boss_pizzahead_pullinglevel()
         }
         
         if (pullbuffer > 0)
-        {
             pullbuffer--;
-        }
         else
         {
             image_xscale *= -1;
@@ -441,9 +415,7 @@ function boss_pizzahead_eat()
         sprite_index = spr_pizzahead_eat1;
         
         if (eatbuffer > 0)
-        {
             eatbuffer--;
-        }
         else
         {
             if (b)
@@ -458,9 +430,7 @@ function boss_pizzahead_eat()
         sprite_index = spr_pizzahead_eat2;
         
         if (eatbuffer > 0)
-        {
             eatbuffer--;
-        }
         else
         {
             instance_destroy(eatID);

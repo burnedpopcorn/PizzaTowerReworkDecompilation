@@ -1,51 +1,50 @@
-function Approach(arg0, arg1, arg2)
+function Approach(a, b, amount)
 {
-    if (arg0 < arg1)
+    if (a < b)
     {
-        arg0 += arg2;
-        
-        if (arg0 > arg1)
-            return arg1;
+        a += amount;
+		if (a > b) 
+			return b;
     }
     else
     {
-        arg0 -= arg2;
-        
-        if (arg0 < arg1)
-            return arg1;
+        a -= amount;
+        if (a < b)
+            return b;
     }
     
-    return arg0;
+    return a;
 }
 
-function camera_zoom(arg0, arg1)
+function camera_zoom(_zoom_target, _zoom_speed)
 {
     with (obj_camera)
     {
-        targetzoom = arg0;
+        targetzoom = _zoom_target;
         targetzoom = clamp(targetzoom, 0, max_zoom);
         
-        if (arg1 != undefined)
-            zoomspd = abs(arg1);
+        if (_zoom_speed != undefined)
+            zoomspd = abs(_zoom_speed);
     }
 }
 
-function camera_set_zoom(arg0)
+function camera_set_zoom(_zoom)
 {
     with (obj_camera)
-        zoom = arg0;
+        zoom = _zoom;
 }
 
-function try_solid(arg0, arg1, arg2, arg3)
+// _obj is never used, but old code means it can't be easily removed
+function try_solid(_xplus, _yplus, _obj, _iterations)
 {
     var old_x = x;
     var old_y = y;
     var n = -1;
     
-    for (var i = 0; i < arg3; i++)
+    for (var i = 0; i < _iterations; i++)
     {
-        x += arg0;
-        y += arg1;
+        x += _xplus;
+        y += _yplus;
         
         if (!scr_solid(x, y))
         {
@@ -59,11 +58,11 @@ function try_solid(arg0, arg1, arg2, arg3)
     return n;
 }
 
-function ledge_bump(arg0)
+function ledge_bump(_px)
 {
     var old_x = x;
     x += (xscale * 4);
-    var ty = try_solid(0, -1, obj_solid, arg0);
+    var ty = try_solid(0, -1, obj_solid, _px);
     x = old_x;
     
     if (ty != -1)
@@ -74,34 +73,34 @@ function ledge_bump(arg0)
         if (scr_solid(x, y))
         {
             x = old_x;
-            return 1;
+            return true;
         }
         
-        return 0;
+        return false;
     }
     
-    return 1;
+    return true;
 }
 
-function instance_create_unique(arg0, arg1, arg2)
+function instance_create_unique(_x, _y, _obj)
 {
-    if (instance_exists(arg2))
-        return -4;
+    if (instance_exists(_obj))
+        return noone;
     
-    var b = instance_create(arg0, arg1, arg2);
+    var b = instance_create(_x, _y, _obj);
     return b;
 }
 
-function get_solid_difference(arg0, arg1, arg2)
+function get_solid_difference(_x, _y, _iterations)
 {
     var old_x = x;
     var old_y = y;
     var n = 0;
     
-    for (var i = 0; i < arg2; i++)
+    for (var i = 0; i < _iterations; i++)
     {
-        x += arg0;
-        y += arg1;
+        x += _x;
+        y += _y;
         
         if (!scr_solid(x, y))
             n++;
@@ -132,7 +131,7 @@ function concat()
     return _string;
 }
 
-function ds_list_add_unique(arg0)
+function ds_list_add_unique(_id)
 {
     if (argument_count > 1)
     {
@@ -140,38 +139,35 @@ function ds_list_add_unique(arg0)
         {
             var b = argument[i];
             
-            if (ds_list_find_index(arg0, b) == -1)
-                ds_list_add(arg0, b);
+            if (ds_list_find_index(_id, b) == -1)
+                ds_list_add(_id, b);
         }
     }
 }
 
-function point_in_camera(arg0, arg1, arg2)
+function point_in_camera(_x, _y, _cam)
 {
-    var cam_x = camera_get_view_x(arg2);
-    var cam_y = camera_get_view_y(arg2);
-    var cam_w = camera_get_view_width(arg2);
-    var cam_h = camera_get_view_height(arg2);
-    return point_in_rectangle(arg0, arg1, cam_x, cam_y, cam_x + cam_w, cam_y + cam_h);
+    var cam_x = camera_get_view_x(_cam);
+    var cam_y = camera_get_view_y(_cam);
+    var cam_w = camera_get_view_width(_cam);
+    var cam_h = camera_get_view_height(_cam);
+    return point_in_rectangle(_x, _y, cam_x, cam_y, cam_x + cam_w, cam_y + cam_h);
 }
 
-function point_in_camera_ext(arg0, arg1, arg2, arg3, arg4)
+function point_in_camera_ext(_x, _y, _cam, _xpad, _ypad)
 {
-    var cam_x = camera_get_view_x(arg2);
-    var cam_y = camera_get_view_y(arg2);
-    var cam_w = camera_get_view_width(arg2);
-    var cam_h = camera_get_view_height(arg2);
-    return point_in_rectangle(arg0, arg1, cam_x - arg3, cam_y - arg4, cam_x + cam_w + arg3, cam_y + cam_h + arg4);
+    var cam_x = camera_get_view_x(_cam);
+    var cam_y = camera_get_view_y(_cam);
+    var cam_w = camera_get_view_width(_cam);
+    var cam_h = camera_get_view_height(_cam);
+    return point_in_rectangle(_x, _y, cam_x - _xpad, cam_y - _ypad, cam_x + cam_w + _xpad, cam_y + cam_h + _ypad);
 }
 
-function bbox_in_camera(arg0, arg1)
+function bbox_in_camera(_cam, _padding = 0)
 {
-    if (is_undefined(arg1))
-        arg1 = 0;
-    
-    var cam_x = camera_get_view_x(arg0);
-    var cam_y = camera_get_view_y(arg0);
-    var cam_w = camera_get_view_width(arg0);
-    var cam_h = camera_get_view_height(arg0);
-    return bbox_left < (cam_x + cam_w + arg1) && bbox_right > (cam_x - arg1) && bbox_top < (cam_y + cam_h + arg1) && bbox_bottom > (cam_y - arg1);
+    var cam_x = camera_get_view_x(_cam);
+    var cam_y = camera_get_view_y(_cam);
+    var cam_w = camera_get_view_width(_cam);
+    var cam_h = camera_get_view_height(_cam);
+    return bbox_left < (cam_x + cam_w + _padding) && bbox_right > (cam_x - _padding) && bbox_top < (cam_y + cam_h + _padding) && bbox_bottom > (cam_y - _padding);
 }

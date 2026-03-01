@@ -73,6 +73,7 @@ function boss_mrstick_decide_attack()
     }
 }
 
+#region State Functions
 function boss_mrstick_normal()
 {
     image_speed = 0.35;
@@ -107,13 +108,9 @@ function boss_mrstick_normal()
             image_speed = 0.6;
     }
     else if (movespeed > 0)
-    {
         movespeed -= 0.1;
-    }
     else if (movespeed <= 0)
-    {
         movespeed = 0;
-    }
     
     if (hsp != 0)
         sprite_index = walkspr;
@@ -132,9 +129,7 @@ function boss_mrstick_normal()
         }
     }
     else if (do_mockery_buffer > 0)
-    {
         do_mockery_buffer--;
-    }
     else
     {
         do_mockery_buffer = do_mockery_max;
@@ -341,9 +336,7 @@ function boss_mrstick_cardboard()
     hsp = 0;
     
     if (cardboard_buffer > 0 && instance_exists(obj_mrstickcardboard))
-    {
         cardboard_buffer--;
-    }
     else
     {
         instance_destroy(obj_mrstickcardboard);
@@ -380,3 +373,4 @@ function boss_mrstick_mockery()
     else
         state = states.normal;
 }
+#endregion

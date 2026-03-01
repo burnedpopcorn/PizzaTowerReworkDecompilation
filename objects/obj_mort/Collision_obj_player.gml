@@ -10,7 +10,7 @@ if (sprite_index != spr_mortspawn && sprite_index != spr_mortfall)
             mort = 1;
             instance_create_unique(x, y, obj_mortfollow);
             state = states.mort;
-            tv_push_prompt_once(tv_create_prompt("This is the mort powerup text", UnknownEnum.Value_2, 2506, 3), "mort");
+            tv_push_prompt_once(tv_create_prompt("This is the mort powerup text", tvprompt.transfo, spr_tv_mort, 3), "mort");
             instance_destroy(other);
         }
     }
