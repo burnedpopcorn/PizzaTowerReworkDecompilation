@@ -9,8 +9,8 @@ if (global.levelcomplete && !global.warcutscene)
         cutscene_end_action();
     };
     
-    bombactor = -4;
-    planeactor = -4;
+    bombactor = noone;
+    planeactor = noone;
     scene_info = [[cutscene_entrance_start], [cutscene_waitfor_sprite, 246], [cutscene_player_idleanim], [cutscene_change_room, 131], [cutscene_set_player_visible, 0], [cutscene_player_float, 1], [cutscene_set_player_pos, 100, 100], [cutscene_wait, 20], [function()
     {
         planeactor = instance_create(1056, 128, obj_actor);
@@ -49,8 +49,8 @@ if (global.levelcomplete && !global.warcutscene)
             {
                 with (other)
                 {
-                    planeactor = -4;
-                    bombactor = -4;
+                    planeactor = noone;
+                    bombactor = noone;
                     cutscene_end_action();
                 }
             }

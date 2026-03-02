@@ -71,7 +71,7 @@ if (pause && !instance_exists(obj_option))
                 
                 if (!global.snickchallenge)
                 {
-                    var rm = -4;
+                    var rm = noone;
                     var str_rm = string_letters(roomname);
                     
                     switch (string_letters(roomname))

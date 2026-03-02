@@ -1,5 +1,5 @@
 event_inherited();
-dialog[0] = dialog_create("Have my motorcycle lol", -4, function()
+dialog[0] = dialog_create("Have my motorcycle lol", noone, function()
 {
     if (global.chieftaincutscene == noone || !global.chieftaincutscene)
     {

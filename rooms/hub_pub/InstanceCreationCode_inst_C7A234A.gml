@@ -12,7 +12,7 @@ if (global.levelcomplete && !global.pinballcutscene)
         
         global.levelcomplete = 0;
         global.pinballcutscene = 1;
-        global.levelcompletename = -4;
+        global.levelcompletename = noone;
         quick_ini_write_real(get_savefile_ini(), "cutscene", "pinball", 1);
         cutscene_end_action();
     }], [cutscene_save_game]];

@@ -7,13 +7,13 @@ if (!global.panic && global.combo < 50 && !global.snickchallenge && !instance_ex
     }
     
     roomname = room_get_name(room);
-    global.mu = -4;
+    global.mu = noone;
     var trackposition = 1;
     
     switch (string_letters(roomname))
     {
         case "rmlevelselect":
-            global.mu = -4;
+            global.mu = noone;
             trackposition = 0;
             break;
         

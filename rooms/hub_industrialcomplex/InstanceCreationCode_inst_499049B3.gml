@@ -19,7 +19,7 @@ scene_info = [[cutscene_do_dialog, [dialog_create("Lets blow this thing then")]]
 {
     if (!instance_exists(obj_pizzagoblinbomb))
         cutscene_end_action();
-}], [cutscene_wait, 10], [cutscene_do_dialog, [dialog_create("Let's go fella", -4, function()
+}], [cutscene_wait, 10], [cutscene_do_dialog, [dialog_create("Let's go fella", noone, function()
 {
     global.anarchistcutscene2 = 1;
     quick_ini_write_real(get_savefile_ini(), "cutscene", "anarchist2", 1);

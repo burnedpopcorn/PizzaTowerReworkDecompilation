@@ -1,5 +1,5 @@
 sprite_index = spr_ufogrounded_walk;
-dialog[0] = dialog_create("Go ahead!", -4, function()
+dialog[0] = dialog_create("Go ahead!", noone, function()
 {
     if (global.superpinballcutscene == noone || !global.superpinballcutscene)
     {

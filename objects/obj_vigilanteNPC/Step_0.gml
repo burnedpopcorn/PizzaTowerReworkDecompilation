@@ -10,9 +10,9 @@ with (obj_player)
             {
                 with (other)
                 {
-                    dialog[0] = dialog_create("Not one step closer!", -4, vigilante_add_battle);
+                    dialog[0] = dialog_create("Not one step closer!", noone, vigilante_add_battle);
                     do_dialog(dialog);
-                    dialog = -4;
+                    dialog = noone;
                     warned = 1;
                 }
             }
@@ -52,9 +52,9 @@ if (waitforhurt && !instance_exists(obj_dialogcontroller))
     if (!b)
     {
         waitforhurt = 0;
-        dialog[0] = dialog_create("You gotta fight me!", -4, vigilante_add_battle);
+        dialog[0] = dialog_create("You gotta fight me!", noone, vigilante_add_battle);
         do_dialog(dialog);
-        dialog = -4;
+        dialog = noone;
         warned = 1;
     }
 }

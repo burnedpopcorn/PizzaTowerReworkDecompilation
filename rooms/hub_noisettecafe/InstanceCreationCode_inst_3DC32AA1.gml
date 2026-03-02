@@ -14,7 +14,7 @@ if (global.hatcutscene3 == noone)
     global.hatcutscene3 = quick_ini_read_real(get_savefile_ini(), "cutscene", "hat3", 0);
 
 sprite_index = spr_playerV_idle;
-v_dialog[0] = [dialog_create("wash my darn hat", -4, function()
+v_dialog[0] = [dialog_create("wash my darn hat", noone, function()
 {
     if (global.hatcutscene1 == noone || !global.hatcutscene1)
     {

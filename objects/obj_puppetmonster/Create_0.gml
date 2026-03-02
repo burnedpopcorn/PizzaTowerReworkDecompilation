@@ -12,7 +12,7 @@ state = states.robotidle;
 xs = room_width / 2;
 ys = -100;
 substate = states.fall;
-backgroundID = -4;
+backgroundID = noone;
 var a = layer_get_all();
 var lowestdepth = 10000;
 

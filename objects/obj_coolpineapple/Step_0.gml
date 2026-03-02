@@ -174,7 +174,7 @@ switch (state)
         if (instance_exists(taunteffect_inst) && taunteffect_inst.object_index == obj_baddietaunteffect)
         {
             instance_destroy(taunteffect_inst);
-            taunteffect_inst = -4;
+            taunteffect_inst = noone;
         }
         
         inv_timer = inv_max;
@@ -257,7 +257,7 @@ switch (state)
                 invincible = 0;
                 killbyenemy = 1;
                 state = states.walk;
-                breakdanceinst = -4;
+                breakdanceinst = noone;
             }
         }
         

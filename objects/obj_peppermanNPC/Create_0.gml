@@ -1,7 +1,7 @@
 event_inherited();
 dialog[0] = dialog_create("Stop right there fella, if you wanna get pass this point you're gonna have to beat me.");
 dialog[1] = dialog_create("Not right here though. As I am not comfortable in this environment, pardon me.");
-dialog[2] = dialog_create("Meet me at the Mr. Stick arena just east of here, and we can settle this.", -4, function()
+dialog[2] = dialog_create("Meet me at the Mr. Stick arena just east of here, and we can settle this.", noone, function()
 {
     if (global.peppermancutscene1 == noone || !global.peppermancutscene1)
     {

@@ -13,7 +13,7 @@ switch (targetRoom)
         break;
     
     default:
-        global.levelcompletename = -4;
+        global.levelcompletename = noone;
         break;
 }
 

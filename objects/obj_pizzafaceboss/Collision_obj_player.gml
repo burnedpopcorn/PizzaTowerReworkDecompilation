@@ -16,7 +16,7 @@ if (phase == 0 && attacking)
                 image_speed = 0.35;
                 taunttimer = 20;
                 movespeed = 8;
-                parry_inst = -4;
+                parry_inst = noone;
                 parry_count = parry_max;
                 
                 with (instance_create(x, y, obj_parryeffect))
@@ -34,7 +34,7 @@ if (phase == 0 && attacking)
                 if (lostattacks > 0)
                 {
                     lostattacks--;
-                    var choseattack = -4;
+                    var choseattack = noone;
                     var j = 0;
                     
                     while (choseattack == noone)
@@ -43,7 +43,7 @@ if (phase == 0 && attacking)
                         choseattack = phase1attacks[j];
                     }
                     
-                    phase1attacks[j] = -4;
+                    phase1attacks[j] = noone;
                     
                     with (instance_create(x, y, obj_pizzafacepart))
                     {

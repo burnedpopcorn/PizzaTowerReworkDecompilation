@@ -1,5 +1,5 @@
 ef_dialog[0] = [dialog_create("The exit fee is a bajillion dollars, sorry")];
-ef_dialog[1] = [dialog_create("Is that beer I see? Go right ahead", -4, function()
+ef_dialog[1] = [dialog_create("Is that beer I see? Go right ahead", noone, function()
 {
     global.exitfeecutscene = 1;
     quick_ini_write_real(get_savefile_ini(), "cutscene", "exitfee", 1);

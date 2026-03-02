@@ -1,5 +1,5 @@
 sprite_index = spr_mrstick_idle;
-dialog = [dialog_create("alright lets fight", -4, function()
+dialog = [dialog_create("alright lets fight", noone, function()
 {
     if (!global.mrstickcutscene2)
     {

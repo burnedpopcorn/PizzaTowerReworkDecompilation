@@ -2,6 +2,6 @@ hooked = 0;
 depth = 12;
 startx = x;
 starty = y;
-playerid = -4;
+playerid = noone;
 image_speed = 0.35;
 blinking = 0;
