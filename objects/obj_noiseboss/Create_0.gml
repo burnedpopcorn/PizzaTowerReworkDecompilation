@@ -8,31 +8,36 @@ attack_pool[5] = [states.handstandjump, states.jump, states.skateboard, states.b
 attack_pool[6] = [states.handstandjump, states.jump, states.skateboard, states.boss_skateboardturn];
 attack_pool[7] = [states.handstandjump, states.throwing, states.boss_bombkick, states.pogo, states.boss_bombpogo];
 attack_pool[8] = [states.boss_jetpackstart, states.boss_jetpackcancel, states.boss_jetpackspin];
-attack_type[UnknownEnum.Value_42] = [UnknownEnum.Value_1, UnknownEnum.Value_1];
-attack_type[UnknownEnum.Value_92] = [UnknownEnum.Value_3, UnknownEnum.Value_1];
-attack_type[UnknownEnum.Value_77] = [UnknownEnum.Value_2, UnknownEnum.Value_2];
-attack_type[states.boss_skateboardturn] = [UnknownEnum.Value_3, UnknownEnum.Value_3];
-attack_type[UnknownEnum.Value_74] = [UnknownEnum.Value_3, UnknownEnum.Value_3];
-attack_type[states.boss_bombkick] = [UnknownEnum.Value_2, UnknownEnum.Value_2];
-attack_type[UnknownEnum.Value_58] = [UnknownEnum.Value_3, UnknownEnum.Value_3];
-attack_type[states.boss_bombpogo] = [UnknownEnum.Value_3, UnknownEnum.Value_3];
-attack_type[states.boss_jetpackstart] = [UnknownEnum.Value_3, UnknownEnum.Value_3];
-attack_type[states.boss_jetpackcancel] = [UnknownEnum.Value_3, UnknownEnum.Value_3];
-attack_type[states.boss_jetpackspin] = [UnknownEnum.Value_1, UnknownEnum.Value_1];
-current_behaviour = UnknownEnum.Value_0;
-current_attack = UnknownEnum.Value_42;
+
+attack_type[states.handstandjump] = [noise_dist.close, noise_dist.close];
+attack_type[states.jump] = [noise_dist.anywhere, noise_dist.close];
+attack_type[states.skateboard] = [noise_dist.far, noise_dist.far];
+attack_type[states.boss_skateboardturn] = [noise_dist.anywhere, noise_dist.anywhere];
+attack_type[states.throwing] = [noise_dist.anywhere, noise_dist.anywhere];
+attack_type[states.boss_bombkick] = [noise_dist.far, noise_dist.far];
+attack_type[states.pogo] = [noise_dist.anywhere, noise_dist.anywhere];
+attack_type[states.boss_bombpogo] = [noise_dist.anywhere, noise_dist.anywhere];
+attack_type[states.boss_jetpackstart] = [noise_dist.anywhere, noise_dist.anywhere];
+attack_type[states.boss_jetpackcancel] = [noise_dist.anywhere, noise_dist.anywhere];
+attack_type[states.boss_jetpackspin] = [noise_dist.close, noise_dist.close];
+current_behaviour = noise_dist.none;
+
+current_attack = states.handstandjump;
 state = states.arenaround;
-player_hurtstates[? UnknownEnum.Value_42] = 30;
-player_hurtstates[? UnknownEnum.Value_41] = 50;
-player_hurtstates[? UnknownEnum.Value_104] = 20;
-player_hurtstates[? UnknownEnum.Value_121] = 30;
-boss_hurtstates[? UnknownEnum.Value_80] = 30;
-boss_hurtstates[? UnknownEnum.Value_42] = 30;
-boss_hurtstates[? UnknownEnum.Value_102] = 30;
-boss_hurtstates[? UnknownEnum.Value_77] = 60;
-boss_hurtstates[? UnknownEnum.Value_58] = 30;
+
+player_hurtstates[? states.handstandjump] = 30;
+player_hurtstates[? states.chainsawbump] = 50;
+player_hurtstates[? states.mach2] = 20;
+player_hurtstates[? states.mach3] = 30;
+
+boss_hurtstates[? states.punch] = 30;
+boss_hurtstates[? states.handstandjump] = 30;
+boss_hurtstates[? states.crouchslide] = 30;
+boss_hurtstates[? states.skateboard] = 60;
+boss_hurtstates[? states.pogo] = 30;
 boss_hurtstates[? states.boss_jetpack] = 80;
 boss_hurtstates[? states.boss_jetpackspin] = 80;
+
 phase = 1;
 max_phase = 9;
 max_hp = 500 * max_phase;
@@ -153,7 +158,7 @@ function boss_hurt(arg0, arg1)
     var ps = state;
     SUPER_boss_hurt(arg0, arg1);
     
-    if (ps == UnknownEnum.Value_58)
+    if (ps == states.pogo)
         movespeed = 0;
     
     targetxscale = -arg1.xscale;

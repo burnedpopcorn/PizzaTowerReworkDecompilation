@@ -1,4 +1,5 @@
-if (special_prompts == -4 && room != Realtitlescreen && room != characterselect)
+#region Get Special Prompts
+if (special_prompts == noone && room != Realtitlescreen && room != characterselect)
 {
     special_prompts = ds_map_create();
     ini_open(concat("saveData", global.currentsavefile, ".ini"));
@@ -19,12 +20,13 @@ if (special_prompts == -4 && room != Realtitlescreen && room != characterselect)
 
 if (room == Realtitlescreen)
 {
-    if (special_prompts != -4)
+    if (special_prompts != noone)
         ds_map_destroy(special_prompts);
     
-    special_prompts = -4;
+    special_prompts = noone;
 }
-
+#endregion
+#region Set Level Rank Requirements
 if (room == entrance_1)
 {
     global.srank = 11500;
@@ -131,3 +133,4 @@ if (room == forest_1)
 
 if (room == custom_lvl_room)
     alarm[1] = 4;
+#endregion

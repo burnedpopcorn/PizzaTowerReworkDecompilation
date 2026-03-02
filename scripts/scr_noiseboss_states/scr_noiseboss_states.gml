@@ -371,7 +371,7 @@ function noise_behaviour_far()
     {
         var i = 0;
         
-        while (current_behaviour == UnknownEnum.Value_2)
+        while (current_behaviour == noise_dist.far)
         {
             attack_cooldown = 0;
             boss_noise_decide_attack();

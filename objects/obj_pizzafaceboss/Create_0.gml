@@ -1,9 +1,9 @@
 event_inherited();
-player_hurtstates[? UnknownEnum.Value_42] = 30;
-player_hurtstates[? UnknownEnum.Value_41] = 50;
-player_hurtstates[? UnknownEnum.Value_104] = 20;
-player_hurtstates[? UnknownEnum.Value_121] = 30;
-player_hurtstates[? UnknownEnum.Value_47] = 60;
+player_hurtstates[? states.handstandjump] = 30;
+player_hurtstates[? states.chainsawbump] = 50;
+player_hurtstates[? states.mach2] = 20;
+player_hurtstates[? states.mach3] = 30;
+player_hurtstates[? states.knightpep] = 60;
 boss_hurtstates[? states.pizzahead_spinningkick] = 60;
 boss_hurtstates[? states.pizzahead_spinningpunch] = 50;
 boss_hurtstates[? states.pizzahead_groundpunch] = 50;

@@ -4,27 +4,25 @@ if (room == Realtitlescreen || room == rank_room || room == rm_levelselect || ro
     sprite_index = spr_tv_off;
 }
 else
-{
     visible = true;
-}
 
 if (instance_exists(obj_debugcontroller) && !obj_debugcontroller.showhud)
     visible = false;
 
 image_speed = 0.35;
 
-if (targetgolf != -4 && !instance_exists(targetgolf))
-    targetgolf = -4;
+if (targetgolf != noone && !instance_exists(targetgolf))
+    targetgolf = noone;
 
-if (targetgolf != -4 && !view_visible[1])
+if (targetgolf != noone && !view_visible[1])
 {
     view_visible[1] = true;
     view_enabled = true;
 }
 
-if (bubblespr != -4 && bubblespr != spr_tv_bubbleclosed)
+if (bubblespr != noone && bubblespr != spr_tv_bubbleclosed)
 {
-    if (prompt != -4)
+    if (prompt != noone)
         prompt_buffer = 2;
     
     bubbleindex += image_speed;
@@ -42,8 +40,8 @@ if (bubblespr != -4 && bubblespr != spr_tv_bubbleclosed)
             case spr_tv_bubbleclose:
                 bubblespr = spr_tv_bubbleclosed;
                 
-                if (prompt == -4 || prompt == "")
-                    bubblespr = -4;
+                if (prompt == noone || prompt == "")
+                    bubblespr = noone;
                 
                 break;
         }
@@ -257,7 +255,7 @@ switch (state)
                 var b = tvprompts_list[| 0];
                 prompt_buffer = prompt_max;
                 
-                if (b[0] != "" && b[0] != -4)
+                if (b[0] != "" && b[0] != noone)
                 {
                     bubblespr = spr_tv_bubbleopen;
                     bubbleindex = 0;
@@ -267,18 +265,18 @@ switch (state)
                 }
                 else
                 {
-                    if (bubblespr != -4 && bubblespr != spr_tv_bubbleclosed)
+                    if (bubblespr != noone && bubblespr != spr_tv_bubbleclosed)
                         bubblespr = spr_tv_bubbleclose;
                     
                     if (bubblespr == spr_tv_bubbleclosed)
-                        bubblespr = -4;
+                        bubblespr = noone;
                     
                     bubbleindex = 0;
                     promptx = promptxstart;
-                    prompt = -4;
+                    prompt = noone;
                 }
                 
-                if (b[1] == UnknownEnum.Value_0)
+                if (b[1] == tvprompt.normal)
                 {
                     sprite_index = spr_tv_open;
                     image_index = 0;
@@ -313,9 +311,7 @@ switch (state)
                 state = states.transitioncutscene;
             }
             else
-            {
-                bubblespr = -4;
-            }
+                bubblespr = noone;
         }
         
         break;
@@ -327,9 +323,7 @@ switch (state)
         if (sprite_index == tvsprite)
         {
             if (prompt_buffer > 0)
-            {
                 prompt_buffer--;
-            }
             else
             {
                 promptx = promptxstart;
@@ -341,13 +335,13 @@ switch (state)
         break;
 }
 
-var change_pos = 0;
+var change_pos = false;
 
 if (obj_player.x > (room_width - 224) && obj_player.y < 187)
-    change_pos = 1;
+    change_pos = true;
 
-if (bubblespr != -4 && obj_player.x > 316 && obj_player.y < 101)
-    change_pos = 1;
+if (bubblespr != noone && obj_player.x > 316 && obj_player.y < 101)
+    change_pos = true;
 
 var spd = 15;
 

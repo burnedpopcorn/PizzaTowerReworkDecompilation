@@ -4445,7 +4445,6 @@
     {"id":{"name":"spr_playerV_upbox","path":"sprites/spr_playerV_upbox/spr_playerV_upbox.yy",},"order":2285,},
     {"id":{"name":"spr_playerV_downbox","path":"sprites/spr_playerV_downbox/spr_playerV_downbox.yy",},"order":2286,},
     {"id":{"name":"spr_playerV_bigfall1","path":"sprites/spr_playerV_bigfall1/spr_playerV_bigfall1.yy",},"order":2287,},
-    {"id":{"name":"_GLOBAL_INIT","path":"scripts/_GLOBAL_INIT/_GLOBAL_INIT.yy",},"order":375,},
     {"id":{"name":"spr_playerV_bigfall2","path":"sprites/spr_playerV_bigfall2/spr_playerV_bigfall2.yy",},"order":2288,},
     {"id":{"name":"spr_playerV_bodyslamprep","path":"sprites/spr_playerV_bodyslamprep/spr_playerV_bodyslamprep.yy",},"order":2289,},
     {"id":{"name":"spr_playerV_bodyslam","path":"sprites/spr_playerV_bodyslam/spr_playerV_bodyslam.yy",},"order":2290,},

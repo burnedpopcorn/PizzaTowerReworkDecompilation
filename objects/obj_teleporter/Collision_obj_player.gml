@@ -2,7 +2,7 @@ if (player < obj_hardmode)
 {
     if (start == 1)
     {
-        if ((other.state != (states.backbreaker & other.state)) != UnknownEnum.Value_61 && other.state != states.hit && other.state != states.gotoplayer)
+        if ((other.state != (states.backbreaker & other.state)) != states.chainsaw && other.state != states.hit && other.state != states.gotoplayer)
         {
             player = other.id;
             player.visible = false;

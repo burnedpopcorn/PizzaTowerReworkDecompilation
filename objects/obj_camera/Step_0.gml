@@ -1,7 +1,7 @@
 player = (obj_player1.spotlight == 1) ? obj_player1 : obj_player2;
 
 if (!instance_exists(obj_pizzaball))
-    targetgolf = -4;
+    targetgolf = noone;
 
 if (collect_shake > 0)
     collect_shake *= 0.5;
@@ -186,9 +186,7 @@ if (instance_exists(player) && player.state != states.timesup && player.state !=
                 chargecamera += _tspeed;
         }
         else if (player.state == states.machslide)
-        {
             chargecamera = Approach(chargecamera, 0, 8);
-        }
         else
         {
             if (chargecamera > 0)
@@ -201,12 +199,12 @@ if (instance_exists(player) && player.state != states.timesup && player.state !=
         var cam_width = camera_get_view_width(view_camera[0]);
         var cam_height = camera_get_view_height(view_camera[0]);
         
-        if (targetgolf != -4 && !instance_exists(targetgolf))
-            targetgolf = -4;
+        if (targetgolf != noone && !instance_exists(targetgolf))
+            targetgolf = noone;
         
         var cam_x, cam_y;
         
-        if (targetgolf == -4)
+        if (targetgolf == noone)
         {
             if (!global.coop || room == characterselect || room == rm_levelselect || room == Realtitlescreen)
             {
@@ -293,7 +291,7 @@ if (instance_exists(player) && player.state != states.timesup && player.state !=
             _room_width = obj_player.cam_width;
             _room_height = obj_player.cam_height;
             
-            if (obj_player.cam != -4)
+            if (obj_player.cam != noone)
             {
                 instance_deactivate_object(obj_minijohn_hitbox);
                 instance_deactivate_object(obj_pepgoblin_kickhitbox);
@@ -329,7 +327,7 @@ else if (follow_golf)
         
         if (room == custom_lvl_room)
         {
-            if (obj_player1.cam != -4)
+            if (obj_player1.cam != noone)
             {
                 _room_x = obj_player1.cam.x;
                 _room_y = obj_player1.cam.y;
@@ -337,9 +335,7 @@ else if (follow_golf)
                 _height = obj_player1.cam_height;
             }
             else
-            {
                 _freecamera = 1;
-            }
         }
         
         _width -= camera_get_view_width(view_camera[0]);
@@ -354,7 +350,7 @@ else if (follow_golf)
     }
     else
     {
-        targetgolf = -4;
+        targetgolf = noone;
         follow_golf = 0;
     }
 }

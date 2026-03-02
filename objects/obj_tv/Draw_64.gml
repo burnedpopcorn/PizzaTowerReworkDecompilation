@@ -50,7 +50,7 @@ if (global.combo != 0 && sprite_index != spr_tv_open && sprite_index != spr_tv_o
     }
 }
 
-if (bubblespr != -4)
+if (bubblespr != noone)
     draw_sprite_ext(bubblespr, bubbleindex, 512, 53 + hud_posY, 1, 1, 1, c_white, alpha);
 
 if (!surface_exists(promptsurface))
