@@ -25,7 +25,7 @@
   "properties": [],
   "overriddenProperties": [],
   "parent": {
-    "name": "UNSORTED",
-    "path": "folders/Objects/UNSORTED.yy",
+    "name": "Objects",
+    "path": "folders/Objects.yy",
   },
 }

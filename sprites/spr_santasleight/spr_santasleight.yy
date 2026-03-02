@@ -79,6 +79,6 @@
   "nineSlice": null,
   "parent": {
     "name": "Demo events",
-    "path": "folders/Sprites/Unsorted or unused/Demo events.yy",
+    "path": "folders/Sprites/Unused/Demo events.yy",
   },
 }

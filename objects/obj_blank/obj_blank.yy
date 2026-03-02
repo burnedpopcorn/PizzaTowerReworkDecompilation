@@ -1,4 +1,7 @@
 {
+  "resourceType": "GMObject",
+  "resourceVersion": "1.0",
+  "name": "obj_blank",
   "spriteId": null,
   "solid": false,
   "visible": true,
@@ -21,11 +24,8 @@
   "eventList": [],
   "properties": [],
   "overriddenProperties": [],
-  "resourceType": "GMObject",
-  "resourceVersion": "1.0",
-  "name": "obj_blank",
   "parent": {
-    "name": "Game settings",
-    "path": "folders/Objects/Game settings.yy",
-  }
+    "name": "Unused",
+    "path": "folders/Objects/Unused.yy",
+  },
 }

@@ -33,7 +33,7 @@
   "properties": [],
   "overriddenProperties": [],
   "parent": {
-    "name": "UNSORTED",
-    "path": "folders/Objects/UNSORTED.yy",
+    "name": "Collectibles",
+    "path": "folders/Objects/Room structure/Generic/Collectibles.yy",
   },
 }

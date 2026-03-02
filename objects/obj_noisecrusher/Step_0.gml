@@ -50,10 +50,10 @@ if (helmet == 0)
     stunfallspr = spr_noisecrusher_stun;
     walkspr = spr_noisecrusher_bounce;
     grabbedspr = spr_noisecrusher_stun;
-    jumpprepspr = 30;
-    jumpspr = 28;
+    jumpprepspr = spr_noisecrusher_jumpprep;
+    jumpspr = spr_noisecrusher_jump;
     landspr = spr_noisecrusher_land;
-    airspr = 21;
+    airspr = spr_noisecrusher_air;
 }
 else
 {
@@ -61,10 +61,10 @@ else
     stunfallspr = spr_noisecrusherhelmet_stun;
     walkspr = spr_noisecrusherhelmet_bounce;
     grabbedspr = spr_noisecrusherhelmet_stun;
-    jumpprepspr = 29;
-    jumpspr = 27;
+    jumpprepspr = spr_noisecrusherhelmet_jumpprep;
+    jumpspr = spr_noisecrusherhelmet_jump;
     landspr = spr_noisecrusherhelmet_land;
-    airspr = 20;
+    airspr = spr_noisecrusherhelmet_air;
 }
 
 if (global.bosshealth <= 0)

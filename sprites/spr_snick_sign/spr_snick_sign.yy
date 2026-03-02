@@ -112,7 +112,7 @@
   ],
   "nineSlice": null,
   "parent": {
-    "name": "REWORK UNSORTED",
-    "path": "folders/Sprites/REWORK UNSORTED.yy",
+    "name": "Level structure",
+    "path": "folders/Sprites/Level structure.yy",
   },
 }

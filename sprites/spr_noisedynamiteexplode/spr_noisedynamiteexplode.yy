@@ -85,6 +85,6 @@
   "nineSlice": null,
   "parent": {
     "name": "Dynamite",
-    "path": "folders/Sprites/Unsorted or unused/Noise traps/Dynamite.yy",
+    "path": "folders/Sprites/Unused/Old Noise/Noise traps/Dynamite.yy",
   },
 }

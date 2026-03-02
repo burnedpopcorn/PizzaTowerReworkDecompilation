@@ -6,9 +6,7 @@ if (!selected)
         image_index = 0;
 }
 else
-{
     image_index = 2;
-}
 
 if (func == 0 && index == 0)
     selected = obj_editor.phase;

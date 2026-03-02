@@ -32,7 +32,7 @@
   "properties": [],
   "overriddenProperties": [],
   "parent": {
-    "name": "UNSORTED",
-    "path": "folders/Objects/UNSORTED.yy",
+    "name": "World 2",
+    "path": "folders/Objects/Room structure/World 2.yy",
   },
 }

@@ -83,6 +83,6 @@
   "nineSlice": null,
   "parent": {
     "name": "Hot air balloon",
-    "path": "folders/Sprites/Unsorted or unused/Noise traps/Hot air balloon.yy",
+    "path": "folders/Sprites/Unused/Old Noise/Noise traps/Hot air balloon.yy",
   },
 }

@@ -70,7 +70,7 @@
   ],
   "nineSlice": null,
   "parent": {
-    "name": "REWORK UNSORTED",
-    "path": "folders/Sprites/REWORK UNSORTED.yy",
+    "name": "Pizzahead (CONCEPT)",
+    "path": "folders/Sprites/Boss/Pizzahead (CONCEPT).yy",
   },
 }

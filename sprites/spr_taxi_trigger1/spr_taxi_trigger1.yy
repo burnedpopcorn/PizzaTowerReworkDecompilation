@@ -68,7 +68,7 @@
   ],
   "nineSlice": null,
   "parent": {
-    "name": "REWORK UNSORTED",
-    "path": "folders/Sprites/REWORK UNSORTED.yy",
+    "name": "Tiggers",
+    "path": "folders/Sprites/Level structure/Tiggers.yy",
   },
 }

@@ -68,7 +68,7 @@
   ],
   "nineSlice": null,
   "parent": {
-    "name": "REWORK UNSORTED",
-    "path": "folders/Sprites/REWORK UNSORTED.yy",
+    "name": "Old TV",
+    "path": "folders/Sprites/HUD/Old TV.yy",
   },
 }

@@ -94,7 +94,7 @@
   ],
   "nineSlice": null,
   "parent": {
-    "name": "REWORK UNSORTED",
-    "path": "folders/Sprites/REWORK UNSORTED.yy",
+    "name": "Editor",
+    "path": "folders/Sprites/HUD/Editor.yy",
   },
 }

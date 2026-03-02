@@ -72,7 +72,7 @@
   ],
   "nineSlice": null,
   "parent": {
-    "name": "Misc",
-    "path": "folders/Sprites/Misc.yy",
+    "name": "Effects and particles",
+    "path": "folders/Sprites/Effects and particles.yy",
   },
 }

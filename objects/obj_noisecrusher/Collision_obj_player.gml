@@ -18,9 +18,7 @@ if (invframes == 0)
                     other.image_index = 0;
                 }
                 else
-                {
                     instance_create(x, y + 50, obj_bumpeffect);
-                }
                 
                 instance_create(x, y + 50, obj_stompeffect);
                 image_index = 0;

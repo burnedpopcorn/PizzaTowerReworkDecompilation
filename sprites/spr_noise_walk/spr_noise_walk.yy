@@ -78,7 +78,7 @@
   ],
   "nineSlice": null,
   "parent": {
-    "name": "REWORK UNSORTED",
-    "path": "folders/Sprites/REWORK UNSORTED.yy",
+    "name": "Old Noise",
+    "path": "folders/Sprites/Unused/Old Noise.yy",
   },
 }

@@ -137,6 +137,6 @@
   "nineSlice": null,
   "parent": {
     "name": "Satellite",
-    "path": "folders/Sprites/Unsorted or unused/Noise traps/Satellite.yy",
+    "path": "folders/Sprites/Unused/Old Noise/Noise traps/Satellite.yy",
   },
 }

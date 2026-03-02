@@ -77,6 +77,6 @@
   "nineSlice": null,
   "parent": {
     "name": "Rock",
-    "path": "folders/Sprites/Unsorted or unused/Noise traps/Rock.yy",
+    "path": "folders/Sprites/Unused/Old Noise/Noise traps/Rock.yy",
   },
 }

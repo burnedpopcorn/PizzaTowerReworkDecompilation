@@ -34,7 +34,7 @@
   "properties": [],
   "overriddenProperties": [],
   "parent": {
-    "name": "UNSORTED",
-    "path": "folders/Objects/UNSORTED.yy",
+    "name": "Blocks",
+    "path": "folders/Objects/Room structure/Generic/Blocks.yy",
   },
 }

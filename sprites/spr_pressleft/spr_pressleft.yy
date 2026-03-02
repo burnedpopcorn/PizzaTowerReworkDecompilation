@@ -71,6 +71,6 @@
   "nineSlice": null,
   "parent": {
     "name": "Control tutorial",
-    "path": "folders/Sprites/Misc/Control tutorial.yy",
+    "path": "folders/Sprites/Unused/Control tutorial.yy",
   },
 }

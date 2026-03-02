@@ -68,7 +68,7 @@
   ],
   "nineSlice": null,
   "parent": {
-    "name": "Misc",
-    "path": "folders/Sprites/Misc.yy",
+    "name": "Level structure",
+    "path": "folders/Sprites/Level structure.yy",
   },
 }
