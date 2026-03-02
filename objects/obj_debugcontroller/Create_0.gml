@@ -1,4 +1,14 @@
+enum debug_type
+{
+	normal = 0,
+	command = 1,
+	debug = 2,
+	error = 3
+}
+
 depth = -500;
+
+#region Check if Debug
 DEBUG = true;
 
 if (parameter_count() > 2)
@@ -17,6 +27,7 @@ if (!DEBUG)
 
 if (!DEBUG)
     instance_destroy();
+#endregion
 
 if (DEBUG)
 {
@@ -310,21 +321,21 @@ if (DEBUG)
             
             if (c != undefined)
             {
-                TextList_Add(UnknownEnum.Value_1, _command_str);
+                TextList_Add(debug_type.command, _command_str);
                 array_delete(commands, 0, 2);
                 c.Invoke(commands);
                 return true;
             }
             else
             {
-                TextList_Add(UnknownEnum.Value_0, _command_str);
-                TextList_Add(UnknownEnum.Value_3, "Invalid command");
+                TextList_Add(debug_type.normal, _command_str);
+                TextList_Add(debug_type.error, "Invalid command");
             }
         }
         else
         {
-            TextList_Add(UnknownEnum.Value_0, _command_str);
-            TextList_Add(UnknownEnum.Value_3, "No text typed");
+            TextList_Add(debug_type.normal, _command_str);
+            TextList_Add(debug_type.error, "No text typed");
         }
         
         return false;

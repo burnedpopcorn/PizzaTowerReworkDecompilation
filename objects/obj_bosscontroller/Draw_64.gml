@@ -43,8 +43,8 @@ switch (state)
     case states.normal:
         draw_set_halign(fa_center);
         var textseconds = (seconds < 10) ? ("0" + string(seconds)) : string(seconds);
-        var _color = (seconds <= 30 && minutes == 0) ? 255 : 16777215;
-        draw_text_color(480 + ((_color == 255) ? irandom_range(-1, 1) : 0), 78 + ((_color == 255) ? irandom_range(-1, 1) : 0), string(minutes) + ":" + textseconds, _color, _color, _color, _color, 1);
+        var _color = (seconds <= 30 && minutes == 0) ? c_red : c_white;
+        draw_text_color(480 + ((_color == c_red) ? irandom_range(-1, 1) : 0), 78 + ((_color == c_red) ? irandom_range(-1, 1) : 0), string(minutes) + ":" + textseconds, _color, _color, _color, _color, 1);
         break;
 }
 

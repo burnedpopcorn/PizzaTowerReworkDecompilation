@@ -133,13 +133,13 @@ if (obj_player.state != states.gameover)
     draw_set_halign(fa_center);
     draw_set_color(c_white);
     var _chunk = floor(global.fill);
-    var _color = 16777215;
+    var _color = c_white;
     
     if (_chunk < 5 || obj_player.state == states.hurt)
-        _color = 255;
+        _color = c_red;
     
     if (_chunk == 25)
-        _color = 65535;
+        _color = c_yellow;
     
     var _panicshake = 0;
     

@@ -17,12 +17,12 @@ for (var i = 0; i < ds_grid_width(room_grid); i++)
                 _drawNum += 1;
         }
         
-        if (_room != -4)
+        if (_room != noone)
         {
-            var _c = (_room != room_get_name(room)) ? 16777215 : 65280;
+            var _c = (_room != room_get_name(room)) ? c_white : c_lime;
             
             if (i == sound_pos.x && j == sound_pos.y)
-                _c = 255;
+                _c = c_red;
             
             draw_text_color(300 + (16 * i), 32 + (16 * j), string(_drawNum), _c, _c, _c, _c, 1);
         }

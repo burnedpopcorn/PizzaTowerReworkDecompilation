@@ -25,24 +25,13 @@ if (DEBUG)
         var t = array_get(text_list[| i], 0);
         var txt = array_get(text_list[| i], 1);
         var str = txt;
-        var c = 16777215;
+        var c = c_white;
         
         switch (t)
         {
-            case UnknownEnum.Value_3:
-                str = concat("[ERROR] ", txt);
-                c = 255;
-                break;
-            
-            case UnknownEnum.Value_2:
-                str = concat("[DEBUG] ", txt);
-                c = 8421504;
-                break;
-            
-            case UnknownEnum.Value_1:
-                str = concat("[COMMAND] ", txt);
-                c = 32768;
-                break;
+            case debug_type.error: str = concat("[ERROR] ", txt); c = c_red; break;
+            case debug_type.debug: str = concat("[DEBUG] ", txt); c = c_gray; break;
+            case debug_type.command: str = concat("[COMMAND] ", txt); c = c_green; break;
         }
         
         draw_text_color(8, ys + (16 * i), str, c, c, c, c, 1);
