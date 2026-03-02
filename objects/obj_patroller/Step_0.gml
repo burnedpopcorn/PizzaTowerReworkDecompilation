@@ -58,7 +58,7 @@ var _dir = (image_xscale > 0) ? (targetplayer.x > (x + 20)) : (targetplayer.x < 
 if (cooldown > 0)
     cooldown--;
 
-if (state == states.walk && cooldown <= 0 && _dir && scr_monster_detect(300, room_height, targetplayer) && collision_line(x, y, targetplayer.x, targetplayer.y, obj_solid, false, true) == -4)
+if (state == states.walk && cooldown <= 0 && _dir && scr_monster_detect(300, room_height, targetplayer) && collision_line(x, y, targetplayer.x, targetplayer.y, obj_solid, false, true) == noone)
 {
     state = states.punch;
     sprite_index = spr_cheeseslime_rage;

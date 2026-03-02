@@ -255,7 +255,7 @@ function boss_pepperman_jump()
     
     var col = collision_line(x, y, x, y + 96, obj_solid, false, true);
     
-    if (!jumping_pepper && !groundpound_fakeout && col == -4 && ((x > (target_x - 24) && x < (target_x + 24)) || (x > (targetplayer.x - 24) && x < (targetplayer.x + 24)) || vsp > 3))
+    if (!jumping_pepper && !groundpound_fakeout && col == noone && ((x > (target_x - 24) && x < (target_x + 24)) || (x > (targetplayer.x - 24) && x < (targetplayer.x + 24)) || vsp > 3))
     {
         state = states.freefallprep;
         vsp = 10;

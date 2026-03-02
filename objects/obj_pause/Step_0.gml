@@ -154,7 +154,7 @@ if (pause && !instance_exists(obj_option))
                             break;
                     }
                     
-                    if (rm == -4)
+                    if (rm == noone)
                         rm = asset_get_index(str_rm + "_1");
                     
                     if (rm == -1)
@@ -163,7 +163,7 @@ if (pause && !instance_exists(obj_option))
                     ds_list_clear(global.saveroom);
                     ds_list_clear(global.baddieroom);
                     
-                    if (rm != -4 && rm != -1)
+                    if (rm != noone && rm != -1)
                     {
                         instance_activate_all();
                         global.levelreset = 1;

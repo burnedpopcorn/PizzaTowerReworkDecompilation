@@ -4,6 +4,6 @@ grav = 0.5;
 grounded = 0;
 flash = 1;
 alarm[1] = 5;
-platformid = -4;
+platformid = noone;
 hsp_carry = 0;
 vsp_carry = 0;

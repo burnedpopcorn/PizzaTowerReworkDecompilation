@@ -2,7 +2,7 @@ if (array_length(tiles) > 0)
 {
     for (var k = 0; k < array_length(tilemap_sprite); k++)
     {
-        if (tilemap_sprite[k] != -4)
+        if (tilemap_sprite[k] != noone)
         {
             var _w = sprite_get_width(tilemap_sprite[k]) / 32;
             

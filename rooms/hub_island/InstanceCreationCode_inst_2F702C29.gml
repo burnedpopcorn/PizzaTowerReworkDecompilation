@@ -11,7 +11,7 @@ dialog_func = function()
     {
         do_dialog(pm_dialog[0]);
     }
-    else if (global.beachboatcutscene == -4 || !global.beachboatcutscene)
+    else if (global.beachboatcutscene == noone || !global.beachboatcutscene)
     {
         do_dialog_cutscene(pm_scene_info);
         global.beachboatcutscene = 1;
@@ -23,16 +23,16 @@ dialog_func = function()
     }
 };
 
-if (global.bottlecutscene == -4)
+if (global.bottlecutscene == noone)
     global.bottlecutscene = quick_ini_read_real(get_savefile_ini(), "cutscene", "bottle", 0);
 
-if (global.papercutscene == -4)
+if (global.papercutscene == noone)
     global.papercutscene = quick_ini_read_real(get_savefile_ini(), "cutscene", "paper", 0);
 
-if (global.beachboatcutscene == -4)
+if (global.beachboatcutscene == noone)
     global.beachboatcutscene = quick_ini_read_real(get_savefile_ini(), "cutscene", "beachboat", 0);
 
-if (global.beachcutscene == -4)
+if (global.beachcutscene == noone)
     global.beachcutscene = quick_ini_read_real(get_savefile_ini(), "cutscene", "beach", 0);
 
 if (global.beachcutscene)

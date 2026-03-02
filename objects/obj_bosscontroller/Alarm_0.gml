@@ -25,7 +25,7 @@ if (minutes == 0 && seconds == 0)
     instance_destroy(obj_baddiespawner);
     instance_destroy(obj_noisey);
     
-    if (endroundfunc != -4)
+    if (endroundfunc != noone)
         endroundfunc();
     
     if (round_count < round_max)

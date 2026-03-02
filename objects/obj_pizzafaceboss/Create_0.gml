@@ -38,7 +38,7 @@ function player_hurt(arg0, arg1)
     {
         SUPER_player_hurt(arg0, arg1);
     }
-    else if ((arg1.state != states.backbreaker || arg1.parry_inst == -4) && arg1.state != states.Parry && ds_list_find_index(hitlist, arg1) == -1)
+    else if ((arg1.state != states.backbreaker || arg1.parry_inst == noone) && arg1.state != states.Parry && ds_list_find_index(hitlist, arg1) == -1)
     {
         ds_list_add(hitlist, arg1);
         SUPER_player_hurt(arg0, arg1);

@@ -280,7 +280,7 @@ function grid_meeting(arg0, arg1)
     if (arg0 < 0 || arg0 > (map_width - 1) || arg1 < 0 || arg1 > (map_height - 1))
         return 0;
     
-    if (room_grid[# arg0, arg1] != -4)
+    if (room_grid[# arg0, arg1] != noone)
         return 1;
     
     return 0;

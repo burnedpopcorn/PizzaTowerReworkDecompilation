@@ -1,4 +1,4 @@
-if (global.ruincutscene == -4)
+if (global.ruincutscene == noone)
     global.ruincutscene = quick_ini_read_real(get_savefile_ini(), "cutscene", "ruin", 0);
 
 if (!global.ruincutscene)

@@ -1,10 +1,10 @@
-if (global.kidspartycutscene == -4)
+if (global.kidspartycutscene == noone)
     global.kidspartycutscene = quick_ini_read_real(get_savefile_ini(), "cutscene", "kidsparty", 0);
 
 if (!global.kidspartycutscene)
     instance_destroy();
 
-if (global.ghostsoldiercutscene == -4)
+if (global.ghostsoldiercutscene == noone)
     global.ghostsoldiercutscene = quick_ini_read_real(get_savefile_ini(), "cutscene", "ghostsoldier", 0);
 
 if (global.ghostsoldiercutscene)

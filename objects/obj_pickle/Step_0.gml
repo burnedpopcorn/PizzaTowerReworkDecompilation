@@ -166,7 +166,7 @@ if (state == states.chase)
             
             state = states.pizzagoblinthrow;
             
-            if (global.stylethreshold >= 3 && cloneid == -4)
+            if (global.stylethreshold >= 3 && cloneid == noone)
             {
                 var tx = image_xscale * 32;
                 

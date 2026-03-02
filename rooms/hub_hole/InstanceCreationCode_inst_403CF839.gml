@@ -1,4 +1,4 @@
-if (global.graveyardcutscene == -4)
+if (global.graveyardcutscene == noone)
     global.graveyardcutscene = quick_ini_read_real(get_savefile_ini(), "cutscene", "graveyard", 0);
 
 if (!global.levelcomplete && !global.graveyardcutscene)

@@ -161,7 +161,7 @@ function scr_player_cheesepepstickside()
     var bbox_y = (rvsp > 0) ? bbox_bottom : bbox_top;
     var colside = collision_line(x, bbox_y + (sign(rvsp) * 2), stickside - (8 * xscale), bbox_y + (sign(rvsp) * 2), obj_solid, false, true);
     
-    if (rvsp != 0 && colside == -4 && scr_solid(x - xscale, y) && !place_meeting(x, y + 1, obj_platform))
+    if (rvsp != 0 && colside == noone && scr_solid(x - xscale, y) && !place_meeting(x, y + 1, obj_platform))
     {
         if (cheesepep_buffer <= 0)
         {

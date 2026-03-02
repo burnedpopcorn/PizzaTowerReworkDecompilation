@@ -9,10 +9,10 @@ sprite_index = spr_pizzaslug_idle;
 
 dialog_func = function()
 {
-    if (global.beercutscene == -4)
+    if (global.beercutscene == noone)
         global.beercutscene = quick_ini_read_real(get_savefile_ini(), "cutscene", "beer", 0);
     
-    if (global.exitfeecutscene == -4)
+    if (global.exitfeecutscene == noone)
         global.exitfeecutscene = quick_ini_read_real(get_savefile_ini(), "cutscene", "exitfee", 0);
     
     if (!global.exitfeecutscene)

@@ -171,7 +171,7 @@ if (!global.panic && global.combo < 50 && !global.snickchallenge && !instance_ex
             break;
     }
     
-    if (global.mu != -4 && !audio_is_playing(global.mu))
+    if (global.mu != noone && !audio_is_playing(global.mu))
     {
         audio_stop_all();
         scr_sound(global.mu);
@@ -180,7 +180,7 @@ if (!global.panic && global.combo < 50 && !global.snickchallenge && !instance_ex
         if (trackposition)
             audio_sound_set_track_position(global.music, fadeoff);
     }
-    else if (global.mu == -4)
+    else if (global.mu == noone)
     {
         if (room == rm_levelselect)
             audio_stop_all();
