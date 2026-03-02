@@ -5,14 +5,14 @@ function scr_sound()
     audio_sound_gain(global.music, 0.6 * global.option_music_volume, 0);
 }
 
-function set_master_gain(arg0)
+function set_master_gain(_gain)
 {
     var num = audio_get_listener_count();
     
     for (var i = 0; i < num; i++)
     {
         var info = audio_get_listener_info(i);
-        audio_set_master_gain(info[? "index"], arg0);
+        audio_set_master_gain(info[? "index"], _gain);
         ds_map_destroy(info);
     }
 }

@@ -1,3 +1,4 @@
+// what the fuck
 function scr_autotile()
 {
     var iw = sprite_width;
@@ -11,6 +12,7 @@ function scr_autotile()
     var w_downright = place_meeting(x + iw, y + iw, obj_tiles);
     var tile = 44;
     
+	#region Up
     if (w_up)
     {
         tile = 0;
@@ -43,9 +45,7 @@ function scr_autotile()
                                     tile = 43;
                             }
                             else if (w_upleft)
-                            {
                                 tile = 40;
-                            }
                         }
                         else if (w_downleft)
                         {
@@ -55,9 +55,7 @@ function scr_autotile()
                                 tile = 41;
                         }
                         else if (w_upleft)
-                        {
                             tile = 36;
-                        }
                     }
                     else if (w_downright)
                     {
@@ -71,9 +69,7 @@ function scr_autotile()
                                 tile = 42;
                         }
                         else if (w_upleft)
-                        {
                             tile = 38;
-                        }
                     }
                     else if (w_downleft)
                     {
@@ -83,9 +79,7 @@ function scr_autotile()
                             tile = 35;
                     }
                     else if (w_upleft)
-                    {
                         tile = 32;
-                    }
                 }
                 else if (w_upright)
                 {
@@ -95,9 +89,7 @@ function scr_autotile()
                         tile = 18;
                 }
                 else if (w_downright)
-                {
                     tile = 17;
-                }
             }
             else if (w_left)
             {
@@ -111,14 +103,10 @@ function scr_autotile()
                         tile = 27;
                 }
                 else if (w_upleft)
-                {
                     tile = 26;
-                }
             }
             else if (w_upright)
-            {
                 tile = 8;
-            }
         }
         else if (w_down)
         {
@@ -136,9 +124,7 @@ function scr_autotile()
                         tile = 24;
                 }
                 else if (w_upleft)
-                {
                     tile = 23;
-                }
             }
         }
         else if (w_left)
@@ -149,6 +135,8 @@ function scr_autotile()
                 tile = 11;
         }
     }
+	#endregion
+	#region Right
     else if (w_right)
     {
         tile = 1;
@@ -169,20 +157,16 @@ function scr_autotile()
                         tile = 21;
                 }
                 else if (w_downleft)
-                {
                     tile = 20;
-                }
             }
             else if (w_downright)
-            {
                 tile = 9;
-            }
         }
         else if (w_left)
-        {
             tile = 46;
-        }
     }
+	#endregion
+	#region Down
     else if (w_down)
     {
         tile = 2;
@@ -195,10 +179,9 @@ function scr_autotile()
                 tile = 10;
         }
     }
+	#endregion
     else if (w_left)
-    {
         tile = 3;
-    }
     
     return tile;
 }

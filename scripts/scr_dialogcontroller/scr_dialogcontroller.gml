@@ -1,8 +1,8 @@
-function scr_string_width(arg0)
+function scr_string_width(_string)
 {
     var pos = 0;
     var w = 0;
-    var originalstr = arg0;
+    var originalstr = _string;
     var str_arr = array_create(0);
     
     while (pos < string_length(originalstr))
@@ -17,13 +17,11 @@ function scr_string_width(arg0)
                 break;
         }
         else
-        {
             pos++;
-        }
     }
     
     if (array_length(str_arr) == 0)
-        w = string_width(arg0);
+        w = string_width(_string);
     
     for (var i = 0; i < array_length(str_arr); i++)
     {
@@ -36,16 +34,16 @@ function scr_string_width(arg0)
     return w;
 }
 
-function scr_separate_text(arg0)
+function scr_separate_text(_string)
 {
     draw_set_font(font2);
     
-    while (scr_string_width(arg0) > (obj_camera.original_cam_width - (rpadding * 2) - string_width("a")))
+    while (scr_string_width(_string) > (obj_camera.original_cam_width - (rpadding * 2) - string_width("a")))
     {
-        var _pos = string_length(arg0);
+        var _pos = string_length(_string);
         var _oldpos = _pos;
         
-        while (string_char_at(arg0, _pos) != " ")
+        while (string_char_at(_string, _pos) != " ")
         {
             _pos--;
             
@@ -53,33 +51,33 @@ function scr_separate_text(arg0)
                 _pos = _oldpos;
         }
         
-        if (string_char_at(arg0, _pos) == " ")
-            arg0 = string_delete(arg0, _pos, 1);
+        if (string_char_at(_string, _pos) == " ")
+            _string = string_delete(_string, _pos, 1);
         
-        arg0 = string_insert("\n", arg0, _pos);
+        _string = string_insert("\n", _string, _pos);
     }
     
-    return arg0;
+    return _string;
 }
 
-function scr_calculate_text(arg0)
+function scr_calculate_text(_text)
 {
     draw_set_font(font2);
     var pos = 0;
     var str2 = "";
     
-    while (pos <= string_length(arg0))
+    while (pos <= string_length(_text))
     {
         pos++;
-        str2 = string_insert(string_char_at(arg0, pos), str2, string_length(str2) + 1);
+        str2 = string_insert(string_char_at(_text, pos), str2, string_length(str2) + 1);
         str2 = scr_separate_text(str2);
     }
     
     return str2;
 }
 
-function scr_calculate_height(arg0)
+function scr_calculate_height(_text)
 {
-    var str2 = scr_calculate_text(arg0);
+    var str2 = scr_calculate_text(_text);
     return string_height(str2);
 }

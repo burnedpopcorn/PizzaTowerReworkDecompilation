@@ -1,98 +1,105 @@
-function Vector2(arg0, arg1) constructor
+#region 2D Vector Class
+function Vector2(_x, _y) constructor
 {
-    static Update = function(arg0, arg1)
+    static Update = function(_x, _y)
     {
-        x = arg0;
-        y = arg1;
+        x = _x;
+        y = _y;
     };
     
-    static UpdateVector = function(arg0)
+    static UpdateVector = function(_vec)
     {
-        x = arg0.x;
-        y = arg0.y;
+        x = _vec.x;
+        y = _vec.y;
     };
     
-    static Add = function(arg0, arg1)
+    static Add = function(_x, _y)
     {
-        x += arg0;
-        y += arg1;
+        x += _x;
+        y += _y;
     };
     
-    static AddVector = function(arg0)
+    static AddVector = function(_vec)
     {
-        x += arg0.x;
-        y += arg0.y;
+        x += _vec.x;
+        y += _vec.y;
     };
     
-    static Multiply = function(arg0, arg1)
+    static Multiply = function(_x, _y)
     {
-        x *= arg0;
-        y *= arg1;
+        x *= _x;
+        y *= _y;
     };
     
-    static Divide = function(arg0, arg1)
+    static Divide = function(_x, _y)
     {
-        x /= arg0;
-        y /= arg1;
+        x /= _x;
+        y /= _y;
     };
     
-    static MultiplyVector = function(arg0)
+    static MultiplyVector = function(_vec)
     {
-        x *= arg0.x;
-        y *= arg0.y;
+        x *= _vec.x;
+        y *= _vec.y;
     };
     
-    static DivideVector = function(arg0)
+    static DivideVector = function(_vec)
     {
-        x /= arg0.x;
-        y /= arg0.y;
+        x /= _vec.x;
+        y /= _vec.y;
     };
     
-    x = arg0;
-    y = arg1;
+    x = _x;
+    y = _y;
+}
+#endregion
+
+// https://yal.cc/angular-rotations-explained/
+function cycle(_value, _min, _max)
+{
+	var delta = (_max - _min);
+	// % is remainder-of-division operator here.
+    // limit input to (-delta .. +delta):
+	var result = (_value - _min) % delta;
+	// wrap negative results around the limit:
+	if (result < 0) 
+		result += delta;
+	// return adjusted input:
+	return result + _min;
 }
 
-function cycle(arg0, arg1, arg2)
+// https://yal.cc/angular-rotations-explained/
+function angle_rotate(_angle, _target, _speed)
 {
-    var delta = arg2 - arg1;
-    var result = (arg0 - arg1) % delta;
-    
-    if (result < 0)
-        result += delta;
-    
-    return result + arg1;
+	// 180 is to be replaced by "pi" for radians
+	var diff = cycle(_target - _angle, -180, 180);
+	// clamp rotations by speed:
+	if (diff < -_speed) 
+		return _angle - _speed;
+	if (diff > _speed) 
+		return _angle + _speed;
+	// if difference within speed, rotation's done:
+	return _target;
 }
 
-function angle_rotate(arg0, arg1, arg2)
-{
-    var diff = cycle(arg1 - arg0, -180, 180);
-    
-    if (diff < -arg2)
-        return arg0 - arg2;
-    
-    if (diff > arg2)
-        return arg0 + arg2;
-    
-    return arg1;
+function get_velocity(a, b) {
+	return a / b;
 }
 
-function get_velocity(arg0, arg1)
+// https://forum.gamemaker.io/index.php?threads/wave-script.62475/
+function Wave(from, to, duration, offset, time = noone)
 {
-    return arg0 / arg1;
+	var a4 = (to - from) * 0.5;
+	var t = current_time;
+	if (time != noone)
+		t = time;
+	return from + a4 + (sin((((t * 0.001) + (duration * offset)) / duration) * (pi * 2)) * a4);
 }
 
-function Wave(arg0, arg1, arg2, arg3)
-{
-    var a4 = (arg1 - arg0) * 0.5;
-    return arg0 + a4 + (sin((((current_time * 0.001) + (arg2 * arg3)) / arg2) * (2 * pi)) * a4);
+function distance_to_pos(x1, y1, x2, y2, threshold_x, threshold_y) {
+	return abs(x1 - x2) <= threshold_x && abs(y1 - y2) <= threshold_y;
 }
 
-function distance_to_pos(_x1, _y1, _x2, _y2, _distX, _distY)
-{
-    return abs(_x1 - _x2) <= _distX && abs(_y1 - _y2) <= _distY;
-}
-
-function distance_between_points(arg0, arg1, arg2, arg3)
-{
-    return sqrt(sqr(arg2 - arg0) + sqr(arg3 - arg1));
+function distance_between_points(x1, y1, x2, y2) {
+	return sqrt(sqr(x2 - x1) + sqr(y2 - y1));
 }

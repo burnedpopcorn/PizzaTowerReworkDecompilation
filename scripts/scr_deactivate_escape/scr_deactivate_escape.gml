@@ -15,7 +15,7 @@ function scr_deactivate_escape()
             {
                 var _id = deactivatedlist[| i];
                 
-                if (object_get_parent(_id) == 333)
+                if (object_get_parent(_id) == obj_baddie)
                     _id.boundbox = 0;
                 
                 instance_deactivate_object(_id);

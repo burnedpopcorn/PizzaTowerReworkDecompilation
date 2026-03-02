@@ -5,7 +5,6 @@ function scr_soundeffect()
     audio_sound_gain(snd_id, audio_sound_get_gain(snd_id) * global.option_sfx_volume, 0);
 }
 
-function sfx_gain(arg0)
-{
-    audio_sound_gain(arg0, audio_sound_get_gain(arg0) * global.option_sfx_volume, 0);
+function sfx_gain(_snd) {
+    audio_sound_gain(_snd, audio_sound_get_gain(_snd) * global.option_sfx_volume, 0);
 }
