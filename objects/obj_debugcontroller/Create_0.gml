@@ -265,6 +265,7 @@ if (DEBUG)
     showcollisions = 1;
     showhud = 1;
 	
+	// add player states
     state_map = ds_map_create();
     state_map[? "states.normal"] = states.normal;
     state_map[? "states.cheesepep"] = states.cheesepep;
@@ -272,9 +273,12 @@ if (DEBUG)
     state_map[? "states.firemouth"] = states.firemouth;
     state_map[? "states.ratmount"] = states.ratmount;
 	
+	// add all commands
     command_list = ds_list_create();
     ds_list_add(command_list, DESTROYICE, SHOW_HUD, SHOW_COLLISIONS, PLAYER_ROOM, CAMERA_ZOOM, HARDMODE, PLAYER_SET_STATE, PANIC, ALLTOPPINS, GIVEHEAT);
     ds_list_add(command_list, SETCOMBO, GIVEKEY, LOADTEST);
+	
+	// player input stuffs
     input_text = "";
     text_list = ds_list_create();
     search_commands = ds_list_create();

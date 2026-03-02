@@ -1,11 +1,19 @@
 function __background_set_element(__bind, __vis, __fore, __back, __x, __y, __htiled, __vtiled, __xscale, __yscale, __stretch, __hspeed, __vspeed, __blend, __alpha)
 {
+	// NOTE: this script will only work properly if you're using the standard depth range (-16000 to 16000)
+
+	//var __nearestdepth = -15000;
+	//var __farthestdepth = 15999;
     var __nearestdepth = 1000000000;
     var __farthestdepth = -1000000000;
     var __depthinc = 100;
+	
     var __result;
     __result[0] = -1;
     __result[1] = -1;
+	
+	
+	// Now look at the existing layers in the room to see if we have any foregrounds or backgrounds
     var __fgstring = "Compatibility_Foreground_";
     var __bgstring = "Compatibility_Background_";
     var __colstring = "Compatibility_Colour";
@@ -19,7 +27,7 @@ function __background_set_element(__bind, __vis, __fore, __back, __x, __y, __hti
     for (var __i = 0; __i < 8; __i++)
     {
         __slots[__i] = -1;
-        __isforeground[__i] = 0;
+        __isforeground[__i] = false;
     }
     
     var __slot, __layername;
@@ -37,7 +45,9 @@ function __background_set_element(__bind, __vis, __fore, __back, __x, __y, __hti
             
             __slot = real(__slotchr);
             __slots[__slot] = __layerlist[__i];
-            __isforeground[__slot] = 1;
+            __isforeground[__slot] = true;
+			
+			// Could check the contents of this layer to see if it has a single background element on it but that's probably overkill	
         }
         else if (string_pos(__bgstring, __layername) > 0)
         {
@@ -48,10 +58,13 @@ function __background_set_element(__bind, __vis, __fore, __back, __x, __y, __hti
             
             __slot = real(__slotchr);
             __slots[__slot] = __layerlist[__i];
-            __isforeground[__slot] = 0;
+            __isforeground[__slot] = false;
+			
+			// Could check the contents of this layer to see if it has a single background element on it but that's probably overkill	
         }
         else if (string_pos(__colstring, __layername) > 0)
         {
+			// Make sure colour is as deep as it can be
             __collayer = __layerlist[__i];
             layer_depth(__layerlist[__i], __farthestdepth);
         }
@@ -67,8 +80,12 @@ function __background_set_element(__bind, __vis, __fore, __back, __x, __y, __hti
         }
     }
     
-    __farthestdepth += (__depthinc + 1000);
+	// Reassign depths
+    __farthestdepth += (__depthinc + 1000); // add some margin for the background layers
     __nearestdepth -= __depthinc;
+	
+	//__farthestdepth = max(__farthestdepth, 15999);
+	//__nearestdepth = min(__nearestdepth, -15000);
     __farthestdepth = max(__farthestdepth, 2147483600);
     __nearestdepth = min(__nearestdepth, -2147482000);
     
@@ -78,7 +95,7 @@ function __background_set_element(__bind, __vis, __fore, __back, __x, __y, __hti
         {
             var __depth = 0;
             
-            if (__isforeground[__i] == 1)
+            if (__isforeground[__i] == true)
                 __depth = __nearestdepth - (__i * __depthinc);
             else
                 __depth = __farthestdepth - __depthinc - (__slot * __depthinc);
@@ -89,15 +106,17 @@ function __background_set_element(__bind, __vis, __fore, __back, __x, __y, __hti
     
     if (__collayer != -1)
         layer_depth(__collayer, __farthestdepth);
-    
+	
+	// Construct our layer name and depth
     var __layerdepth;
     
     if (__bind == -1)
     {
+		// This is the background colour layer
         __layername = __colstring;
         __layerdepth = __farthestdepth;
     }
-    else if (__fore == 1)
+    else if (__fore)
     {
         __layername = __fgstring + string(__bind);
         __layerdepth = __nearestdepth - (__bind * __depthinc);
@@ -105,9 +124,10 @@ function __background_set_element(__bind, __vis, __fore, __back, __x, __y, __hti
     else
     {
         __layername = __bgstring + string(__bind);
-        __layerdepth = __farthestdepth - __depthinc - (__bind * __depthinc);
+        __layerdepth = __farthestdepth - __depthinc - (__bind * __depthinc); // reserve 16000 for imported colour
     }
     
+	// If we already have a background in this slot, nuke it
     var __layerid;
     
     if (__bind == -1)
@@ -118,11 +138,14 @@ function __background_set_element(__bind, __vis, __fore, __back, __x, __y, __hti
     if (__layerid != -1)
         layer_destroy(__layerid);
     
+	// Set our layer properties
     __layerid = layer_create(__layerdepth, __layername);
     layer_x(__layerid, __x);
     layer_y(__layerid, __y);
     layer_hspeed(__layerid, __hspeed);
     layer_vspeed(__layerid, __vspeed);
+	
+	// Construct our new background element
     var __backel = layer_background_create(__layerid, __back);
     layer_background_visible(__backel, __vis);
     layer_background_htiled(__backel, __htiled);

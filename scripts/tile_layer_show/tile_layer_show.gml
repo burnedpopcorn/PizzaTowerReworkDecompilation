@@ -1,5 +1,9 @@
+/// @description Shows all tiles at the indicated depth layer.
+/// @param depth The depth of tiles which is to be shown.
+/// @returns 
 function tile_layer_show(__depth)
 {
+	// Scan through all layers looking for tiles
     var __layers = layer_get_all();
     var __numlayers = array_length_1d(__layers);
     
@@ -15,8 +19,8 @@ function tile_layer_show(__depth)
         {
             var __eltype = layer_get_element_type(__els[__j]);
             
-            if (__eltype == layerelementtype_tile)//7)
-                layer_tile_visible(__els[__j], 1);
+            if (__eltype == layerelementtype_tile)
+                layer_tile_visible(__els[__j], true);
         }
     }
 }

@@ -1,5 +1,12 @@
+/// @description Returns the id of a tile at a given depth and position.
+/// @param depth The depth of the tile to be found.
+/// @param x The x position to check.
+/// @param y The y position to check.
+/// @returns 
 function tile_layer_find(__depth, __x, __y)
 {
+	// Scan through all layers looking for tiles
+	// This is going to be slow
     var __layers = layer_get_all();
     var __numlayers = array_length_1d(__layers);
     
@@ -15,11 +22,12 @@ function tile_layer_find(__depth, __x, __y)
         {
             var __eltype = layer_get_element_type(__els[__j]);
             
-            if (__eltype == layerelementtype_tile)//7)
+            if (__eltype == layerelementtype_tile)
             {
                 var __tileXscale = layer_tile_get_xscale(__els[__j]);
                 var __tileYscale = layer_tile_get_yscale(__els[__j]);
                 
+				// Fast(ish) path with more early-outs
                 if (__tileXscale >= 0 && __tileYscale >= 0)
                 {
                     var __tileX = layer_tile_get_x(__els[__j]);
@@ -43,6 +51,7 @@ function tile_layer_find(__depth, __x, __y)
                     if (__y >= __tileBottom)
                         continue;
                     
+					// Passed all the tests so return this tile
                     return __els[__j];
                 }
                 else
@@ -58,25 +67,30 @@ function tile_layer_find(__depth, __x, __y)
                         __maxx = __temp;
                     }
                     
-                    if (__x < __minx) { }
-                    else if (__x >= __maxx) { }
-                    else
+                    if (__x < __minx)
+						continue;
+						
+                    if (__x >= __maxx)
+						continue;
+						
+                    var __miny = layer_tile_get_y(__els[__j]);
+                    var __maxy = __miny + (__tileYscale * __tileReg[3]);
+                        
+                    if (__miny > __maxy)
                     {
-                        var __miny = layer_tile_get_y(__els[__j]);
-                        var __maxy = __miny + (__tileYscale * __tileReg[3]);
-                        
-                        if (__miny > __maxy)
-                        {
-                            var __temp = __miny;
-                            __miny = __maxy;
-                            __maxy = __temp;
-                        }
-                        
-                        if (__y < __miny) { }
-                        else if (__y >= __maxy) { }
-                        else
-                            return __els[__j];
+                        var __temp = __miny;
+                        __miny = __maxy;
+                        __maxy = __temp;
                     }
+                        
+                    if (__y < __miny)
+						continue;
+						
+                    if (__y >= __maxy)
+						continue;
+						
+					// Passed all the tests so return this tile
+                    return __els[__j];
                 }
             }
         }
