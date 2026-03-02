@@ -15,19 +15,17 @@ function scr_player_ratmountballoon()
             movespeed -= 0.5;
     }
     else
-    {
         movespeed = 0;
-    }
     
-    var _jump = 0;
+    var _jump = false;
     
     if (balloonbuffer > 0)
         balloonbuffer--;
     else
-        _jump = 1;
+        _jump = true;
     
     if (key_jump)
-        _jump = 1;
+        _jump = true;
     
     if (_jump)
     {

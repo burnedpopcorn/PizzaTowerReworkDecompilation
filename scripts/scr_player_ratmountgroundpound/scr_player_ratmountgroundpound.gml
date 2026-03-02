@@ -23,9 +23,7 @@ function scr_player_ratmountgroundpound()
             movespeed += 0.5;
     }
     else
-    {
         movespeed = 0;
-    }
     
     if (grounded)
     {

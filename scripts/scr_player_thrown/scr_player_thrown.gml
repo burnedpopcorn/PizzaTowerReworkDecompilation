@@ -21,9 +21,7 @@ function scr_player_thrown()
     }
     
     if (stunned > 0)
-    {
         stunned--;
-    }
     else
     {
         state = states.normal;

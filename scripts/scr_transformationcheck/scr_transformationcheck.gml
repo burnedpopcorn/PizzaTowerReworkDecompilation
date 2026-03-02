@@ -3,8 +3,8 @@ function scr_transformationcheck()
     for (var i = 0; i < array_length(transformation); i++)
     {
         if (state == transformation[i])
-            return 0;
+            return false;
     }
     
-    return 1;
+    return true;
 }

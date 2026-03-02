@@ -82,9 +82,7 @@ function scr_player_knightpepslopes()
             scr_soundeffect(sfx_groundpound);
         }
         else
-        {
             movespeed = 0;
-        }
     }
     
     if (scr_slope())
@@ -112,9 +110,7 @@ function scr_player_knightpepslopes()
         }
     }
     else if (movespeed <= 5 && grounded && vsp > 0)
-    {
         movespeed = Approach(movespeed, 0, 0.05);
-    }
     
     if (movespeed <= 0 && sprite_index == spr_knightpepcharge)
     {

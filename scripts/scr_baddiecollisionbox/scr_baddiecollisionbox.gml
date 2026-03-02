@@ -4,8 +4,8 @@ function baddiecollisionbox_update(arg0)
     {
         with (arg0)
         {
-            var _destroy = 0;
-            var _stagger = 0;
+            var _destroy = false;
+            var _stagger = false;
             
             if (instance_exists(other.baddieID) && instakillmove == 1 && other.baddieID.state != states.grabbed && other.baddieID.thrown == 0 && !other.baddieID.invincible && other.baddieID.instantkillable)
             {
@@ -15,12 +15,10 @@ function baddiecollisionbox_update(arg0)
                         sprite_index = spr_mach3hit;
                     
                     image_index = 0;
-                    _destroy = 1;
+                    _destroy = true;
                 }
                 else if (state == states.Sjump || (state == states.freefall && freefallsmash > 10))
-                {
-                    _destroy = 1;
-                }
+                    _destroy = true;
                 
                 if ((state == states.mach2 || state == states.machroll) && grounded)
                 {
@@ -41,7 +39,7 @@ function baddiecollisionbox_update(arg0)
                 {
                     if (other.baddieID.hp > 0)
                     {
-                        _stagger = 1;
+                        _stagger = true;
                         
                         if (state == states.freefall && freefallsmash < 10)
                         {
@@ -51,9 +49,7 @@ function baddiecollisionbox_update(arg0)
                         }
                     }
                     else
-                    {
-                        _destroy = 1;
-                    }
+                        _destroy = true;
                 }
                 
                 if (character == "M" && state == states.freefall)
@@ -90,15 +86,15 @@ function baddiecollisionbox_update(arg0)
                 }
             }
             
-            var pepp_grab = 0;
+            var pepp_grab = false;
             
-            if (character == "M" && instance_exists(other.baddieID) && (state == states.normal || state == states.jump) && state != states.pummel && pepperman_grabID == -4 && sprite_index != spr_pepperman_throw && other.baddieID.state == states.staggered && other.baddieID.state != states.pummel && other.baddieID.state != states.stun && other.baddieID.stuntouchbuffer == 0 && !other.baddieID.thrown && !other.baddieID.invincible)
+            if (character == "M" && instance_exists(other.baddieID) && (state == states.normal || state == states.jump) && state != states.pummel && pepperman_grabID == noone && sprite_index != spr_pepperman_throw && other.baddieID.state == states.staggered && other.baddieID.state != states.pummel && other.baddieID.state != states.stun && other.baddieID.stuntouchbuffer == 0 && !other.baddieID.thrown && !other.baddieID.invincible)
             {
                 other.baddieID.pepperman_grab = 1;
                 pepperman_grabID = other.baddieID.id;
                 other.baddieID.state = states.grabbed;
                 other.baddieID.grabbedby = (object_index == obj_player1) ? 1 : 2;
-                pepp_grab = 1;
+                pepp_grab = true;
             }
             
             if (instance_exists(other.baddieID) && y < other.baddieID.y && attacking == 0 && sprite_index != spr_player_mach2jump && (state == states.jump || state == states.mach1 || state == states.grab) && vsp > 0 && other.baddieID.vsp >= 0 && sprite_index != spr_stompprep && !other.baddieID.invincible && other.baddieID.stompable)

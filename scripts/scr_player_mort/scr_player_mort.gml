@@ -32,9 +32,7 @@ function scr_player_mort()
             movespeed = 6;
     }
     else
-    {
         movespeed = 0;
-    }
     
     if (!key_attack)
     {
@@ -59,9 +57,7 @@ function scr_player_mort()
             sprite_index = spr_player_mortrun;
         }
         else if (move != 0)
-        {
             sprite_index = spr_move;
-        }
         else
         {
             sprite_index = spr_idle;

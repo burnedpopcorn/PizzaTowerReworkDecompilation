@@ -10,7 +10,7 @@ function scr_player_bump()
         if (grounded && vsp > 0)
             hsp = 0;
         
-        var can_end = 1;
+        var can_end = true;
         
         if (sprite_index == spr_tumbleend)
             can_end = !place_meeting(x, y, obj_pepgoblin_kickhitbox);
@@ -31,9 +31,7 @@ function scr_player_bump()
                     state = states.normal;
             }
             else
-            {
                 state = states.mach2;
-            }
         }
         
         if (sprite_index != spr_player_catched && sprite_index != spr_rockethitwall && sprite_index != spr_tumbleend && sprite_index != spr_hitwall)

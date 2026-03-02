@@ -18,9 +18,7 @@ function scr_player_tackle()
             state = states.normal;
     }
     else if (floor(image_index) == (image_number - 1))
-    {
         state = states.normal;
-    }
     
     if (floor(image_index) != (image_number - 1))
         image_speed = 0.35;

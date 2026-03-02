@@ -107,9 +107,7 @@ function scr_pizzaball_normal()
                         scr_pizzaball_addslopemomentum(0.1, 0.2);
                 }
                 else
-                {
                     slopespeed = Approach(slopespeed, 0, deccel);
-                }
             }
         }
         else if (grounded || kicked)
@@ -127,9 +125,7 @@ function scr_pizzaball_normal()
                     scr_pizzaball_addslopemomentum(0.1, 0.2);
             }
             else
-            {
                 slopespeed = Approach(slopespeed, 0, deccel);
-            }
         }
         
         if (place_meeting(x, y + 1, obj_current))
@@ -159,9 +155,7 @@ function scr_pizzaball_normal()
                 image_xscale = 1;
         }
         else
-        {
             slopespeed = 0;
-        }
         
         var _deccel = 0.1;
         
@@ -180,13 +174,9 @@ function scr_pizzaball_normal()
     if (sprite_index != spr_pizzaball_hitwall && sprite_index != spr_pizzaball_hitwall2)
     {
         if (thrown || kicked)
-        {
             sprite_index = spr_pizzaball_roll;
-        }
         else if (chair)
-        {
             sprite_index = spr_pizzaball_idle1;
-        }
         else if (sprite_index == spr_pizzaball_roll)
         {
             if (!scr_slope())
@@ -201,9 +191,7 @@ function scr_pizzaball_normal()
             }
         }
         else if (floor(image_index) == (image_number - 1))
-        {
             sprite_index = spr_pizzaball_idle2;
-        }
     }
 }
 

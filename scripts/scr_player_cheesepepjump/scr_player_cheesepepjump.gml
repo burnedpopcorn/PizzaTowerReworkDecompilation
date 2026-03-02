@@ -40,16 +40,12 @@ function scr_player_cheesepepjump()
                 movespeed = 8;
         }
         else
-        {
             movespeed = 0;
-        }
     }
     else if (move != 0)
     {
         if (xscale == move)
-        {
             movespeed = Approach(movespeed, 8, 0.5);
-        }
         else
         {
             movespeed = Approach(movespeed, 0, 0.5);
@@ -62,9 +58,7 @@ function scr_player_cheesepepjump()
         }
     }
     else
-    {
         movespeed = Approach(movespeed, 0, 0.5);
-    }
     
     if (place_meeting(x + sign(xscale), y, obj_solid) && !place_meeting(x, y + 1, obj_slope))
     {
@@ -79,9 +73,7 @@ function scr_player_cheesepepjump()
                 wallspeed = 6;
         }
         else
-        {
             wallspeed = 0;
-        }
         
         movespeed = 0;
         sticktime = 10;

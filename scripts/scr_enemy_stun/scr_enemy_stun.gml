@@ -4,13 +4,8 @@ function scr_enemy_stun()
     {
         switch (hp)
         {
-            case -1:
-                grav = 1.1;
-                break;
-            
-            case -2:
-                grav = 1.3;
-                break;
+            case -1: grav = 1.1; break;
+            case -2: grav = 1.3; break;
         }
     }
     
@@ -19,29 +14,17 @@ function scr_enemy_stun()
     
     switch (global.stylethreshold)
     {
-        case 0:
-            stunned -= 0.5;
-            break;
-        
-        case 1:
-            stunned -= 0.65;
-            break;
-        
-        case 2:
-            stunned -= 0.8;
-            break;
-        
-        case 3:
-            stunned -= 1;
+        case 0: stunned -= 0.5; break;
+        case 1: stunned -= 0.65; break;
+        case 2: stunned -= 0.8; break;
+        case 3: stunned -= 1;
     }
     
     if (stuntouchbuffer > 0)
         stuntouchbuffer--;
     
     if (sprite_index != spr_tank_hitwall)
-    {
         sprite_index = stunfallspr;
-    }
     else if (floor(image_index) == (image_number - 1) && sprite_index == spr_tank_hitwall)
     {
         state = states.walk;

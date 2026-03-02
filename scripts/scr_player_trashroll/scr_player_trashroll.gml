@@ -11,9 +11,7 @@ function scr_player_trashroll()
     movespeed = max(3, movespeed);
     
     if (sprite_index != spr_player_jumpdive1 && sprite_index != spr_player_jumpdive2)
-    {
         sprite_index = spr_crouchslip;
-    }
     else
     {
         if (sprite_index == spr_player_jumpdive1 && floor(image_index) == (image_number - 1))

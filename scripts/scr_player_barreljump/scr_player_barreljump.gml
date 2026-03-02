@@ -30,9 +30,7 @@ function scr_player_barreljump()
                 movespeed += barrel_accel;
         }
         else if (movespeed > 0)
-        {
             movespeed -= barrel_deccel;
-        }
         else
         {
             movespeed = 0;
@@ -40,9 +38,7 @@ function scr_player_barreljump()
         }
     }
     else
-    {
         movespeed = Approach(movespeed, 0, barrel_deccel);
-    }
     
     if (grounded)
     {

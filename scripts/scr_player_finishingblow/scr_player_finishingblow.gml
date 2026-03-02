@@ -15,9 +15,7 @@ function scr_player_finishingblow()
         }
     }
     else
-    {
         hsp = Approach(hsp, 0, 0.25);
-    }
     
     if (floor(image_index) == (image_number - 1))
         state = states.normal;

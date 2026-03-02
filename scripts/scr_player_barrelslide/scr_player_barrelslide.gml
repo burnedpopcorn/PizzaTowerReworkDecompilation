@@ -35,9 +35,7 @@ function scr_player_barrelslide()
     if (!key_down && !place_meeting(x, y + 1, obj_current))
     {
         if (grounded)
-        {
             state = states.barrel;
-        }
         else
         {
             state = states.barreljump;

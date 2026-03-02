@@ -4,9 +4,7 @@ function scr_player_mach2()
         windingAnim++;
     
     if (!place_meeting(x, y + 1, obj_railparent))
-    {
         hsp = xscale * movespeed;
-    }
     else
     {
         var _railinst = instance_place(x, y + 1, obj_railparent);
@@ -38,7 +36,7 @@ function scr_player_mach2()
         vsp = -11;
     }
     
-    var mortjump = 0;
+    var mortjump = false;
     
     if (key_jump && global.mort == 1 && sprite_index != spr_mortdoublejump && !grounded && !skateboarding)
     {
@@ -56,7 +54,7 @@ function scr_player_mach2()
             image_xscale = other.xscale;
         
         mort = 1;
-        mortjump = 1;
+        mortjump = true;
     }
     
     if (grounded && vsp > 0)
@@ -186,9 +184,7 @@ function scr_player_mach2()
     if (!scr_slope() && (place_meeting(x + hsp, y, obj_solid) || scr_solid_slope(x + hsp, y)) && (!place_meeting(x + hsp, y, obj_destructibles) || character == "V") && !place_meeting(x + hsp, y, obj_climbablewall))
     {
         if (skateboarding)
-        {
             xscale *= -1;
-        }
         else
         {
             var _bump = ledge_bump((vsp >= 0) ? 32 : 22);

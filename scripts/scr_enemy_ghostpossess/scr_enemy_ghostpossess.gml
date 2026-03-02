@@ -39,9 +39,7 @@ function scr_enemy_ghostpossess()
                 sprite_index = walkspr;
         }
         else if (sprite_index != spr_indiancheese_jump)
-        {
             sprite_index = idlespr;
-        }
         
         switch (object_index)
         {
@@ -158,9 +156,7 @@ function scr_enemy_ghostpossess()
                     }
                 }
                 else
-                {
                     hsp = 0;
-                }
                 
                 if (floor(image_index) == (image_number - 1))
                     sprite_index = spr_slimemove;

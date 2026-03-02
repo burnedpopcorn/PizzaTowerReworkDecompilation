@@ -22,9 +22,7 @@ function state_player_normal()
     }
     
     if (!place_meeting(x, y + 1, obj_railparent))
-    {
         hsp = move * movespeed;
-    }
     else
     {
         var _railinst = instance_place(x, y + 1, obj_railparent);
@@ -206,9 +204,7 @@ function state_player_normal()
         }
     }
     else if (shotgunAnim && sprite_index != spr_shotgunshoot)
-    {
         sprite_index = (move == 0) ? spr_shotgunidle : spr_shotgunwalk;
-    }
     
     if (machslideAnim)
         sprite_index = spr_machslideend;
@@ -278,9 +274,7 @@ function state_player_normal()
             jumpAnim = 0;
         }
         else
-        {
             jumpAnim = 1;
-        }
         
         state = states.jump;
     }
@@ -675,7 +669,7 @@ function state_pepperman_normal()
         sprite_index = spr_fall;
     }
     
-    if (key_attack && (!place_meeting(x + xscale, y, obj_solid) || place_meeting(x + xscale, y, obj_destructibles)) && pepperman_grabID == -4 && sprite_index != spr_pepperman_throw)
+    if (key_attack && (!place_meeting(x + xscale, y, obj_solid) || place_meeting(x + xscale, y, obj_destructibles)) && pepperman_grabID == noone && sprite_index != spr_pepperman_throw)
     {
         if (move != 0)
             xscale = move;
@@ -701,10 +695,10 @@ function state_pepperman_normal()
 
 function pepperman_grab_reset()
 {
-    if (pepperman_grabID != -4)
+    if (pepperman_grabID != noone)
     {
         if (!instance_exists(pepperman_grabID))
-            pepperman_grabID = -4;
+            pepperman_grabID = noone;
     }
 }
 

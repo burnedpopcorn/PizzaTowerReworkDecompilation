@@ -1,6 +1,6 @@
 function scr_initenemy()
 {
-    platformid = -4;
+    platformid = noone;
     hsp_carry = 0;
     vsp_carry = 0;
     xscale = image_xscale;
@@ -79,7 +79,7 @@ function scr_initenemy()
     turntimer = 0;
     turnstart = 0;
     timedgate = 0;
-    chargeID = -4;
+    chargeID = noone;
     angle = image_angle;
     is_controllable = 0;
     possess_movespeed = 0;

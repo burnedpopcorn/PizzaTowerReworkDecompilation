@@ -1,25 +1,25 @@
-function scr_monster_detect(arg0, arg1, arg2)
+function scr_monster_detect(_x, _y, _obj)
 {
-    var _dir = (image_xscale > 0) ? (arg2.x > x) : (arg2.x < x);
+    var _dir = (image_xscale > 0) ? (_obj.x > x) : (_obj.x < x);
     
-    if (_dir && arg2.x < (x + arg0) && arg2.x > (x - arg0) && arg2.y < (y + arg1) && arg2.y > (y - arg1))
+    if (_dir && _obj.x < (x + _x) && _obj.x > (x - _x) && _obj.y < (y + _y) && _obj.y > (y - _y))
     {
-        var detect = 0;
+        var detect = false;
         
-        if (arg2.y > (y - 200))
+        if (_obj.y > (y - 200))
         {
-            with (arg2)
+            with (_obj)
             {
                 if (state != states.crouch || (!scr_solid(x, y - 24) && !place_meeting(x, y - 24, obj_platform)))
-                    detect = 1;
+                    detect = true;
             }
         }
         
         if (detect)
-            return 1;
+            return true;
     }
     
-    return 0;
+    return false;
 }
 
 function scr_puppet_detect()
@@ -30,53 +30,53 @@ function scr_puppet_detect()
             return id;
     }
     
-    return -4;
+    return noone;
 }
 
-function scr_puppet_appear(arg0)
+function scr_puppet_appear(_obj)
 {
     var _xdir = 96;
     var i = 0;
     
-    while (collision_line(arg0.x, arg0.y, arg0.x + (_xdir * arg0.xscale), arg0.y, obj_solid, false, true))
+    while (collision_line(_obj.x, _obj.y, _obj.x + (_xdir * _obj.xscale), _obj.y, obj_solid, false, true))
     {
         _xdir--;
         i++;
         
         if (i > room_width)
         {
-            x = arg0.x;
+            x = _obj.x;
             break;
         }
     }
     
-    x = arg0.x + (abs(_xdir) * arg0.xscale);
-    y = arg0.y;
+    x = _obj.x + (abs(_xdir) * _obj.xscale);
+    y = _obj.y;
     state = states.robotintro;
     substate = states.fall;
     
     while (place_meeting(x, y, obj_solid))
     {
-        x += ((arg0.x > x) ? 1 : -1);
+        x += ((_obj.x > x) ? 1 : -1);
         i++;
         
         if (i > room_width)
         {
-            x = arg0.x;
+            x = _obj.x;
             break;
         }
     }
     
     var _col = collision_line(x, y, x, y - room_height, obj_solid, true, false);
     
-    if (_col != -4)
+    if (_col != noone)
     {
         while (!place_meeting(x, y - 1, obj_solid))
             y--;
     }
 }
 
-function scr_monsterinvestigate(arg0, arg1, arg2)
+function scr_monsterinvestigate(_hsp, _chase_sprite, _idle_sprite)
 {
     targetplayer = instance_nearest(x, y, obj_player);
     image_speed = 0.35;
@@ -85,8 +85,8 @@ function scr_monsterinvestigate(arg0, arg1, arg2)
     {
         case 0:
         case 1:
-            sprite_index = arg1;
-            hsp = image_xscale * arg0;
+            sprite_index = _chase_sprite;
+            hsp = image_xscale * _hsp;
             
             if (place_meeting(x + sign(hsp), y, obj_monstersolid) && (!place_meeting(x + sign(hsp), y, obj_monsterslope) || place_meeting(x + sign(hsp), y - 4, obj_solid)))
             {
@@ -106,13 +106,11 @@ function scr_monsterinvestigate(arg0, arg1, arg2)
             break;
         
         case 2:
-            sprite_index = arg2;
+            sprite_index = _idle_sprite;
             hsp = 0;
             
             if (waitbuffer > 0)
-            {
                 waitbuffer--;
-            }
             else
             {
                 state = states.robotidle;
@@ -147,9 +145,7 @@ function scr_monster_detect_audio()
                 chase = 0;
             }
             else
-            {
                 state = states.robotintro;
-            }
         }
     }
 }
@@ -157,7 +153,7 @@ function scr_monster_detect_audio()
 function scr_monster_audio_check()
 {
     if (audio_is_playing(sfx_groundpound) || audio_is_playing(sfx_scream5))
-        return 1;
+        return true;
     
-    return 0;
+    return false;
 }

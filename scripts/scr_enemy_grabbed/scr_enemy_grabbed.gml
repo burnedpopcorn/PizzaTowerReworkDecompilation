@@ -171,12 +171,7 @@ function scr_enemy_grabbed()
             hitX = x;
             hitY = y;
             
-            if (object_index != obj_noisey && object_index != obj_tank)
-            {
-            }
-            else
-            {
-            }
+            if (object_index != obj_noisey && object_index != obj_tank) { } else { }
             
             _obj_player.hitLag = lag;
             _obj_player.hitX = _obj_player.x;
@@ -501,7 +496,7 @@ function scr_enemy_grabbed()
             vsp = -6;
             _player.sprite_index = spr_pepperman_throw;
             _player.image_index = 0;
-            _player.pepperman_grabID = -4;
+            _player.pepperman_grabID = noone;
         }
         
         if (_player.key_attack && _player.key_up)
@@ -516,12 +511,12 @@ function scr_enemy_grabbed()
             vsp = -20;
             _player.sprite_index = spr_pepperman_throw;
             _player.image_index = 0;
-            _player.pepperman_grabID = -4;
+            _player.pepperman_grabID = noone;
         }
         
         if (_player.state != states.normal && _player.state != states.jump)
         {
-            _player.pepperman_grabID = -4;
+            _player.pepperman_grabID = noone;
             state = states.stun;
             pepperman_grab = 0;
         }
@@ -531,24 +526,24 @@ function scr_enemy_grabbed()
     image_speed = 0.35;
 }
 
-function check_grabbed_solid(arg0)
+function check_grabbed_solid(_obj)
 {
     if (instakilled)
         exit;
     
-    if (!place_meeting(x, y, obj_destructibles) && (scr_solid(x, y) || collision_line(x, y, arg0.x, arg0.y, obj_solid, false, true) != -4))
+    if (!place_meeting(x, y, obj_destructibles) && (scr_solid(x, y) || collision_line(x, y, _obj.x, _obj.y, obj_solid, false, true) != noone))
     {
         var _dist = abs(x - obj_player.x);
-        x = arg0.x;
-        y = arg0.y;
+        x = _obj.x;
+        y = _obj.y;
         
-        if (!scr_solid(x + arg0.xscale, y))
+        if (!scr_solid(x + _obj.xscale, y))
         {
             var i = 0;
             
-            while (!scr_solid(x + arg0.xscale, y))
+            while (!scr_solid(x + _obj.xscale, y))
             {
-                x += arg0.xscale;
+                x += _obj.xscale;
                 i++;
                 
                 if (i > _dist)
@@ -561,7 +556,7 @@ function check_grabbed_solid(arg0)
                 
                 while (scr_solid(x, y))
                 {
-                    x -= arg0.xscale;
+                    x -= _obj.xscale;
                     i++;
                     
                     if (i > _dist)

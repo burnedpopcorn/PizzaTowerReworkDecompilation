@@ -4,9 +4,7 @@ function scr_player_boxxedpepjump()
     move = key_left + key_right;
     
     if (!place_meeting(x, y + 1, obj_railparent))
-    {
         hsp = xscale * movespeed;
-    }
     else
     {
         var _railinst = instance_place(x, y + 1, obj_railparent);
@@ -38,9 +36,7 @@ function scr_player_boxxedpepjump()
             movespeed = 6;
     }
     else
-    {
         movespeed = 0;
-    }
     
     if (movespeed > 6)
         movespeed -= 0.1;

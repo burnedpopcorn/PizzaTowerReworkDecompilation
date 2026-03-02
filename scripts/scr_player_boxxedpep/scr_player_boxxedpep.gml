@@ -26,9 +26,7 @@ function scr_player_boxxedpep()
         move = key_left + key_right;
         
         if (!place_meeting(x, y + 1, obj_railparent))
-        {
             hsp = xscale * movespeed;
-        }
         else
         {
             var _railinst = instance_place(x, y + 1, obj_railparent);
@@ -70,9 +68,7 @@ function scr_player_boxxedpep()
                 movespeed = 6;
         }
         else
-        {
             movespeed = 0;
-        }
         
         if (movespeed > 6)
             movespeed -= 0.1;
@@ -106,14 +102,10 @@ function scr_player_boxxedpep()
                 xscale = move;
             }
             else
-            {
                 movespeed = 0;
-            }
         }
         else
-        {
             movespeed = 10;
-        }
     }
     
     if (sprite_index == spr_boxxedpepintro && floor(image_index) == (image_number - 1))

@@ -4,8 +4,8 @@ function scr_player_ratmount()
     hsp = xscale * movespeed;
     doublejump = 0;
     
-    if (ratgrabbedID != -4 && !instance_exists(ratgrabbedID))
-        ratgrabbedID = -4;
+    if (ratgrabbedID != noone && !instance_exists(ratgrabbedID))
+        ratgrabbedID = noone;
     
     if (key_jump)
         input_buffer_jump = 0;
@@ -38,9 +38,7 @@ function scr_player_ratmount()
             image_speed = 0.6;
     }
     else
-    {
         movespeed = Approach(movespeed, 0, 0.5);
-    }
     
     if (movespeed > ratmount_movespeed)
         movespeed -= 0.1;
@@ -48,9 +46,7 @@ function scr_player_ratmount()
     if (!landAnim)
     {
         if (hsp != 0)
-        {
             sprite_index = spr_player_ratmountmove;
-        }
         else
         {
             image_speed = 0.35;
@@ -59,7 +55,7 @@ function scr_player_ratmount()
             {
                 sprite_index = spr_player_ratmountidle;
                 
-                if (ratgrabbedID == -4)
+                if (ratgrabbedID == noone)
                 {
                     if (idle < 400)
                         idle++;
@@ -78,7 +74,7 @@ function scr_player_ratmount()
             }
         }
         
-        if (ratgrabbedID != -4)
+        if (ratgrabbedID != noone)
         {
             image_speed = 0.35;
             
@@ -116,7 +112,7 @@ function scr_player_ratmount()
         sprite_index = spr_player_ratmountjump;
         image_index = 0;
         
-        if (ratgrabbedID != -4)
+        if (ratgrabbedID != noone)
             sprite_index = spr_player_ratmountjump2;
         
         jumpAnim = 1;
@@ -134,7 +130,7 @@ function scr_player_ratmount()
     
     if (key_slap2)
     {
-        if (ratgrabbedID != -4)
+        if (ratgrabbedID != noone)
         {
             state = states.ratmountspit;
             sprite_index = spr_player_ratmountspit;

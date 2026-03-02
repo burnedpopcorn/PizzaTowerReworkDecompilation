@@ -56,13 +56,9 @@ function scr_player_knightpep()
         hsp = move * movespeed;
     }
     else if ((sprite_index == spr_knightpep_attack || sprite_index == spr_knightpepjump || sprite_index == spr_knightpepfall || sprite_index == spr_knightpep_doublejump || sprite_index == spr_knightpep_downtrust) && knightmiddairstop == 0)
-    {
         hsp = xscale * movespeed;
-    }
     else if (grounded)
-    {
         hsp = 0;
-    }
     
     if (!grounded && key_down2 && sprite_index != spr_knightpep_downtrust)
     {
@@ -168,9 +164,7 @@ function scr_player_knightpep()
                 movespeed = 6;
         }
         else if (sprite_index != spr_knightpepjumpstart)
-        {
             movespeed = 0;
-        }
     }
     else if (knightmiddairstop == 0)
     {
@@ -196,9 +190,7 @@ function scr_player_knightpep()
             image_speed = 0.6;
     }
     else
-    {
         image_speed = 0.35;
-    }
     
     if (floor(image_index) == 4 && sprite_index == spr_knightpepstart)
         instance_create(x, y - 600, obj_thunder);
@@ -237,9 +229,7 @@ function scr_player_knightpep()
                 movespeed = 20;
         }
         else
-        {
             movespeed = 2;
-        }
         
         knightmomentum = 0;
         trace(movespeed);

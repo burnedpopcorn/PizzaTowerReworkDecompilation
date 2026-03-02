@@ -28,9 +28,7 @@ function scr_player_barrel()
                 movespeed += barrel_accel;
         }
         else if (movespeed > 0)
-        {
             movespeed -= barrel_deccel;
-        }
         else
         {
             movespeed = 0;
@@ -38,9 +36,7 @@ function scr_player_barrel()
         }
     }
     else
-    {
         movespeed = Approach(movespeed, 0, barrel_deccel);
-    }
     
     if (sprite_index == spr_player_barrelland && floor(image_index) == (image_number - 1))
         sprite_index = spr_player_barrelidle;

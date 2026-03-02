@@ -18,9 +18,7 @@ function scr_player_shotgunshoot()
             movespeed += 0.5;
     }
     else
-    {
         movespeed = 0;
-    }
     
     if (floor(image_index) == (image_number - 1))
     {

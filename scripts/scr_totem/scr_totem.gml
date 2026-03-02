@@ -1,60 +1,60 @@
-function totem_empty(arg0)
+function totem_empty(_totem)
 {
-    with (arg0)
+    with (_totem)
     {
         for (var i = 0; i < array_length(cheeseID); i++)
         {
-            if (cheeseID[i] == -4)
-                return 1;
+            if (cheeseID[i] == noone)
+                return true;
         }
         
-        return 0;
+        return false;
     }
 }
 
-function totem_add(arg0, arg1)
+function totem_add(_totem, _totemID)
 {
-    with (arg0)
+    with (_totem)
     {
         for (var i = 0; i < array_length(cheeseID); i++)
         {
-            if (cheeseID[i] == -4)
+            if (cheeseID[i] == noone)
             {
-                cheeseID[i] = arg1;
-                return 1;
+                cheeseID[i] = _totemID;
+                return true;
             }
         }
         
-        return 0;
+        return false;
     }
 }
 
-function totem_clear(arg0)
+function totem_clear(_totem)
 {
-    with (arg0)
+    with (_totem)
     {
         for (var i = 0; i < array_length(cheeseID); i++)
         {
-            if (cheeseID[i] != -4 && (!instance_exists(cheeseID[i]) || cheeseID[i].state != states.totem))
+            if (cheeseID[i] != noone && (!instance_exists(cheeseID[i]) || cheeseID[i].state != states.totem))
             {
                 if (instance_exists(cheeseID[i]))
-                    cheeseID[i].totemID = -4;
+                    cheeseID[i].totemID = noone;
                 
-                cheeseID[i] = -4;
+                cheeseID[i] = noone;
             }
         }
     }
 }
 
-function totem_count(arg0)
+function totem_count(_totem)
 {
     var c = 0;
     
-    with (arg0)
+    with (_totem)
     {
         for (var i = 0; i < array_length(cheeseID); i++)
         {
-            if (cheeseID[i] != -4)
+            if (cheeseID[i] != noone)
                 c++;
         }
         

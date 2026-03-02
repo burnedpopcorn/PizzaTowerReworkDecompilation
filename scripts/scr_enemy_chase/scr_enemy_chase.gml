@@ -36,9 +36,7 @@ function scr_enemy_chase()
         }
     }
     
-    if (object_index == obj_pickle)
-    {
-    }
+    if (object_index == obj_pickle) { }
     
     if (place_meeting(x, y + 1, obj_railparent))
     {

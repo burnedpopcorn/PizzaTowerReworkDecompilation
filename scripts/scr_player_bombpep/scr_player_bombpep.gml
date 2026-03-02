@@ -43,9 +43,7 @@ function scr_player_bombgrab()
             movespeed -= 0.5;
     }
     else
-    {
         movespeed = 0;
-    }
     
     if (!instance_exists(bombgrabID))
         state = states.normal;

@@ -8,9 +8,7 @@ function scr_player_backbreaker()
         movespeed = 0;
     }
     else
-    {
         hsp = xscale * movespeed;
-    }
     
     move = key_right2 + key_left2;
     landAnim = 0;
@@ -86,7 +84,7 @@ function scr_player_backbreaker()
             if (instance_exists(parry_inst))
             {
                 instance_destroy(parry_inst);
-                parry_inst = -4;
+                parry_inst = noone;
             }
         }
         
@@ -174,7 +172,7 @@ function scr_player_backbreaker()
         if (instance_exists(parry_inst))
         {
             instance_destroy(parry_inst);
-            parry_inst = -4;
+            parry_inst = noone;
         }
         
         if (is_array(global.hasfarmer) && global.hasfarmer[farmerpos])
@@ -193,7 +191,7 @@ function scr_player_backbreaker()
         if (instance_exists(parry_inst))
         {
             instance_destroy(parry_inst);
-            parry_inst = -4;
+            parry_inst = noone;
         }
         
         if (is_array(global.hasfarmer) && global.hasfarmer[farmerpos])

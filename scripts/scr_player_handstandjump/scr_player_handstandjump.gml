@@ -80,9 +80,7 @@ function scr_player_handstandjump()
     if (grounded && sprite_index == airattackdash && (!key_attack || character == "N") && global.attackstyle != 2)
     {
         if (global.attackstyle != 3)
-        {
             state = states.normal;
-        }
         else
         {
             sprite_index = attackdash;
@@ -172,9 +170,7 @@ function scr_player_handstandjump()
                 sprite_index = spr_snick_walk;
         }
         else if (movespeed >= 12)
-        {
             state = states.mach3;
-        }
         else
         {
             state = states.normal;

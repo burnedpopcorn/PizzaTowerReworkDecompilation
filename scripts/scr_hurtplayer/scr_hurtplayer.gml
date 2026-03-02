@@ -1,6 +1,6 @@
-function scr_hurtplayer(arg0)
+function scr_hurtplayer(_player)
 {
-    with (arg0)
+    with (_player)
     {
         if (global.failcutscene)
             continue;
@@ -87,9 +87,7 @@ function scr_hurtplayer(arg0)
                 instance_create(x, y, obj_spikehurteffect);
             }
         }
-        else if (state == states.shotgundash)
-        {
-        }
+        else if (state == states.shotgundash) { }
         else if ((state == states.knightpep || state == states.knightpepattack || state == states.knightpepslopes || state == states.knightpepbump) && cutscene == 0)
         {
             if (character == "P")
@@ -135,9 +133,7 @@ function scr_hurtplayer(arg0)
             flash = 1;
             state = states.bump;
         }
-        else if (state == states.ghost)
-        {
-        }
+        else if (state == states.ghost) { }
         else if (state == states.ghostpossess)
         {
             state = states.ghost;
@@ -148,18 +144,10 @@ function scr_hurtplayer(arg0)
                     instance_destroy();
             }
         }
-        else if (state == states.slipnslide)
-        {
-        }
-        else if (state == states.chainsawbump)
-        {
-        }
-        else if (state == states.bombpep && hurted == 0)
-        {
-        }
-        else if (state == states.rideweenie)
-        {
-        }
+        else if (state == states.slipnslide) { }
+        else if (state == states.chainsawbump) { }
+        else if (state == states.bombpep && hurted == 0) { }
+        else if (state == states.rideweenie) { }
         else if (state == states.boxxedpep)
         {
             hsp = -xscale * 4;

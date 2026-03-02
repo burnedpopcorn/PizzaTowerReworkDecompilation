@@ -110,9 +110,7 @@ function scr_player_grabbing()
                 sprite_index = spr_snick_walk;
         }
         else if (movespeed >= 12)
-        {
             state = states.mach3;
-        }
         else
         {
             state = states.normal;

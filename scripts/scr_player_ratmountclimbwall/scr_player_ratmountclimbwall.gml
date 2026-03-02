@@ -12,9 +12,7 @@ function scr_player_ratmountclimbwall()
         image_index = 0;
     }
     else if (floor(image_index) == (image_number - 1))
-    {
         image_index = image_number - 1;
-    }
     
     if (!grounded && !place_meeting(x + 1, y, obj_solid) && !place_meeting(x - 1, y, obj_solid))
     {
@@ -24,9 +22,7 @@ function scr_player_ratmountclimbwall()
     }
     
     if (sticktime > 0)
-    {
         sticktime--;
-    }
     else
     {
         state = states.ratmountjump;

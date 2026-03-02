@@ -29,9 +29,7 @@ function scr_player_mortjump()
             movespeed = 6;
     }
     else
-    {
         movespeed = 0;
-    }
     
     if (movespeed > 8)
         movespeed -= 0.1;

@@ -31,9 +31,7 @@ function scr_player_ratmountjump()
         }
     }
     else
-    {
         movespeed = Approach(movespeed, 0, 0.5);
-    }
     
     if (movespeed > ratmount_movespeed)
         movespeed -= 0.1;
@@ -58,7 +56,7 @@ function scr_player_ratmountjump()
         sprite_index = spr_player_ratmountland;
         image_index = 0;
         
-        if (ratgrabbedID != -4)
+        if (ratgrabbedID != noone)
         {
             landAnim = 0;
             sprite_index = spr_player_ratmountidle2;
@@ -67,7 +65,7 @@ function scr_player_ratmountjump()
     
     if (key_slap2)
     {
-        if (ratgrabbedID != -4)
+        if (ratgrabbedID != noone)
         {
             state = states.ratmountspit;
             sprite_index = spr_player_ratmountspit;

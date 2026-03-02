@@ -8,9 +8,7 @@ function scr_playersounds()
             sfx_gain(mach1snd);
         }
         else if (state != states.mach1 || !grounded || move == -xscale)
-        {
             audio_stop_sound(mach1snd);
-        }
         
         if ((sprite_index == spr_mach || state == states.climbwall) && !audio_is_playing(sfx_mach2))
         {
@@ -18,9 +16,7 @@ function scr_playersounds()
             sfx_gain(mach2snd);
         }
         else if (sprite_index != spr_mach && state != states.climbwall)
-        {
             audio_stop_sound(mach2snd);
-        }
         
         if ((state == states.mach3 || sprite_index == spr_mach3boost) && sprite_index != spr_crazyrun && !audio_is_playing(sfx_mach3))
         {
@@ -28,9 +24,7 @@ function scr_playersounds()
             sfx_gain(mach3snd);
         }
         else if ((state != states.mach3 && sprite_index != spr_mach3boost) || sprite_index == spr_crazyrun)
-        {
             audio_stop_sound(mach3snd);
-        }
         
         if (state == states.knightpepslopes && !audio_is_playing(sfx_knightslide))
         {
@@ -38,9 +32,7 @@ function scr_playersounds()
             sfx_gain(knightslide);
         }
         else if (state != states.knightpepslopes && audio_is_playing(sfx_knightslide))
-        {
             audio_stop_sound(knightslide);
-        }
         
         if ((sprite_index == spr_bombpeprun || sprite_index == spr_bombpeprunabouttoexplode) && !audio_is_playing(sfx_bombpep1))
         {
@@ -48,9 +40,7 @@ function scr_playersounds()
             sfx_gain(bombpep1snd);
         }
         else if (sprite_index != spr_bombpeprun && sprite_index != spr_bombpeprunabouttoexplode && audio_is_playing(sfx_bombpep1))
-        {
             audio_stop_sound(bombpep1snd);
-        }
         
         if (sprite_index == spr_crazyrun && !audio_is_playing(sfx_mach4))
         {
@@ -58,9 +48,7 @@ function scr_playersounds()
             sfx_gain(mach4snd);
         }
         else if (sprite_index != spr_crazyrun)
-        {
             audio_stop_sound(mach4snd);
-        }
         
         if (state != states.Sjumpprep && audio_is_playing(superjumpprepsnd))
             audio_stop_sound(superjumpprepsnd);
