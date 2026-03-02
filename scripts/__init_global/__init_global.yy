@@ -5,7 +5,7 @@
   "isDnD": false,
   "isCompatibility": false,
   "parent": {
-    "name": "GMS1 Compatibility Scripts",
-    "path": "folders/Scripts/GMS1 Compatibility Scripts.yy",
+    "name": "Initialization",
+    "path": "folders/Scripts/GMS1 Compatibility Scripts/Initialization.yy",
   },
 }

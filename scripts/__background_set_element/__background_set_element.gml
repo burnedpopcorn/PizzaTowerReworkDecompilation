@@ -1,20 +1,5 @@
-function __background_set_element(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12, arg13, arg14)
+function __background_set_element(__bind, __vis, __fore, __back, __x, __y, __htiled, __vtiled, __xscale, __yscale, __stretch, __hspeed, __vspeed, __blend, __alpha)
 {
-    var __bind = arg0;
-    var __vis = arg1;
-    var __fore = arg2;
-    var __back = arg3;
-    var __x = arg4;
-    var __y = arg5;
-    var __htiled = arg6;
-    var __vtiled = arg7;
-    var __xscale = arg8;
-    var __yscale = arg9;
-    var __stretch = arg10;
-    var __hspeed = arg11;
-    var __vspeed = arg12;
-    var __blend = arg13;
-    var __alpha = arg14;
     var __nearestdepth = 1000000000;
     var __farthestdepth = -1000000000;
     var __depthinc = 100;

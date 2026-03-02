@@ -1,11 +1,11 @@
 {
-  "isDnd": false,
-  "isCompatibility": false,
   "resourceType": "GMScript",
   "resourceVersion": "1.0",
   "name": "cutscene_medieval_end",
+  "isDnD": false,
+  "isCompatibility": false,
   "parent": {
-    "name": "Cutscene",
-    "path": "folders/Scripts/Cutscene.yy",
-  }
+    "name": "Medieval",
+    "path": "folders/Scripts/Cutscene/Level Cutscenes/Medieval.yy",
+  },
 }

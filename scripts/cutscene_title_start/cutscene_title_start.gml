@@ -8,14 +8,14 @@ function cutscene_title_start()
 
 function cutscene_title_middle()
 {
-    var finish = 0;
+    var finish = false;
     
     with (obj_title)
     {
         collide = 1;
         
         if (grounded)
-            finish = 1;
+            finish = true;
     }
     
     if (finish)

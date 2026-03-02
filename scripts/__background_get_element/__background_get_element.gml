@@ -1,6 +1,5 @@
-function __background_get_element(arg0)
+function __background_get_element(__bind)
 {
-    var __bind = arg0;
     var __result;
     __result[0] = -1;
     __result[1] = -1;

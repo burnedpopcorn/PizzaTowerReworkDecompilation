@@ -1,11 +1,11 @@
 {
-  "isDnd": false,
-  "isCompatibility": false,
   "resourceType": "GMScript",
   "resourceVersion": "1.0",
   "name": "texture_set_interpolation_ext",
+  "isDnD": false,
+  "isCompatibility": false,
   "parent": {
-    "name": "GMS1 Compatibility Scripts",
-    "path": "folders/Scripts/GMS1 Compatibility Scripts.yy",
-  }
+    "name": "Functions",
+    "path": "folders/Scripts/GMS1 Compatibility Scripts/Functions.yy",
+  },
 }

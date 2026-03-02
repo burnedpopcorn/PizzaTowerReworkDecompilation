@@ -1,8 +1,5 @@
-function tile_layer_find(arg0, arg1, arg2)
+function tile_layer_find(__depth, __x, __y)
 {
-    var __depth = arg0;
-    var __x = arg1;
-    var __y = arg2;
     var __layers = layer_get_all();
     var __numlayers = array_length_1d(__layers);
     
@@ -18,7 +15,7 @@ function tile_layer_find(arg0, arg1, arg2)
         {
             var __eltype = layer_get_element_type(__els[__j]);
             
-            if (__eltype == 7)
+            if (__eltype == layerelementtype_tile)//7)
             {
                 var __tileXscale = layer_tile_get_xscale(__els[__j]);
                 var __tileYscale = layer_tile_get_yscale(__els[__j]);
@@ -61,12 +58,8 @@ function tile_layer_find(arg0, arg1, arg2)
                         __maxx = __temp;
                     }
                     
-                    if (__x < __minx)
-                    {
-                    }
-                    else if (__x >= __maxx)
-                    {
-                    }
+                    if (__x < __minx) { }
+                    else if (__x >= __maxx) { }
                     else
                     {
                         var __miny = layer_tile_get_y(__els[__j]);
@@ -79,16 +72,10 @@ function tile_layer_find(arg0, arg1, arg2)
                             __maxy = __temp;
                         }
                         
-                        if (__y < __miny)
-                        {
-                        }
-                        else if (__y >= __maxy)
-                        {
-                        }
+                        if (__y < __miny) { }
+                        else if (__y >= __maxy) { }
                         else
-                        {
                             return __els[__j];
-                        }
                     }
                 }
             }

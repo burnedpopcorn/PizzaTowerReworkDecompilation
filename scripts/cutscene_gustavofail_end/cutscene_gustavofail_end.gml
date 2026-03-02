@@ -1,6 +1,5 @@
-function cutscene_gustavofail_end(arg0)
+function cutscene_gustavofail_end(time)
 {
-    var time = arg0;
     timer++;
     
     with (obj_gustavo)
@@ -54,7 +53,7 @@ function cutscene_gustavofail_end(arg0)
             sprite_index = spr_gustavo_idle;
         }
         
-        scr_hurtplayer(246);
+        scr_hurtplayer(obj_player1);
         obj_player1.hsp = 0;
         obj_player1.movespeed = 0;
         obj_player1.xscale = 1;

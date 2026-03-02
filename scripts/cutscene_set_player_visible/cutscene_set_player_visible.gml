@@ -1,7 +1,7 @@
-function cutscene_set_player_visible(arg0)
+function cutscene_set_player_visible(_visible)
 {
     with (obj_player)
-        visible = arg0;
+        visible = _visible;
     
     cutscene_end_action();
 }

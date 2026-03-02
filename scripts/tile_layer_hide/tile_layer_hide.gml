@@ -1,6 +1,5 @@
-function tile_layer_hide(arg0)
+function tile_layer_hide(__depth)
 {
-    var __depth = arg0;
     var __layers = layer_get_all();
     var __numlayers = array_length_1d(__layers);
     
@@ -16,7 +15,7 @@ function tile_layer_hide(arg0)
         {
             var __eltype = layer_get_element_type(__els[__j]);
             
-            if (__eltype == 7)
+            if (__eltype == layerelementtype_tile)//7)
                 layer_tile_visible(__els[__j], 0);
         }
     }

@@ -1,7 +1,6 @@
-function cutscene_customer_start(arg0)
+function cutscene_customer_start(player)
 {
-    var player = arg0;
-    var finish = 0;
+    var finish = false;
     
     with (player)
     {
@@ -35,7 +34,7 @@ function cutscene_customer_start(arg0)
         with (obj_pizzacustomer)
         {
             if (grounded)
-                finish = 1;
+                finish = true;
         }
     }
     

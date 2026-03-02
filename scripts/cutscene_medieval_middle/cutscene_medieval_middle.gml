@@ -1,13 +1,13 @@
 function cutscene_medieval_middle()
 {
-    var _finish = 0;
+    var _finish = false;
     
     with (obj_knightplatform)
     {
         y = Approach(y, y_to, 5);
         
         if (y == y_to)
-            _finish = 1;
+            _finish = true;
     }
     
     with (obj_camera)

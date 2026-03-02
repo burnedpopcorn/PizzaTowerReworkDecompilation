@@ -1,7 +1,5 @@
-function __view_get(arg0, arg1)
+function __view_get(__prop, __index)
 {
-    var __prop = arg0;
-    var __index = arg1;
     var __res = -1;
     
     switch (__prop)

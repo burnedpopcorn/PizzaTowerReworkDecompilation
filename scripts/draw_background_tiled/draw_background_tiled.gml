@@ -1,4 +1,3 @@
-function draw_background_tiled(arg0, arg1, arg2)
-{
-    draw_sprite_tiled(arg0, 0, arg1, arg2);
+function draw_background_tiled(_sprite, _x, _y) {
+    draw_sprite_tiled(_sprite, 0, _x, _y);
 }

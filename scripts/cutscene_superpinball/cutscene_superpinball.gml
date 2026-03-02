@@ -1,11 +1,11 @@
 function cutscene_superpinball_start()
 {
-    var _finish = 0;
+    var _finish = false;
     
     with (obj_player1)
     {
         if (state != states.door && state != states.comingoutdoor)
-            _finish = 1;
+            _finish = true;
     }
     
     if (_finish)
@@ -25,7 +25,7 @@ function cutscene_superpinball_start()
 
 function cutscene_superpinball_middle()
 {
-    var t = -4;
+    var t = noone;
     
     with (obj_superpinballmachine)
     {
@@ -110,7 +110,6 @@ function cutscene_superpinball_end()
     cutscene_end_action();
 }
 
-function check_player_coop()
-{
+function check_player_coop() {
     return object_index != obj_player2 || global.coop;
 }

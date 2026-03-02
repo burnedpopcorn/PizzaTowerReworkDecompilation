@@ -1,10 +1,5 @@
-function __background_set_internal(arg0, arg1, arg2, arg3)
+function __background_set_internal(__prop, __bind, __val, __backinfo)
 {
-    var __prop = arg0;
-    var __bind = arg1;
-    var __val = arg2;
-    var __backinfo = arg3;
-    
     if (__backinfo[0] == -1)
         return -1;
     
