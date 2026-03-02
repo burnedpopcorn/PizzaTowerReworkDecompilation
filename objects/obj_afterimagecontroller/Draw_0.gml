@@ -19,7 +19,7 @@ for (var i = 0; i < ds_list_size(global.afterimage_list); i++)
                 
                 if (playerid != noone)
                 {
-                    shader_set(global.Pal_Shader);
+                    shader_set(Pal_Shader);
                     pal_swap_set(playerid.spr_palette, playerid.paletteselect, 0);
                 }
             }

@@ -33,7 +33,7 @@ with (obj_baddie)
     }
 }
 
-shader_set(global.Pal_Shader);
+shader_set(Pal_Shader);
 
 with (obj_thug_red)
 {

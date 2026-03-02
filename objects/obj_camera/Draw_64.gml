@@ -46,7 +46,7 @@ if (obj_player.state != states.gameover)
     var hud_xx = 121 + irandom_range(-collect_shake, collect_shake);
     var hud_yy = 70 + irandom_range(-collect_shake, collect_shake) + hud_posY;
     draw_sprite_part(spr_heatmeter_fill, pizzascore_index, 0, 0, sw * b, sh, hud_xx - 95, hud_yy + 24);
-    shader_set(global.Pal_Shader);
+    shader_set(Pal_Shader);
     pal_swap_set(spr_heatmeter_palette, global.stylethreshold, 0);
     draw_sprite_ext(spr_heatmeter, pizzascore_index, hud_xx, hud_yy, 1, 1, 0, c_white, alpha);
     shader_reset();
@@ -115,7 +115,7 @@ if (obj_player.state != states.gameover)
         lastcollect = _score;
     }
     
-    shader_set(global.Pal_Shader);
+    shader_set(Pal_Shader);
     draw_set_alpha(alpha);
     
     for (var i = 0; i < num; i++)

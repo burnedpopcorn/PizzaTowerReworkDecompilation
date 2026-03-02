@@ -23,7 +23,7 @@ if (pause)
     
     xx = 256;
     yy = 192;
-    shader_set(global.Pal_Shader);
+    shader_set(Pal_Shader);
     pal_swap_set(spr_palette, paletteselect, 0);
     draw_sprite(peppino_sprite, peppino_index, xx, yy);
     shader_reset();

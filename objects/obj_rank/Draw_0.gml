@@ -1,4 +1,4 @@
-shader_set(global.Pal_Shader);
+shader_set(Pal_Shader);
 
 if (global.collect >= global.collectN)
     pal_swap_set(obj_player1.spr_palette, obj_player1.paletteselect, 0);
