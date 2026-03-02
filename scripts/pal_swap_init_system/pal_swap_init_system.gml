@@ -6,7 +6,8 @@
 //but if you need it, it's there.
 function pal_swap_init_system()
 {
-   	globalvar Pal_Texel_Size, Pal_UVs, Pal_Index, Pal_Texture;
+   	globalvar Pal_Shader, Pal_Texel_Size, Pal_UVs, Pal_Index, Pal_Texture;
+	Pal_Shader = argument[0];
 	Pal_Texel_Size = shader_get_uniform(argument[0], "texel_size");
 	Pal_UVs = shader_get_uniform(argument[0], "palette_UVs");
 	Pal_Index = shader_get_uniform(argument[0], "palette_index");
