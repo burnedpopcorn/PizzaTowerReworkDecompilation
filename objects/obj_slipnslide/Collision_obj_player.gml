@@ -1,14 +1,14 @@
 with (other)
 {
-    var b = 1;
+    var b = true;
     
     for (i = 0; i < array_length(transformation); i += 1)
     {
         if (state == transformation[i])
-            b = 0;
+            b = false;
     }
     
-    if (b == 1)
+    if (b)
     {
         scr_losepoints();
         sprite_index = spr_slipbanan1;

@@ -77,7 +77,6 @@ function parry() {
     SUPER_parry();
 }
 
-function player_hurt(_hp, _player)
-{
+function player_hurt(_hp, _player) {
     SUPER_player_hurt(_hp, _player);
 }

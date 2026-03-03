@@ -55,9 +55,7 @@ targetplayer = instance_nearest(x, y, obj_player);
 if (state == states.walk)
 {
     if (sprite_index == spr_pizzaboy)
-    {
         hsp = 0;
-    }
     else
     {
         move = sign(targetplayer.x - x);
@@ -138,9 +136,7 @@ else if (state == states.punch)
     if (sprite_index == spr_ninja_punchattack)
     {
         if (floor(image_index) != 5 && floor(image_index) != 8 && floor(image_index) != 11)
-        {
             shot = 0;
-        }
         else if (!shot)
         {
             with (instance_create(x, y + 6, obj_enemybullet))
@@ -205,9 +201,7 @@ if (inv_timer > 0)
     invincible = 1;
 }
 else
-{
     invincible = 0;
-}
 
 if (flash == 1 && alarm[2] <= 0)
     alarm[2] = 0.15 * room_speed;

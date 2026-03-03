@@ -9,7 +9,5 @@ if (state != states.stun)
         }
     }
     else
-    {
         instance_destroy();
-    }
 }

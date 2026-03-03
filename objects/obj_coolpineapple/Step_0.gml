@@ -88,9 +88,7 @@ if (inv_timer > 0)
     }
 }
 else
-{
     invincible = 0;
-}
 
 if (state == states.walk)
 {
@@ -101,12 +99,12 @@ if (state == states.walk)
     
     if (point_in_camera(x, y, view_camera[0]))
     {
-        var _taunt = 0;
+        var _taunt = false;
         
         with (obj_player)
         {
             if (state == states.backbreaker)
-                _taunt = 1;
+                _taunt = true;
         }
         
         if (_taunt)
@@ -142,9 +140,7 @@ switch (state)
         vsp = 0;
         
         if (taunt_count > 0)
-        {
             taunt_count--;
-        }
         else
         {
             sprite_index = walkspr;
@@ -160,9 +156,7 @@ switch (state)
         image_speed = 0.35;
         
         if (trail_count > 0)
-        {
             trail_count--;
-        }
         else
         {
             with (create_afterimage(x, y, sprite_index, image_index - 1))
@@ -236,9 +230,7 @@ switch (state)
             killbyenemy = 0;
             
             if (trail_count > 0)
-            {
                 trail_count--;
-            }
             else
             {
                 with (create_afterimage(x, y, sprite_index, image_index - 1))
@@ -248,9 +240,7 @@ switch (state)
             }
             
             if (breakdance > 0)
-            {
                 breakdance--;
-            }
             else
             {
                 sprite_index = walkspr;

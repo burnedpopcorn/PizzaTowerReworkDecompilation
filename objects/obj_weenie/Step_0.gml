@@ -2,9 +2,7 @@ if (room == rm_editor)
     exit;
 
 if (state != states.stun && state != states.tumble)
-{
     stunstate = 0;
-}
 else if (state == states.stun)
 {
     if (stunstate == 0 && stunned > 50 && grounded)

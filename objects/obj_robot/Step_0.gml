@@ -193,6 +193,4 @@ if (state == states.mach2 || (state == states.slap && image_index > 11) || (stat
     }
 }
 else
-{
     hitboxcreate = 0;
-}

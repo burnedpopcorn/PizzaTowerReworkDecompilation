@@ -9,7 +9,5 @@ if (state != states.throwing && state != states.stun && state != states.grabbed)
         image_index = 0;
     }
     else if (!other.grounded)
-    {
         instance_destroy();
-    }
 }

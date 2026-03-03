@@ -1,7 +1,10 @@
 {
+  "resourceType": "GMObject",
+  "resourceVersion": "1.0",
+  "name": "obj_baddieragehitbox",
   "spriteId": {
     "name": "spr_forkhitbox",
-    "path": "sprites/spr_forkhitbox/spr_forkhitbox.yy"
+    "path": "sprites/spr_forkhitbox/spr_forkhitbox.yy",
   },
   "solid": false,
   "visible": false,
@@ -10,7 +13,7 @@
   "persistent": false,
   "parentObjectId": {
     "name": "obj_hurtbox",
-    "path": "objects/obj_hurtbox/obj_hurtbox.yy"
+    "path": "objects/obj_hurtbox/obj_hurtbox.yy",
   },
   "physicsObject": false,
   "physicsSensor": false,
@@ -25,23 +28,12 @@
   "physicsKinematic": false,
   "physicsShapePoints": [],
   "eventList": [
-    {
-      "isDnD": false,
-      "eventNum": 0,
-      "eventType": 3,
-      "collisionObjectId": null,
-      "resourceType": "GMEvent",
-      "resourceVersion": "1.0",
-      "name": ""
-    }
+    {"resourceType":"GMEvent","resourceVersion":"1.0","name":"","isDnD":false,"eventNum":0,"eventType":3,"collisionObjectId":null,},
   ],
   "properties": [],
   "overriddenProperties": [],
-  "resourceType": "GMObject",
-  "resourceVersion": "1.0",
-  "name": "obj_baddieragehitbox",
   "parent": {
     "name": "Hitboxes",
     "path": "folders/Objects/Baddie/Hitboxes.yy",
-  }
+  },
 }

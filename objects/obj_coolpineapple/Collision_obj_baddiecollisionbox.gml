@@ -3,12 +3,12 @@ if (state != states.Parry && state != states.backbreaker)
 
 var my_id = id;
 var other_baddie = other.id;
-var can_parry = 0;
+var can_parry = false;
 
 with (other_baddie)
 {
     if (instance_exists(baddieID) && baddieID.thrown == 1 && baddieID != other.id)
-        can_parry = 1;
+        can_parry = true;
 }
 
 if (can_parry && state != states.Parry && other.baddieID != id)

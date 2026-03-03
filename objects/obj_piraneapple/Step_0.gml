@@ -24,9 +24,7 @@ switch (state)
             }
         }
         else if (movespeed < 18)
-        {
             movespeed += 1;
-        }
         
         hsp = image_xscale * movespeed;
         

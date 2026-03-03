@@ -2,9 +2,7 @@ var player = other.id;
 var baddie = id;
 
 if (state == states.punch && (image_index > 8 && image_index < 12))
-{
     scr_hurtplayer(player);
-}
 else
 {
     with (other)
@@ -33,9 +31,7 @@ else
             scr_soundeffect(sfx_punch);
             
             if (state == states.mach3)
-            {
                 instance_destroy(baddie);
-            }
             else
             {
                 var _hsp_multi = 2;

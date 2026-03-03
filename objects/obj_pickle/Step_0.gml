@@ -128,13 +128,13 @@ if (state == states.chase)
             if (!scr_solid(x, y + 1))
             {
                 var yy = y;
-                var ground = 0;
+                var ground = false;
                 
                 for (var i = 1; i < ground_check; i++)
                 {
                     if (scr_solid(x, y + i))
                     {
-                        ground = 1;
+                        ground = true;
                         i--;
                         yy = y + i;
                         break;

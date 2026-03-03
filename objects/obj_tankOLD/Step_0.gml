@@ -9,9 +9,7 @@ if (slide_buffer > 0)
 if (can_flash)
 {
     if (flash_count > 0)
-    {
         flash_count--;
-    }
     else
     {
         flash_count = flash_max;
@@ -19,9 +17,7 @@ if (can_flash)
     }
 }
 else
-{
     flash = 0;
-}
 
 if (can_flash_count > 0)
     can_flash_count--;

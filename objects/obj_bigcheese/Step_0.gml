@@ -38,9 +38,7 @@ switch (state)
 }
 
 if (state == states.walk)
-{
     hsp = 0;
-}
 else if (state == states.throwing)
 {
     hsp = 0;

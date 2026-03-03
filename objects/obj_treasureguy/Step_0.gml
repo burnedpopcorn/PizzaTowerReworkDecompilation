@@ -156,9 +156,7 @@ if (state == states.chase)
             }
         }
         else
-        {
             jumped = 0;
-        }
     }
     
     if (distance_to_object(targetplayer) > idle_threshold)
