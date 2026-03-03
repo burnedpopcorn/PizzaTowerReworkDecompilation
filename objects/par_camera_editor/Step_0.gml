@@ -12,6 +12,4 @@ if (room == rm_editor)
     }
 }
 else
-{
     active = place_meeting(x, y, obj_player);
-}

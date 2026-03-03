@@ -4,9 +4,7 @@ if (room == rm_editor)
     image_alpha = 0.4;
 }
 else
-{
     visible = false;
-}
 
 alarm[0] = 1;
 width = sprite_get_width(sprite_index);

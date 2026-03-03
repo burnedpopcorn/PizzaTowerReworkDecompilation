@@ -9,329 +9,87 @@ prevxscale = xscale;
 // run state funcs
 switch (state)
 {
-    case states.normal:
-        scr_player_normal();
-        break;
-    
-    case states.revolver:
-        scr_player_revolver();
-        break;
-    
-    case states.dynamite:
-        scr_player_dynamite();
-        break;
-    
-    case states.boots:
-        scr_player_boots();
-        break;
-    
-    case states.grabbed:
-        scr_player_grabbed();
-        break;
-    
-    case states.finishingblow:
-        scr_player_finishingblow();
-        break;
-    
-    case states.tumble:
-        scr_player_tumble();
-        break;
-    
-    case states.titlescreen:
-        scr_player_titlescreen();
-        break;
-    
-    case states.ejected:
-        scr_player_ejected();
-        break;
-    
-    case states.firemouth:
-        scr_player_firemouth();
-        break;
-    
-    case states.fireass:
-        scr_player_fireass();
-        break;
-    
-    case states.transitioncutscene:
-        scr_player_transitioncutscene();
-        break;
-    
-    case states.hookshot:
-        scr_playerN_hookshot();
-        break;
-    
-    case states.slap:
-        scr_player_slap();
-        break;
-    
-    case states.tacklecharge:
-        scr_player_tacklecharge();
-        break;
-    
-    case states.cheesepep:
-        scr_player_cheesepep();
-        break;
-    
-    case states.cheesepepjump:
-        scr_player_cheesepepjump();
-        break;
-    
-    case states.cheesepepfling:
-        scr_player_cheesepepfling();
-        break;
-    
-    case states.cheeseball:
-        scr_player_cheeseball();
-        break;
-    
-    case states.cheeseballclimbwall:
-        scr_player_cheeseballclimbwall();
-        break;
-    
-    case states.cheesepepstickside:
-        scr_player_cheesepepstickside();
-        break;
-    
-    case states.cheesepepstickup:
-        scr_player_cheesepepstickup();
-        break;
-    
-    case states.cheesepepstick:
-        scr_player_cheesepepstick();
-        break;
-    
-    case states.cheesepeplaunch:
-        scr_player_cheesepeplaunch();
-        break;
-    
-    case states.boxxedpep:
-        scr_player_boxxedpep();
-        break;
-    
-    case states.boxxedpepjump:
-        scr_player_boxxedpepjump();
-        break;
-    
-    case states.boxxedpepspin:
-        scr_player_boxxedpepspin();
-        break;
-    
-    case states.pistolaim:
-        scr_player_pistolaim();
-        break;
-    
-    case states.climbwall:
-        scr_player_climbwall();
-        break;
-    
-    case states.knightpepslopes:
-        scr_player_knightpepslopes();
-        break;
-    
-    case states.portal:
-        scr_player_portal();
-        break;
-    
-    case states.secondjump:
-        scr_player_secondjump();
-        break;
-    
-    case states.chainsawbump:
-        scr_player_chainsawbump();
-        break;
-    
-    case states.handstandjump:
-        scr_player_handstandjump();
-        break;
-    
-    case states.lungeattack:
-        scr_player_lungeattack();
-        break;
-    
-    case states.lungegrab:
-        scr_player_lungegrab();
-        break;
-    
-    case states.dashtumble:
-        scr_player_dashtumble();
-        break;
-    
-    case states.shoulderbash:
-        scr_player_shoulderbash();
-        break;
-    
-    case states.gottreasure:
-        scr_player_gottreasure();
-        break;
-    
-    case states.knightpep:
-        scr_player_knightpep();
-        break;
-    
-    case states.knightpepattack:
-        scr_player_knightpepattack();
-        break;
-    
-    case states.knightpepbump:
-        scr_player_knightpepbump();
-        break;
-    
-    case states.meteorpep:
-        scr_player_meteorpep();
-        break;
-    
-    case states.bombpep:
-        scr_player_bombpep();
-        break;
-    
-    case states.bombpepup:
-        scr_player_bombpepup();
-        break;
-    
-    case states.bombpepside:
-        scr_player_bombpepside();
-        break;
-    
-    case states.bombgrab:
-        scr_player_bombgrab();
-        break;
-    
-    case states.grabbing:
-        scr_player_grabbing();
-        break;
-    
-    case states.chainsawpogo:
-        scr_player_chainsawpogo();
-        break;
-    
-    case states.shotgunjump:
-        scr_player_shotgunjump();
-        break;
-    
-    case states.stunned:
-        scr_player_stunned();
-        break;
-    
-    case states.highjump:
-        scr_player_highjump();
-        break;
-    
-    case states.chainsaw:
-        scr_player_chainsaw();
-        break;
-    
-    case states.hit:
-        scr_player_hit();
-        break;
-    
-    case states.thrown:
-        scr_player_thrown();
-        break;
-    
-    case states.facestomp:
-        scr_player_facestomp();
-        break;
-    
-    case states.timesup:
-        scr_player_timesup();
-        break;
-    
-    case states.machroll:
-        scr_player_machroll();
-        break;
-    
-    case states.pistol:
-        scr_player_pistol();
-        break;
-    
-    case states.shotgun:
-        scr_player_shotgun();
-        break;
-    
-    case states.shotguncrouch:
-        scr_player_shotguncrouch();
-        break;
-    
-    case states.shotguncrouchjump:
-        scr_player_shotguncrouchjump();
-        break;
-    
-    case states.shotgunshoot:
-        scr_player_shotgunshoot();
-        break;
-    
-    case states.shotgunfreefall:
-        scr_player_shotgunfreefall();
-        break;
-    
-    case states.shotgundash:
-        scr_player_shotgundash();
-        break;
-    
-    case states.machfreefall:
-        scr_player_machfreefall();
-        break;
-    
-    case states.throwing:
-        scr_player_throwing();
-        break;
-    
-    case states.superslam:
-        scr_player_superslam();
-        break;
-    
-    case states.slam:
-        scr_player_slam();
-        break;
-    
-    case states.skateboard:
-        scr_player_skateboard();
-        break;
-    
-    case states.grind:
-        scr_player_grind();
-        break;
-    
-    case states.grab:
-        scr_player_grab();
-        break;
-    
-    case states.punch:
-        scr_player_punch();
-        break;
-    
-    case states.backkick:
-        scr_player_backkick();
-        break;
-    
-    case states.uppunch:
-        scr_player_uppunch();
-        break;
-    
-    case states.shoulder:
-        scr_player_shoulder();
-        break;
-    
-    case states.backbreaker:
-        scr_player_backbreaker();
-        break;
-    
-    case states.graffiti:
-        scr_player_graffiti();
-        break;
-    
-    case states.bossdefeat:
-        scr_player_bossdefeat();
-        break;
-    
-    case states.bossintro:
-        scr_player_bossintro();
-        break;
-    
-    case states.smirk:
-        scr_player_smirk();
-        break;
+    case states.normal:					scr_player_normal();				break;
+    case states.revolver:				scr_player_revolver();				break;
+    case states.dynamite:				scr_player_dynamite();				break;
+    case states.boots:					scr_player_boots();					break;
+    case states.grabbed:				scr_player_grabbed();				break;
+    case states.finishingblow:			scr_player_finishingblow();			break;
+    case states.tumble:					scr_player_tumble();				break;
+    case states.titlescreen:			scr_player_titlescreen();			break;
+    case states.ejected:				scr_player_ejected();				break;
+    case states.firemouth:				scr_player_firemouth();				break;
+    case states.fireass:				scr_player_fireass();				break;
+    case states.transitioncutscene:		scr_player_transitioncutscene();	break;
+    case states.hookshot:				scr_playerN_hookshot();				break;
+    case states.slap:					scr_player_slap();					break;
+    case states.tacklecharge:			scr_player_tacklecharge();			break;
+    case states.cheesepep:				scr_player_cheesepep();				break;
+    case states.cheesepepjump:			scr_player_cheesepepjump();			break;
+    case states.cheesepepfling:			scr_player_cheesepepfling();		break;
+    case states.cheeseball:				scr_player_cheeseball();			break;
+    case states.cheeseballclimbwall:	scr_player_cheeseballclimbwall();	break;
+    case states.cheesepepstickside:		scr_player_cheesepepstickside();	break;
+    case states.cheesepepstickup:		scr_player_cheesepepstickup();		break;
+    case states.cheesepepstick:			scr_player_cheesepepstick();		break;
+    case states.cheesepeplaunch:		scr_player_cheesepeplaunch();		break;
+    case states.boxxedpep:				scr_player_boxxedpep();				break;
+    case states.boxxedpepjump:			scr_player_boxxedpepjump();			break;
+    case states.boxxedpepspin:			scr_player_boxxedpepspin();			break;
+    case states.pistolaim:				scr_player_pistolaim();				break;
+    case states.climbwall:				scr_player_climbwall();				break;
+    case states.knightpepslopes:		scr_player_knightpepslopes();		break;
+    case states.portal:					scr_player_portal();				break;
+    case states.secondjump:				scr_player_secondjump();			break;
+    case states.chainsawbump:			scr_player_chainsawbump();			break;
+    case states.handstandjump:			scr_player_handstandjump();			break;
+    case states.lungeattack:			scr_player_lungeattack();			break;
+    case states.lungegrab:				scr_player_lungegrab();				break;
+    case states.dashtumble:				scr_player_dashtumble();			break;
+    case states.shoulderbash:			scr_player_shoulderbash();			break;
+    case states.gottreasure:			scr_player_gottreasure();			break;
+    case states.knightpep:				scr_player_knightpep();				break;
+    case states.knightpepattack:		scr_player_knightpepattack();		break;
+    case states.knightpepbump:			scr_player_knightpepbump();			break;
+    case states.meteorpep:				scr_player_meteorpep();				break;
+    case states.bombpep:				scr_player_bombpep();				break;
+    case states.bombpepup:				scr_player_bombpepup();				break;
+    case states.bombpepside:			scr_player_bombpepside();			break;
+    case states.bombgrab:				scr_player_bombgrab();				break;
+    case states.grabbing:				scr_player_grabbing();				break;
+    case states.chainsawpogo:			scr_player_chainsawpogo();			break;
+    case states.shotgunjump:			scr_player_shotgunjump();			break;
+    case states.stunned:				scr_player_stunned();				break;
+    case states.highjump:				scr_player_highjump();				break;
+    case states.chainsaw:				scr_player_chainsaw();				break;
+    case states.hit:					scr_player_hit();					break;
+    case states.thrown:					scr_player_thrown();				break;
+    case states.facestomp:				scr_player_facestomp();				break;
+    case states.timesup:				scr_player_timesup();				break;
+    case states.machroll:				scr_player_machroll();				break;
+    case states.pistol:					scr_player_pistol();				break;
+    case states.shotgun:				scr_player_shotgun();				break;
+    case states.shotguncrouch:			scr_player_shotguncrouch();			break;
+    case states.shotguncrouchjump:		scr_player_shotguncrouchjump();		break;
+    case states.shotgunshoot:			scr_player_shotgunshoot();			break;
+    case states.shotgunfreefall:		scr_player_shotgunfreefall();		break;
+    case states.shotgundash:			scr_player_shotgundash();			break;
+    case states.machfreefall:			scr_player_machfreefall();			break;
+    case states.throwing:				scr_player_throwing();				break;
+    case states.superslam:				scr_player_superslam();				break;
+    case states.slam:					scr_player_slam();					break;
+    case states.skateboard:				scr_player_skateboard();			break;
+    case states.grind:					scr_player_grind();					break;
+    case states.grab:					scr_player_grab();					break;
+    case states.punch:					scr_player_punch();					break;
+    case states.backkick:				scr_player_backkick();				break;
+    case states.uppunch:				scr_player_uppunch();				break;
+    case states.shoulder:				scr_player_shoulder();				break;
+    case states.backbreaker:			scr_player_backbreaker();			break;
+    case states.graffiti:				scr_player_graffiti();				break;
+    case states.bossdefeat:				scr_player_bossdefeat();			break;
+    case states.bossintro:				scr_player_bossintro();				break;
+    case states.smirk:					scr_player_smirk();					break;
     
     case states.pizzathrow:
         scr_player_pizzathrow();

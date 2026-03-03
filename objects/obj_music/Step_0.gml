@@ -31,12 +31,12 @@ if (!audio_is_playing(mu_pizzatime) && !audio_is_playing(mu_chase) && !audio_is_
     if (obj_player1.character == "P")
     {
         scr_sound(mu_pizzatime);
-        pausedmusic = 92;
+        pausedmusic = mu_pizzatime;
     }
     else
     {
         scr_sound(mu_noiseescape);
-        pausedmusic = 117;
+        pausedmusic = mu_noiseescape;
     }
 }
 
@@ -44,14 +44,14 @@ if (arena == 1 && !audio_is_playing(mu_miniboss) && obj_pause.pause == 0)
 {
     audio_stop_all();
     scr_sound(mu_miniboss);
-    pausedmusic = 90;
+    pausedmusic = mu_miniboss;
 }
 
 if (instance_exists(obj_hungrypillar) && !audio_is_playing(mu_dungeondepth) && obj_pause.pause == 0 && !audio_is_playing(mu_chase))
 {
     audio_stop_all();
     scr_sound(mu_dungeondepth);
-    pausedmusic = 116;
+    pausedmusic = mu_dungeondepth;
 }
 
 if (global.combo < 50 && audio_is_playing(mu_chase))
@@ -64,13 +64,13 @@ if (!audio_is_playing(mu_snickchallenge) && global.snickchallenge == 1 && obj_pa
 {
     audio_stop_all();
     scr_sound(mu_snickchallenge);
-    pausedmusic = 114;
+    pausedmusic = mu_snickchallenge;
 }
 else if (!audio_is_playing(mu_snickchallengeend) && global.snickchallenge == 1 && obj_pause.pause == 0 && global.minutes < 2 && obj_camera.ded == 0)
 {
     audio_stop_all();
     scr_sound(mu_snickchallengeend);
-    pausedmusic = 114;
+    pausedmusic = mu_snickchallenge;
 }
 
 if (room != hub_room1)
@@ -85,7 +85,7 @@ if (room == strongcold_miniboss && global.miniboss == 1)
         audio_stop_all();
         scr_sound(mu_miniboss);
         scr_soundeffect(sfx_scream5);
-        pausedmusic = 90;
+        pausedmusic = mu_miniboss;
     }
 }
 else if (room == strongcold_endscreen)
@@ -94,6 +94,6 @@ else if (room == strongcold_endscreen)
     {
         audio_stop_all();
         scr_sound(mu_entrance);
-        pausedmusic = 98;
+        pausedmusic = mu_entrance;
     }
 }

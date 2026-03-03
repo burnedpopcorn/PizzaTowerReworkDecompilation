@@ -12,6 +12,4 @@ if (room == rm_editor)
     }
 }
 else
-{
     visible = false;
-}

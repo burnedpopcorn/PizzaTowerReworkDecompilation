@@ -13,11 +13,7 @@ if (room != kidsparty_entrance1)
         circle_size_in = 128;
     }
     else
-    {
         use_lighting = 0;
-    }
 }
 else
-{
     use_lighting = 0;
-}

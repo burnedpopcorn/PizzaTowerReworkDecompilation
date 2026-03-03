@@ -1,3 +1,4 @@
+#region Player State Enum
 enum states
 {
 	normal = 0,
@@ -247,6 +248,7 @@ enum states
 	pizzahead_slamhead = 244,
 	pizzahead_slamhead2 = 245,
 }
+#endregion
 
 if (instance_number(object_index) > 1)
 {

@@ -8,65 +8,63 @@ if (!global.panic && global.combo < 50 && !global.snickchallenge && !instance_ex
     
     roomname = room_get_name(room);
     global.mu = noone;
-    var trackposition = 1;
+    var trackposition = true;
     
     switch (string_letters(roomname))
     {
         case "rmlevelselect":
             global.mu = noone;
-            trackposition = 0;
+            trackposition = false;
             break;
         
         case "characterselect":
-            global.mu = 118;
-            trackposition = 0;
+            global.mu = mu_characterselect;
+            trackposition = false;
             break;
         
         case "Realtitlescreen":
-            global.mu = 109;
-            trackposition = 0;
+            global.mu = mu_title;
+            trackposition = false;
             break;
         
         case "hubroom":
         case "Titlescreen":
         case "halloweenentrance":
-            global.mu = 93;
-            trackposition = 0;
+            global.mu = mu_hub;
+            trackposition = false;
             break;
         
         case "PProom":
-            global.mu = 110;
-            trackposition = 0;
+            global.mu = mu_tutorial;
+            trackposition = false;
             break;
         
         case "entrance":
-            global.mu = (obj_player1.character == "P") ? 98 : 121;
+            global.mu = (obj_player1.character == "P") ? mu_entrance : mu_noiseentrance;
             break;
         
         case "dungeon":
             for (var i = 0; i < 20; i++)
             {
                 if (roomname == ("dungeon_" + string(i)) && i <= 8)
-                    global.mu = 108;
+                    global.mu = mu_dungeon;
                 else if (roomname == ("dungeon_" + string(i)) && i > 8)
-                    global.mu = 116;
+                    global.mu = mu_dungeondepth;
             }
             
             break;
         
         case "strongcold":
             if (roomname == "strongcold_1")
-            {
-                global.mu = 100;
-            }
+                global.mu = mu_chateau;
             else
             {
                 for (var i = 0; i < 20; i++)
                 {
                     if (roomname == ("strongcold_" + string(i)) && i <= 8 && i > 1)
-                        global.mu = 119;
+                        global.mu = mu_strongcold;
                     else if (roomname == ("strongcold_" + string(i)) && i > 8)
-                        global.mu = 116;
+                        global.mu = mu_dungeondepth;
                 }
             }
             
@@ -76,11 +74,11 @@ if (!global.panic && global.combo < 50 && !global.snickchallenge && !instance_ex
             for (var i = 0; i < 20; i++)
             {
                 if (roomname == ("medieval_" + string(i)) && i <= 2)
-                    global.mu = 111;
+                    global.mu = mu_medievalentrance;
                 else if (roomname == ("medieval_" + string(i)) && i > 2 && i <= 5)
-                    global.mu = 101;
+                    global.mu = mu_medievalremix;
                 else if (roomname == ("medieval_" + string(i)) && i > 5)
-                    global.mu = 99;
+                    global.mu = mu_medieval;
             }
             
             break;
@@ -89,9 +87,9 @@ if (!global.panic && global.combo < 50 && !global.snickchallenge && !instance_ex
             for (var i = 0; i < 20; i++)
             {
                 if (roomname == ("ruin_" + string(i)) && i <= 6)
-                    global.mu = 112;
+                    global.mu = mu_ruin;
                 else if (roomname == ("ruin_" + string(i)) && i > 6)
-                    global.mu = 113;
+                    global.mu = mu_ruinremix;
             }
             
             break;
@@ -100,74 +98,74 @@ if (!global.panic && global.combo < 50 && !global.snickchallenge && !instance_ex
             for (var i = 0; i < 20; i++)
             {
                 if (roomname == ("desert_" + string(i)) && i <= 9)
-                    global.mu = 89;
+                    global.mu = mu_desert;
                 else if (roomname == ("desert_" + string(i)) && i > 9)
-                    global.mu = 91;
+                    global.mu = mu_ufo;
             }
             
             break;
         
         case "forest":
             if (roomname == "forest_4" || roomname == "forest_4b")
-                global.mu = 127;
+                global.mu = mu_gustavo;
             else
-                global.mu = 128;
+                global.mu = mu_forest;
             
             break;
         
         case "chateau":
-            global.mu = 100;
+            global.mu = mu_chateau;
             break;
         
         case "farm":
-            global.mu = 123;
+            global.mu = mu_farm;
             break;
         
         case "graveyard":
-            global.mu = 125;
+            global.mu = mu_graveyard;
             break;
         
         case "ufo":
-            global.mu = 124;
+            global.mu = mu_pinball;
             break;
         
         case "beach":
-            global.mu = 131;
+            global.mu = mu_beach;
             break;
         
         case "entrancesecret":
         case "chateausecret":
         case "strongcoldsecret":
         case "medievalsecret":
-            global.mu = 94;
+            global.mu = mu_medievalsecret;
             break;
         
         case "ruinsecret":
-            global.mu = 95;
+            global.mu = mu_ruinsecret;
             break;
         
         case "dungeonsecret":
-            global.mu = 96;
+            global.mu = mu_dungeonsecret;
             break;
         
         case "dragonlair":
-            global.mu = 120;
+            global.mu = mu_dragonlair;
             break;
         
         case "floorsecret":
-            global.mu = 122;
+            global.mu = mu_desertsecret;
             break;
         
         case "ufosecret":
-            global.mu = 126;
+            global.mu = mu_pinballsecret;
             break;
         
         case "graveyardsecret":
-            global.mu = 129;
+            global.mu = mu_graveyardsecret;
             break;
         
         case "farmsecret":
-            global.mu = 130;
+            global.mu = mu_farmsecret;
             break;
     }
     
