@@ -4,23 +4,23 @@ var pop, idle;
 switch (global.stylethreshold)
 {
     case 0:
-        pop = 2557;
-        idle = 91;
+        pop = spr_mildpop;
+        idle = spr_mild;
         break;
     
     case 1:
-        pop = 2587;
-        idle = 2619;
+        pop = spr_antsypop;
+        idle = spr_antsy;
         break;
     
     case 2:
-        pop = 2353;
-        idle = 2384;
+        pop = spr_madpop;
+        idle = spr_mad;
         break;
     
     case 3:
-        pop = 2320;
-        idle = 1021;
+        pop = spr_crazypop;
+        idle = spr_crazy;
         break;
 }
 
@@ -32,23 +32,23 @@ if (global.style > 55 && global.stylethreshold < 3)
     switch (global.stylethreshold)
     {
         case 0:
-            pop = 2557;
-            idle = 91;
+            pop = spr_mildpop;
+            idle = spr_mild;
             break;
         
         case 1:
-            pop = 2587;
-            idle = 2619;
+            pop = spr_antsypop;
+            idle = spr_antsy;
             break;
         
         case 2:
-            pop = 2353;
-            idle = 2384;
+            pop = spr_madpop;
+            idle = spr_mad;
             break;
         
         case 3:
-            pop = 2320;
-            idle = 1021;
+            pop = spr_crazypop;
+            idle = spr_crazy;
             break;
     }
     
@@ -65,23 +65,23 @@ if (global.style < 0 && global.stylethreshold != 0)
     switch (global.stylethreshold)
     {
         case 0:
-            pop = 2557;
-            idle = 91;
+            pop = spr_mildpop;
+            idle = spr_mild;
             break;
         
         case 1:
-            pop = 2587;
-            idle = 2619;
+            pop = spr_antsypop;
+            idle = spr_antsy;
             break;
         
         case 2:
-            pop = 2353;
-            idle = 2384;
+            pop = spr_madpop;
+            idle = spr_mad;
             break;
         
         case 3:
-            pop = 2320;
-            idle = 1021;
+            pop = spr_crazypop;
+            idle = spr_crazy;
             break;
     }
     

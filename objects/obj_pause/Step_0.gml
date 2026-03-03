@@ -176,9 +176,7 @@ if (pause && !instance_exists(obj_option))
                             obj_player2.targetDoor = "A";
                     }
                     else
-                    {
                         scr_soundeffect(sfx_enemyprojectile);
-                    }
                 }
                 
                 break;

@@ -1,5 +1,6 @@
 if (pause)
 {
+	#region Options
     var pad = 48;
     draw_rectangle_color(0, 0, 960, 540, c_black, c_black, c_black, c_black, 0);
     draw_set_halign(fa_left);
@@ -9,7 +10,7 @@ if (pause)
     
     for (var i = 0; i < array_length(pause_menu); i++)
     {
-        var c = 8421504;
+        var c = c_gray;
         yy = 96 + (pad * i);
         
         if (selected == i)
@@ -20,13 +21,16 @@ if (pause)
         
         draw_text_color(xx, yy, pause_menu[i], c, c, c, c, 1);
     }
-    
+    #endregion
+	#region Peppino
     xx = 256;
     yy = 192;
     shader_set(Pal_Shader);
     pal_swap_set(spr_palette, paletteselect, 0);
     draw_sprite(peppino_sprite, peppino_index, xx, yy);
     shader_reset();
+	#endregion
+	#region Score
     draw_set_font(global.collectfont);
     draw_set_halign(fa_center);
     xx = 689;
@@ -44,7 +48,8 @@ if (pause)
     
     if (global.collect >= global.srank)
         draw_sprite(spr_pizzascore_shroom, 0, xx, yy);
-    
+    #endregion
+	#region Rank
     draw_text(xx, yy - 54, global.collect);
     var rank = "D";
     
@@ -62,10 +67,13 @@ if (pause)
     
     draw_set_font(global.bigfont);
     draw_text(xx, yy + 34, rank);
+	#endregion
+	#region Toppins
     xx = 172;
     yy = 404;
     pad = 40;
     
     for (var i = 0; i < array_length(toppin_sprite); i++)
         draw_sprite_ext(toppin_sprite[i], toppin_index[i], xx + (pad * i), yy, 1, 1, 0, c_white, toppin_has[i] ? 1 : 0.5);
+	#endregion
 }

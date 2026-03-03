@@ -1,9 +1,9 @@
-var _actor = 0;
+var _actor = false;
 
 with (obj_player)
 {
     if (state == states.actor)
-        _actor = 1;
+        _actor = true;
 }
 
 if (_actor)

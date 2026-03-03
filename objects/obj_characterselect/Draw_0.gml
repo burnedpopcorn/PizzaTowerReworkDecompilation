@@ -2,19 +2,19 @@ if (ready == 0)
 {
     var gp_num = gamepad_get_device_count();
     var gp_num2 = 0;
-    var gp_connected = 0;
+    var gp_connected = false;
     
     for (var i = 0; i < gp_num; i++)
     {
         if (gamepad_is_connected(i))
         {
-            gp_connected = 1;
+            gp_connected = true;
             gp_num2++;
         }
     }
     
     if (gp_connected && gp_num2 < 2 && obj_inputAssigner.player_input_device[0] > -1)
-        gp_connected = 0;
+        gp_connected = false;
     
     if (selected == 0)
     {

@@ -1,3 +1,4 @@
+///@description Transfo Prompts & Level Rank
 #region Get Special Prompts
 if (special_prompts == noone && room != Realtitlescreen && room != characterselect)
 {

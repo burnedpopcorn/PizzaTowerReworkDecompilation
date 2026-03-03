@@ -2,6 +2,7 @@ draw_set_font(global.bigfont);
 draw_set_halign(fa_center);
 draw_set_color(c_white);
 
+#region Temp Meter
 if (global.use_temperature)
 {
     var _width = sprite_get_width(spr_temperature_meterfill);
@@ -13,6 +14,7 @@ if (global.use_temperature)
     draw_sprite_part_ext(spr_temperature_meterfill, 0, 0, _top, _width, _height2, 864, 192 + _height, 1, -1, c_white, 1);
     draw_sprite(spr_temperature_meter, 0, 864, 192);
 }
+#endregion
 
 if ((obj_player1.state == states.trickjump || obj_player1.state == states.ratmounttrickjump) && obj_player1.ramp)
     draw_text(obj_player1.x - camera_get_view_x(view_camera[0]), obj_player1.y - 100 - camera_get_view_y(view_camera[0]), concat("X", obj_player1.ramp_points, " TRICKS", "\nTAUNT"));
@@ -84,6 +86,7 @@ draw_set_halign(fa_center);
 if (instance_exists(obj_pizzaball))
     draw_text(832, 300, string(global.golfhit) + " " + "GOLF HIT");
 
+#region Combo Bar
 var barxx = -26;
 var baryy = 30;
 draw_sprite(spr_barpop, 0, 832 + barxx, 250 + baryy);
@@ -91,3 +94,4 @@ var sw = sprite_get_width(spr_barpop);
 var sh = sprite_get_height(spr_barpop);
 var b = global.combotime / 55;
 draw_sprite_part(spr_barpop, 1, 0, 0, sw * b, sh, 832 + barxx, 250 + baryy);
+#endregion

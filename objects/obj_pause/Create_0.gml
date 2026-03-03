@@ -5,13 +5,16 @@ selected = 0;
 stickpressed = 0;
 image_speed = 0;
 depth = -998;
+
 pause_menu = ["RESUME", "OPTIONS", "RESTART LEVEL", "EXIT LEVEL"];
 cursor_index = 0;
 cursor_sprite_number = sprite_get_number(spr_cursor);
 cursor_sprite_height = sprite_get_height(spr_cursor);
+
 peppino_sprite = spr_player_idle;
 peppino_sprite_number = sprite_get_number(peppino_sprite);
 peppino_index = 0;
+
 toppin_sprite[0] = spr_toppincheese;
 toppin_sprite[1] = spr_toppinpineapple;
 toppin_sprite[2] = spr_toppinsausage;

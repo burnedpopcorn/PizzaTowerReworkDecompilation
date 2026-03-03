@@ -16,6 +16,7 @@ if (!instance_exists(obj_keyconfig) && !instance_exists(obj_audioconfig))
     }
 }
 
+#region Fullscreen
 if (optionselected == 0)
 {
     if ((key_right2 || keyboard_check_pressed(vk_right)) && optionsaved_fullscreen == 0)
@@ -33,7 +34,8 @@ if (optionselected == 0)
         ini_close();
     }
 }
-
+#endregion
+#region Resolution
 if (optionselected == 1)
 {
     if ((key_right2 || keyboard_check_pressed(vk_right)) && optionsaved_resolution < 2)
@@ -54,7 +56,8 @@ if (optionselected == 1)
         window_set_size(resolutionX, resolutionY);
     }
 }
-
+#endregion
+#region Key Config
 if (optionselected == 2)
 {
     if (!instance_exists(obj_keyconfig))
@@ -68,10 +71,10 @@ if (optionselected == 2)
         }
     }
 }
-
+#endregion
 if (buffer > 0)
     buffer--;
-
+#region Audio Config
 if (optionselected == 3)
 {
     if (buffer <= 0 && !instance_exists(obj_audioconfig))
@@ -85,7 +88,8 @@ if (optionselected == 3)
         }
     }
 }
-
+#endregion
+#region Vibration
 if (optionselected == 4)
 {
     if ((key_right2 || keyboard_check_pressed(vk_right)) && optionsaved_vibration == 0)
@@ -102,6 +106,7 @@ if (optionselected == 4)
         ini_close();
     }
 }
+#endregion
 
 if ((key_slap2 || keyboard_check_pressed(vk_escape)) && !instance_exists(obj_keyconfig) && !instance_exists(obj_audioconfig))
 {

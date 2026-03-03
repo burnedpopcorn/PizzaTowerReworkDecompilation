@@ -1,3 +1,4 @@
+///@description Get Custom Level Score
 if (room == custom_lvl_room)
 {
     global.srank = obj_score_set.x;
