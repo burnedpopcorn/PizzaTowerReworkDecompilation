@@ -243,9 +243,7 @@ for (var i = 0; i < 2; i++)
                         other.baddieID.grabbedby = _playerindex;
                     }
                     else if (sprite_index == spr_player_lunge)
-                    {
                         DoFinisher();
-                    }
                 }
                 else if (state == states.handstandjump && global.attackstyle == 3)
                 {
@@ -347,7 +345,7 @@ for (var i = 0; i < 2; i++)
                     vsp = 0;
                 }
                 
-                var pepp_grab = 0;
+                var pepp_grab = false;
                 
                 if (character == "M" && instance_exists(other.baddieID) && (state == states.normal || state == states.jump) && pepperman_grabID == noone && sprite_index != spr_pepperman_throw && other.baddieID.state == states.stun && other.baddieID.stuntouchbuffer == 0 && !other.baddieID.thrown && !other.baddieID.invincible)
                 {
@@ -355,7 +353,7 @@ for (var i = 0; i < 2; i++)
                     pepperman_grabID = other.baddieID.id;
                     other.baddieID.state = states.grabbed;
                     other.baddieID.grabbedby = _playerindex;
-                    pepp_grab = 1;
+                    pepp_grab = true;
                 }
                 
                 if (instance_exists(other.baddieID) && other.baddieID.object_index != obj_bigcheese && (state == states.tumble || state == states.mach2) && other.baddieID.state != states.punch && other.baddieID.state != states.hit && !pepp_grab && other.baddieID.thrown == 0 && other.baddieID.stuntouchbuffer <= 0 && other.baddieID.state != states.grabbed && other.baddieID.state != states.chainsawbump && other.baddieID.state != states.chainsaw && !other.baddieID.invincible)

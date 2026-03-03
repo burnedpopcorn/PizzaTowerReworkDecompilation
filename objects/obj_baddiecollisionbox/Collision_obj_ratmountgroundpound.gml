@@ -9,7 +9,8 @@ if (instance_exists(baddieID) && baddieID.invtime == 0 && baddieID.state != stat
         global.combotime = 60;
         global.heattime = 60;
     }
-    // moved down since this causes a crash
+	
+    // FIX - moved down since this causes a crash
     //instance_destroy(baddieID);
     //instance_destroy(other);
     var lag = 10;
@@ -37,7 +38,8 @@ if (instance_exists(baddieID) && baddieID.invtime == 0 && baddieID.state != stat
     baddieID.hitvsp = -8;
     baddieID.hithsp = other.image_xscale * 15;
 	
-	// added to stop crash
+	// FIX - added to stop crash
 	instance_destroy(baddieID);
     instance_destroy(other);
+	//
 }

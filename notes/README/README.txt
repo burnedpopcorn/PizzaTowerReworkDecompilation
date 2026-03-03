@@ -13,10 +13,9 @@ NOTE:
 	This decomp does include the external files for convience however
 	(plus the original source code would probably also have it, making this even more faithful to the original)
 	
-(this is pretty dumb and most people should definitely ignore it, but for the one person that cares...)
- - some obj_baddiecollisionbox collision events have tampered with to fix crashes
-	if you care about this being a faithful decomp, remove those lines i guess
-	there are code comments telling you how to restore the old vanilla code, so just read it
+ - Some code was modified in order to fix crashes relating to using a modern version of GameMaker
+	to see what was added, do CTRL+SHIFT+F and search for "// FIX"
+	(also search for "// unused" for empty functions that could be removed)
 
 --------------------------------------------------------
 Project Decompiled by Ultimate_GMS2_Decompiler_v4.csx

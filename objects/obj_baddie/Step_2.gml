@@ -44,7 +44,5 @@ with (instance_nearest(x, y, obj_player))
         other.scaredbuffer = 0;
     }
     else if (other.state != states.pizzagoblinthrow)
-    {
         other.provoked = 0;
-    }
 }
