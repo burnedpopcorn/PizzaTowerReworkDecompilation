@@ -32,6 +32,6 @@
   "overriddenProperties": [],
   "parent": {
     "name": "World 2",
-    "path": "folders/Objects/Room structure/World 2.yy",
+    "path": "folders/Objects/Room Structure/World 2.yy",
   },
 }

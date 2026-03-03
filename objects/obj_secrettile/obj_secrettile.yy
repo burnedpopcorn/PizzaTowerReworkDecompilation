@@ -33,6 +33,6 @@
   "overriddenProperties": [],
   "parent": {
     "name": "Generic",
-    "path": "folders/Objects/Room structure/Generic.yy",
+    "path": "folders/Objects/Room Structure/Generic.yy",
   },
 }

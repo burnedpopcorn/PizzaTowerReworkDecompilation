@@ -1,7 +1,10 @@
 {
+  "resourceType": "GMObject",
+  "resourceVersion": "1.0",
+  "name": "obj_easy",
   "spriteId": {
     "name": "spr_easy",
-    "path": "sprites/spr_easy/spr_easy.yy"
+    "path": "sprites/spr_easy/spr_easy.yy",
   },
   "solid": false,
   "visible": true,
@@ -24,11 +27,8 @@
   "eventList": [],
   "properties": [],
   "overriddenProperties": [],
-  "resourceType": "GMObject",
-  "resourceVersion": "1.0",
-  "name": "obj_easy",
   "parent": {
-    "name": "Visuals",
-    "path": "folders/Objects/Visuals.yy",
-  }
+    "name": "Unused",
+    "path": "folders/Objects/Unused.yy",
+  },
 }

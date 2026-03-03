@@ -1,7 +1,10 @@
 {
+  "resourceType": "GMObject",
+  "resourceVersion": "1.0",
+  "name": "obj_doorA",
   "spriteId": {
     "name": "spr_doorA",
-    "path": "sprites/spr_doorA/spr_doorA.yy"
+    "path": "sprites/spr_doorA/spr_doorA.yy",
   },
   "solid": false,
   "visible": false,
@@ -24,11 +27,8 @@
   "eventList": [],
   "properties": [],
   "overriddenProperties": [],
-  "resourceType": "GMObject",
-  "resourceVersion": "1.0",
-  "name": "obj_doorA",
   "parent": {
     "name": "Warps",
-    "path": "folders/Objects/Room structure/Generic/Warps.yy",
-  }
+    "path": "folders/Objects/Room Structure/Generic/Warps.yy",
+  },
 }

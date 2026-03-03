@@ -1,7 +1,10 @@
 {
+  "resourceType": "GMObject",
+  "resourceVersion": "1.0",
+  "name": "obj_snowmanhead",
   "spriteId": {
     "name": "spr_mach4block",
-    "path": "sprites/spr_mach4block/spr_mach4block.yy"
+    "path": "sprites/spr_mach4block/spr_mach4block.yy",
   },
   "solid": false,
   "visible": true,
@@ -10,7 +13,7 @@
   "persistent": false,
   "parentObjectId": {
     "name": "obj_tombstone",
-    "path": "objects/obj_tombstone/obj_tombstone.yy"
+    "path": "objects/obj_tombstone/obj_tombstone.yy",
   },
   "physicsObject": false,
   "physicsSensor": false,
@@ -27,11 +30,8 @@
   "eventList": [],
   "properties": [],
   "overriddenProperties": [],
-  "resourceType": "GMObject",
-  "resourceVersion": "1.0",
-  "name": "obj_snowmanhead",
   "parent": {
     "name": "Unused",
-    "path": "folders/Objects/Room structure/Unused.yy",
-  }
+    "path": "folders/Objects/Room Structure/Unused.yy",
+  },
 }

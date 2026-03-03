@@ -1,7 +1,10 @@
 {
+  "resourceType": "GMObject",
+  "resourceVersion": "1.0",
+  "name": "obj_arenaspawnpoint",
   "spriteId": {
     "name": "sprite10291",
-    "path": "sprites/sprite10291/sprite10291.yy"
+    "path": "sprites/sprite10291/sprite10291.yy",
   },
   "solid": false,
   "visible": false,
@@ -22,23 +25,12 @@
   "physicsKinematic": false,
   "physicsShapePoints": [],
   "eventList": [
-    {
-      "isDnD": false,
-      "eventNum": 0,
-      "eventType": 0,
-      "collisionObjectId": null,
-      "resourceType": "GMEvent",
-      "resourceVersion": "1.0",
-      "name": ""
-    }
+    {"resourceType":"GMEvent","resourceVersion":"1.0","name":"","isDnD":false,"eventNum":0,"eventType":0,"collisionObjectId":null,},
   ],
   "properties": [],
   "overriddenProperties": [],
-  "resourceType": "GMObject",
-  "resourceVersion": "1.0",
-  "name": "obj_arenaspawnpoint",
   "parent": {
     "name": "Arenas",
-    "path": "folders/Objects/Room structure/Arenas.yy",
-  }
+    "path": "folders/Objects/Room Structure/Arenas.yy",
+  },
 }

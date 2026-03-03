@@ -1,7 +1,10 @@
 {
+  "resourceType": "GMObject",
+  "resourceVersion": "1.0",
+  "name": "obj_tubedown",
   "spriteId": {
     "name": "spr_tubedown",
-    "path": "sprites/spr_tubedown/spr_tubedown.yy"
+    "path": "sprites/spr_tubedown/spr_tubedown.yy",
   },
   "solid": false,
   "visible": true,
@@ -10,7 +13,7 @@
   "persistent": false,
   "parentObjectId": {
     "name": "obj_tuberight",
-    "path": "objects/obj_tuberight/obj_tuberight.yy"
+    "path": "objects/obj_tuberight/obj_tuberight.yy",
   },
   "physicsObject": false,
   "physicsSensor": false,
@@ -25,23 +28,12 @@
   "physicsKinematic": false,
   "physicsShapePoints": [],
   "eventList": [
-    {
-      "isDnD": false,
-      "eventNum": 0,
-      "eventType": 0,
-      "collisionObjectId": null,
-      "resourceType": "GMEvent",
-      "resourceVersion": "1.0",
-      "name": ""
-    }
+    {"resourceType":"GMEvent","resourceVersion":"1.0","name":"","isDnD":false,"eventNum":0,"eventType":0,"collisionObjectId":null,},
   ],
   "properties": [],
   "overriddenProperties": [],
-  "resourceType": "GMObject",
-  "resourceVersion": "1.0",
-  "name": "obj_tubedown",
   "parent": {
     "name": "World 4",
-    "path": "folders/Objects/Room structure/World 4.yy",
-  }
+    "path": "folders/Objects/Room Structure/World 4.yy",
+  },
 }

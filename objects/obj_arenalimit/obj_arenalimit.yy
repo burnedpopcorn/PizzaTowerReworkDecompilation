@@ -1,7 +1,10 @@
 {
+  "resourceType": "GMObject",
+  "resourceVersion": "1.0",
+  "name": "obj_arenalimit",
   "spriteId": {
     "name": "spr_camera_1x1",
-    "path": "sprites/spr_camera_1x1/spr_camera_1x1.yy"
+    "path": "sprites/spr_camera_1x1/spr_camera_1x1.yy",
   },
   "solid": false,
   "visible": false,
@@ -24,11 +27,8 @@
   "eventList": [],
   "properties": [],
   "overriddenProperties": [],
-  "resourceType": "GMObject",
-  "resourceVersion": "1.0",
-  "name": "obj_arenalimit",
   "parent": {
     "name": "Arenas",
-    "path": "folders/Objects/Room structure/Arenas.yy",
-  }
+    "path": "folders/Objects/Room Structure/Arenas.yy",
+  },
 }

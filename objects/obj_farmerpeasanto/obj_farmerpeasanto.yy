@@ -1,7 +1,10 @@
 {
+  "resourceType": "GMObject",
+  "resourceVersion": "1.0",
+  "name": "obj_farmerpeasanto",
   "spriteId": {
     "name": "spr_peasanto_idle",
-    "path": "sprites/spr_peasanto_idle/spr_peasanto_idle.yy"
+    "path": "sprites/spr_peasanto_idle/spr_peasanto_idle.yy",
   },
   "solid": false,
   "visible": true,
@@ -10,7 +13,7 @@
   "persistent": false,
   "parentObjectId": {
     "name": "obj_farmerparent",
-    "path": "objects/obj_farmerparent/obj_farmerparent.yy"
+    "path": "objects/obj_farmerparent/obj_farmerparent.yy",
   },
   "physicsObject": false,
   "physicsSensor": false,
@@ -27,11 +30,8 @@
   "eventList": [],
   "properties": [],
   "overriddenProperties": [],
-  "resourceType": "GMObject",
-  "resourceVersion": "1.0",
-  "name": "obj_farmerpeasanto",
   "parent": {
     "name": "Follower pick ups",
-    "path": "folders/Objects/Room structure/Follower pick ups.yy",
-  }
+    "path": "folders/Objects/Room Structure/Follower pick ups.yy",
+  },
 }

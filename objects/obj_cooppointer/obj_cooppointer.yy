@@ -33,6 +33,6 @@
   "overriddenProperties": [],
   "parent": {
     "name": "Player",
-    "path": "folders/Objects/Level/Player.yy",
+    "path": "folders/Objects/Level Assets/Player.yy",
   },
 }

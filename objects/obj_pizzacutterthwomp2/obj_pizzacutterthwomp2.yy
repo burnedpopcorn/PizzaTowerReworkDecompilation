@@ -1,7 +1,10 @@
 {
+  "resourceType": "GMObject",
+  "resourceVersion": "1.0",
+  "name": "obj_pizzacutterthwomp2",
   "spriteId": {
     "name": "spr_pizzacutterholder",
-    "path": "sprites/spr_pizzacutterholder/spr_pizzacutterholder.yy"
+    "path": "sprites/spr_pizzacutterholder/spr_pizzacutterholder.yy",
   },
   "solid": false,
   "visible": true,
@@ -24,11 +27,8 @@
   "eventList": [],
   "properties": [],
   "overriddenProperties": [],
-  "resourceType": "GMObject",
-  "resourceVersion": "1.0",
-  "name": "obj_pizzacutterthwomp2",
   "parent": {
     "name": "Unused",
-    "path": "folders/Objects/Room structure/Unused.yy",
-  }
+    "path": "folders/Objects/Room Structure/Unused.yy",
+  },
 }

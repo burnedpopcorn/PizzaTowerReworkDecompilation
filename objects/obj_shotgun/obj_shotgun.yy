@@ -36,6 +36,6 @@
   "overriddenProperties": [],
   "parent": {
     "name": "Collectibles",
-    "path": "folders/Objects/Room structure/Generic/Collectibles.yy",
+    "path": "folders/Objects/Room Structure/Generic/Collectibles.yy",
   },
 }

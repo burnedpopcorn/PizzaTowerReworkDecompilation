@@ -35,6 +35,6 @@
   "overriddenProperties": [],
   "parent": {
     "name": "Hub",
-    "path": "folders/Objects/Room structure/Hub.yy",
+    "path": "folders/Objects/Room Structure/Hub.yy",
   },
 }

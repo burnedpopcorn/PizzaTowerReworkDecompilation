@@ -1,7 +1,10 @@
 {
+  "resourceType": "GMObject",
+  "resourceVersion": "1.0",
+  "name": "obj_gnomehouse4",
   "spriteId": {
     "name": "spr_gnomehouse2",
-    "path": "sprites/spr_gnomehouse2/spr_gnomehouse2.yy"
+    "path": "sprites/spr_gnomehouse2/spr_gnomehouse2.yy",
   },
   "solid": false,
   "visible": true,
@@ -10,7 +13,7 @@
   "persistent": false,
   "parentObjectId": {
     "name": "obj_gnomecustomer",
-    "path": "objects/obj_gnomecustomer/obj_gnomecustomer.yy"
+    "path": "objects/obj_gnomecustomer/obj_gnomecustomer.yy",
   },
   "physicsObject": false,
   "physicsSensor": false,
@@ -25,23 +28,12 @@
   "physicsKinematic": false,
   "physicsShapePoints": [],
   "eventList": [
-    {
-      "isDnD": false,
-      "eventNum": 0,
-      "eventType": 0,
-      "collisionObjectId": null,
-      "resourceType": "GMEvent",
-      "resourceVersion": "1.0",
-      "name": ""
-    }
+    {"resourceType":"GMEvent","resourceVersion":"1.0","name":"","isDnD":false,"eventNum":0,"eventType":0,"collisionObjectId":null,},
   ],
   "properties": [],
   "overriddenProperties": [],
-  "resourceType": "GMObject",
-  "resourceVersion": "1.0",
-  "name": "obj_gnomehouse4",
   "parent": {
     "name": "World 3",
-    "path": "folders/Objects/Room structure/World 3.yy",
-  }
+    "path": "folders/Objects/Room Structure/World 3.yy",
+  },
 }

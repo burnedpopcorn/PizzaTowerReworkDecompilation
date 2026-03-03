@@ -1,7 +1,10 @@
 {
+  "resourceType": "GMObject",
+  "resourceVersion": "1.0",
+  "name": "obj_morthook",
   "spriteId": {
     "name": "spr_morthook",
-    "path": "sprites/spr_morthook/spr_morthook.yy"
+    "path": "sprites/spr_morthook/spr_morthook.yy",
   },
   "solid": false,
   "visible": true,
@@ -24,11 +27,8 @@
   "eventList": [],
   "properties": [],
   "overriddenProperties": [],
-  "resourceType": "GMObject",
-  "resourceVersion": "1.0",
-  "name": "obj_morthook",
   "parent": {
     "name": "World 2",
-    "path": "folders/Objects/Room structure/World 2.yy",
-  }
+    "path": "folders/Objects/Room Structure/World 2.yy",
+  },
 }

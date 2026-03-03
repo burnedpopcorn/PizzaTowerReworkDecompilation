@@ -1,7 +1,10 @@
 {
+  "resourceType": "GMObject",
+  "resourceVersion": "1.0",
+  "name": "obj_stickycheese",
   "spriteId": {
     "name": "spr_destroyable2",
-    "path": "sprites/spr_destroyable2/spr_destroyable2.yy"
+    "path": "sprites/spr_destroyable2/spr_destroyable2.yy",
   },
   "solid": false,
   "visible": true,
@@ -22,26 +25,12 @@
   "physicsKinematic": false,
   "physicsShapePoints": [],
   "eventList": [
-    {
-      "isDnD": false,
-      "eventNum": 0,
-      "eventType": 4,
-      "collisionObjectId": {
-        "name": "obj_player",
-        "path": "objects/obj_player/obj_player.yy"
-      },
-      "resourceType": "GMEvent",
-      "resourceVersion": "1.0",
-      "name": ""
-    }
+    {"resourceType":"GMEvent","resourceVersion":"1.0","name":"","isDnD":false,"eventNum":0,"eventType":4,"collisionObjectId":{"name":"obj_player","path":"objects/obj_player/obj_player.yy",},},
   ],
   "properties": [],
   "overriddenProperties": [],
-  "resourceType": "GMObject",
-  "resourceVersion": "1.0",
-  "name": "obj_stickycheese",
   "parent": {
     "name": "World 5",
-    "path": "folders/Objects/Room structure/World 5.yy",
-  }
+    "path": "folders/Objects/Room Structure/World 5.yy",
+  },
 }

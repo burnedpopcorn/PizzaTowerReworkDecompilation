@@ -1,7 +1,10 @@
 {
+  "resourceType": "GMObject",
+  "resourceVersion": "1.0",
+  "name": "obj_farmer2follow",
   "spriteId": {
     "name": "spr_grandpa",
-    "path": "sprites/spr_grandpa/spr_grandpa.yy"
+    "path": "sprites/spr_grandpa/spr_grandpa.yy",
   },
   "solid": false,
   "visible": true,
@@ -10,7 +13,7 @@
   "persistent": true,
   "parentObjectId": {
     "name": "obj_farmer1follow",
-    "path": "objects/obj_farmer1follow/obj_farmer1follow.yy"
+    "path": "objects/obj_farmer1follow/obj_farmer1follow.yy",
   },
   "physicsObject": false,
   "physicsSensor": false,
@@ -27,11 +30,8 @@
   "eventList": [],
   "properties": [],
   "overriddenProperties": [],
-  "resourceType": "GMObject",
-  "resourceVersion": "1.0",
-  "name": "obj_farmer2follow",
   "parent": {
     "name": "Followers",
-    "path": "folders/Objects/Level/Followers.yy",
-  }
+    "path": "folders/Objects/Level Assets/Followers.yy",
+  },
 }

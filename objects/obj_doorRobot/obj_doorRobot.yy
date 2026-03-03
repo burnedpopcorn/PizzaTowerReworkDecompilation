@@ -1,7 +1,10 @@
 {
+  "resourceType": "GMObject",
+  "resourceVersion": "1.0",
+  "name": "obj_doorRobot",
   "spriteId": {
     "name": "sprite12242013",
-    "path": "sprites/sprite12242013/sprite12242013.yy"
+    "path": "sprites/sprite12242013/sprite12242013.yy",
   },
   "solid": false,
   "visible": false,
@@ -24,11 +27,8 @@
   "eventList": [],
   "properties": [],
   "overriddenProperties": [],
-  "resourceType": "GMObject",
-  "resourceVersion": "1.0",
-  "name": "obj_doorRobot",
   "parent": {
     "name": "Unused",
-    "path": "folders/Objects/Room structure/Unused.yy",
-  }
+    "path": "folders/Objects/Room Structure/Unused.yy",
+  },
 }

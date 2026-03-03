@@ -1,7 +1,10 @@
 {
+  "resourceType": "GMObject",
+  "resourceVersion": "1.0",
+  "name": "obj_monsterslope",
   "spriteId": {
     "name": "spr_monsterslope",
-    "path": "sprites/spr_monsterslope/spr_monsterslope.yy"
+    "path": "sprites/spr_monsterslope/spr_monsterslope.yy",
   },
   "solid": false,
   "visible": true,
@@ -24,11 +27,8 @@
   "eventList": [],
   "properties": [],
   "overriddenProperties": [],
-  "resourceType": "GMObject",
-  "resourceVersion": "1.0",
-  "name": "obj_monsterslope",
   "parent": {
     "name": "World 5",
-    "path": "folders/Objects/Room structure/World 5.yy",
-  }
+    "path": "folders/Objects/Room Structure/World 5.yy",
+  },
 }

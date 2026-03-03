@@ -34,6 +34,6 @@
   "overriddenProperties": [],
   "parent": {
     "name": "World 4",
-    "path": "folders/Objects/Level/World 4.yy",
+    "path": "folders/Objects/Level Assets/World 4.yy",
   },
 }

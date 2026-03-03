@@ -1,7 +1,10 @@
 {
+  "resourceType": "GMObject",
+  "resourceVersion": "1.0",
+  "name": "obj_unclimbablewall",
   "spriteId": {
     "name": "spr_hurtbox",
-    "path": "sprites/spr_hurtbox/spr_hurtbox.yy"
+    "path": "sprites/spr_hurtbox/spr_hurtbox.yy",
   },
   "solid": false,
   "visible": false,
@@ -24,11 +27,8 @@
   "eventList": [],
   "properties": [],
   "overriddenProperties": [],
-  "resourceType": "GMObject",
-  "resourceVersion": "1.0",
-  "name": "obj_unclimbablewall",
   "parent": {
     "name": "Unused",
-    "path": "folders/Objects/Room structure/Unused.yy",
-  }
+    "path": "folders/Objects/Room Structure/Unused.yy",
+  },
 }

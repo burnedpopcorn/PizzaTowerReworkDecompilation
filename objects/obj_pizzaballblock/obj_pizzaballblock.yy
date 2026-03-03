@@ -1,7 +1,10 @@
 {
+  "resourceType": "GMObject",
+  "resourceVersion": "1.0",
+  "name": "obj_pizzaballblock",
   "spriteId": {
     "name": "spr_pizzaballblock",
-    "path": "sprites/spr_pizzaballblock/spr_pizzaballblock.yy"
+    "path": "sprites/spr_pizzaballblock/spr_pizzaballblock.yy",
   },
   "solid": false,
   "visible": true,
@@ -10,7 +13,7 @@
   "persistent": false,
   "parentObjectId": {
     "name": "obj_bombblock",
-    "path": "objects/obj_bombblock/obj_bombblock.yy"
+    "path": "objects/obj_bombblock/obj_bombblock.yy",
   },
   "physicsObject": false,
   "physicsSensor": false,
@@ -25,23 +28,12 @@
   "physicsKinematic": false,
   "physicsShapePoints": [],
   "eventList": [
-    {
-      "isDnD": false,
-      "eventNum": 0,
-      "eventType": 3,
-      "collisionObjectId": null,
-      "resourceType": "GMEvent",
-      "resourceVersion": "1.0",
-      "name": ""
-    }
+    {"resourceType":"GMEvent","resourceVersion":"1.0","name":"","isDnD":false,"eventNum":0,"eventType":3,"collisionObjectId":null,},
   ],
   "properties": [],
   "overriddenProperties": [],
-  "resourceType": "GMObject",
-  "resourceVersion": "1.0",
-  "name": "obj_pizzaballblock",
   "parent": {
     "name": "World 3",
-    "path": "folders/Objects/Room structure/World 3.yy",
-  }
+    "path": "folders/Objects/Room Structure/World 3.yy",
+  },
 }

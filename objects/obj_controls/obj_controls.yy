@@ -1,7 +1,10 @@
 {
+  "resourceType": "GMObject",
+  "resourceVersion": "1.0",
+  "name": "obj_controls",
   "spriteId": {
     "name": "spr_controls",
-    "path": "sprites/spr_controls/spr_controls.yy"
+    "path": "sprites/spr_controls/spr_controls.yy",
   },
   "solid": false,
   "visible": true,
@@ -24,11 +27,8 @@
   "eventList": [],
   "properties": [],
   "overriddenProperties": [],
-  "resourceType": "GMObject",
-  "resourceVersion": "1.0",
-  "name": "obj_controls",
   "parent": {
-    "name": "Visuals",
-    "path": "folders/Objects/Visuals.yy",
-  }
+    "name": "Unused",
+    "path": "folders/Objects/Unused.yy",
+  },
 }

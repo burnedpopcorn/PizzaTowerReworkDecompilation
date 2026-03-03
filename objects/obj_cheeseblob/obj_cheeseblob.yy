@@ -34,6 +34,6 @@
   "overriddenProperties": [],
   "parent": {
     "name": "Unused",
-    "path": "folders/Objects/Level/Unused.yy",
+    "path": "folders/Objects/Level Assets/Unused.yy",
   },
 }

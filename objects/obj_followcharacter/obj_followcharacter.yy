@@ -36,6 +36,6 @@
   "overriddenProperties": [],
   "parent": {
     "name": "Followers",
-    "path": "folders/Objects/Level/Followers.yy",
+    "path": "folders/Objects/Level Assets/Followers.yy",
   },
 }

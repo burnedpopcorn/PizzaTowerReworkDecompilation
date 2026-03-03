@@ -1,7 +1,10 @@
 {
+  "resourceType": "GMObject",
+  "resourceVersion": "1.0",
+  "name": "obj_mouthhitbox",
   "spriteId": {
     "name": "spr_mouthhitbox",
-    "path": "sprites/spr_mouthhitbox/spr_mouthhitbox.yy"
+    "path": "sprites/spr_mouthhitbox/spr_mouthhitbox.yy",
   },
   "solid": false,
   "visible": false,
@@ -24,11 +27,8 @@
   "eventList": [],
   "properties": [],
   "overriddenProperties": [],
-  "resourceType": "GMObject",
-  "resourceVersion": "1.0",
-  "name": "obj_mouthhitbox",
   "parent": {
     "name": "Unused",
-    "path": "folders/Objects/Level/Unused.yy",
-  }
+    "path": "folders/Objects/Level Assets/Unused.yy",
+  },
 }

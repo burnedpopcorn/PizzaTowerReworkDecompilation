@@ -28,6 +28,6 @@
   "overriddenProperties": [],
   "parent": {
     "name": "Triggers",
-    "path": "folders/Objects/Room structure/Generic/Triggers.yy",
+    "path": "folders/Objects/Room Structure/Generic/Triggers.yy",
   },
 }

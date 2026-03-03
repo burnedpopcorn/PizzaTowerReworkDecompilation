@@ -1,7 +1,10 @@
 {
+  "resourceType": "GMObject",
+  "resourceVersion": "1.0",
+  "name": "obj_mach3solid",
   "spriteId": {
     "name": "spr_wall",
-    "path": "sprites/spr_wall/spr_wall.yy"
+    "path": "sprites/spr_wall/spr_wall.yy",
   },
   "solid": false,
   "visible": false,
@@ -10,7 +13,7 @@
   "persistent": false,
   "parentObjectId": {
     "name": "obj_solid",
-    "path": "objects/obj_solid/obj_solid.yy"
+    "path": "objects/obj_solid/obj_solid.yy",
   },
   "physicsObject": false,
   "physicsSensor": false,
@@ -27,11 +30,8 @@
   "eventList": [],
   "properties": [],
   "overriddenProperties": [],
-  "resourceType": "GMObject",
-  "resourceVersion": "1.0",
-  "name": "obj_mach3solid",
   "parent": {
     "name": "Unused",
-    "path": "folders/Objects/Level/Unused.yy",
-  }
+    "path": "folders/Objects/Level Assets/Unused.yy",
+  },
 }

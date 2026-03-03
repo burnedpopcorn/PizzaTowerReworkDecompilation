@@ -1,7 +1,10 @@
 {
+  "resourceType": "GMObject",
+  "resourceVersion": "1.0",
+  "name": "obj_chickenpickup",
   "spriteId": {
     "name": "spr_mortidle",
-    "path": "sprites/spr_mortidle/spr_mortidle.yy"
+    "path": "sprites/spr_mortidle/spr_mortidle.yy",
   },
   "solid": false,
   "visible": true,
@@ -10,7 +13,7 @@
   "persistent": false,
   "parentObjectId": {
     "name": "obj_alienpickup",
-    "path": "objects/obj_alienpickup/obj_alienpickup.yy"
+    "path": "objects/obj_alienpickup/obj_alienpickup.yy",
   },
   "physicsObject": false,
   "physicsSensor": false,
@@ -25,23 +28,12 @@
   "physicsKinematic": false,
   "physicsShapePoints": [],
   "eventList": [
-    {
-      "isDnD": false,
-      "eventNum": 0,
-      "eventType": 0,
-      "collisionObjectId": null,
-      "resourceType": "GMEvent",
-      "resourceVersion": "1.0",
-      "name": ""
-    }
+    {"resourceType":"GMEvent","resourceVersion":"1.0","name":"","isDnD":false,"eventNum":0,"eventType":0,"collisionObjectId":null,},
   ],
   "properties": [],
   "overriddenProperties": [],
-  "resourceType": "GMObject",
-  "resourceVersion": "1.0",
-  "name": "obj_chickenpickup",
   "parent": {
     "name": "Follower pick ups",
-    "path": "folders/Objects/Room structure/Follower pick ups.yy",
-  }
+    "path": "folders/Objects/Room Structure/Follower pick ups.yy",
+  },
 }

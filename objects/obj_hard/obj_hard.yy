@@ -1,7 +1,10 @@
 {
+  "resourceType": "GMObject",
+  "resourceVersion": "1.0",
+  "name": "obj_hard",
   "spriteId": {
     "name": "spr_hard",
-    "path": "sprites/spr_hard/spr_hard.yy"
+    "path": "sprites/spr_hard/spr_hard.yy",
   },
   "solid": false,
   "visible": true,
@@ -24,11 +27,8 @@
   "eventList": [],
   "properties": [],
   "overriddenProperties": [],
-  "resourceType": "GMObject",
-  "resourceVersion": "1.0",
-  "name": "obj_hard",
   "parent": {
-    "name": "Visuals",
-    "path": "folders/Objects/Visuals.yy",
-  }
+    "name": "Unused",
+    "path": "folders/Objects/Unused.yy",
+  },
 }

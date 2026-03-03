@@ -1,7 +1,10 @@
 {
+  "resourceType": "GMObject",
+  "resourceVersion": "1.0",
+  "name": "obj_rattumble",
   "spriteId": {
     "name": "spr_rattumbleblock",
-    "path": "sprites/spr_rattumbleblock/spr_rattumbleblock.yy"
+    "path": "sprites/spr_rattumbleblock/spr_rattumbleblock.yy",
   },
   "solid": false,
   "visible": true,
@@ -10,7 +13,7 @@
   "persistent": false,
   "parentObjectId": {
     "name": "obj_ratblock",
-    "path": "objects/obj_ratblock/obj_ratblock.yy"
+    "path": "objects/obj_ratblock/obj_ratblock.yy",
   },
   "physicsObject": false,
   "physicsSensor": false,
@@ -25,23 +28,12 @@
   "physicsKinematic": false,
   "physicsShapePoints": [],
   "eventList": [
-    {
-      "isDnD": false,
-      "eventNum": 0,
-      "eventType": 0,
-      "collisionObjectId": null,
-      "resourceType": "GMEvent",
-      "resourceVersion": "1.0",
-      "name": ""
-    }
+    {"resourceType":"GMEvent","resourceVersion":"1.0","name":"","isDnD":false,"eventNum":0,"eventType":0,"collisionObjectId":null,},
   ],
   "properties": [],
   "overriddenProperties": [],
-  "resourceType": "GMObject",
-  "resourceVersion": "1.0",
-  "name": "obj_rattumble",
   "parent": {
     "name": "Blocks",
-    "path": "folders/Objects/Room structure/Generic/Blocks.yy",
-  }
+    "path": "folders/Objects/Room Structure/Generic/Blocks.yy",
+  },
 }

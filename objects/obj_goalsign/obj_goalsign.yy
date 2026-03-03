@@ -1,7 +1,10 @@
 {
+  "resourceType": "GMObject",
+  "resourceVersion": "1.0",
+  "name": "obj_goalsign",
   "spriteId": {
     "name": "spr_goalsign",
-    "path": "sprites/spr_goalsign/spr_goalsign.yy"
+    "path": "sprites/spr_goalsign/spr_goalsign.yy",
   },
   "solid": false,
   "visible": true,
@@ -22,23 +25,12 @@
   "physicsKinematic": false,
   "physicsShapePoints": [],
   "eventList": [
-    {
-      "isDnD": false,
-      "eventNum": 0,
-      "eventType": 0,
-      "collisionObjectId": null,
-      "resourceType": "GMEvent",
-      "resourceVersion": "1.0",
-      "name": ""
-    }
+    {"resourceType":"GMEvent","resourceVersion":"1.0","name":"","isDnD":false,"eventNum":0,"eventType":0,"collisionObjectId":null,},
   ],
   "properties": [],
   "overriddenProperties": [],
-  "resourceType": "GMObject",
-  "resourceVersion": "1.0",
-  "name": "obj_goalsign",
   "parent": {
-    "name": "Level",
-    "path": "folders/Objects/Visuals/Level.yy",
-  }
+    "name": "Level Assets",
+    "path": "folders/Objects/Level Assets.yy",
+  },
 }

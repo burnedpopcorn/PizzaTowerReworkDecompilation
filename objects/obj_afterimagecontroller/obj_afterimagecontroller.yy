@@ -31,7 +31,7 @@
   "properties": [],
   "overriddenProperties": [],
   "parent": {
-    "name": "Game settings",
-    "path": "folders/Objects/Game settings.yy",
+    "name": "General",
+    "path": "folders/Objects/General.yy",
   },
 }

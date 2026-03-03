@@ -30,6 +30,6 @@
   "overriddenProperties": [],
   "parent": {
     "name": "Menu",
-    "path": "folders/Objects/Game settings/Menu.yy",
+    "path": "folders/Objects/General/Menu.yy",
   },
 }

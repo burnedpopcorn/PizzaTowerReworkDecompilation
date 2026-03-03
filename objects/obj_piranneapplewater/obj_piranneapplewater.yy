@@ -1,7 +1,10 @@
 {
+  "resourceType": "GMObject",
+  "resourceVersion": "1.0",
+  "name": "obj_piranneapplewater",
   "spriteId": {
     "name": "spr_piraneapplewater",
-    "path": "sprites/spr_piraneapplewater/spr_piraneapplewater.yy"
+    "path": "sprites/spr_piraneapplewater/spr_piraneapplewater.yy",
   },
   "solid": false,
   "visible": true,
@@ -10,7 +13,7 @@
   "persistent": false,
   "parentObjectId": {
     "name": "obj_parentparticle",
-    "path": "objects/obj_parentparticle/obj_parentparticle.yy"
+    "path": "objects/obj_parentparticle/obj_parentparticle.yy",
   },
   "physicsObject": false,
   "physicsSensor": false,
@@ -25,32 +28,13 @@
   "physicsKinematic": false,
   "physicsShapePoints": [],
   "eventList": [
-    {
-      "isDnD": false,
-      "eventNum": 0,
-      "eventType": 0,
-      "collisionObjectId": null,
-      "resourceType": "GMEvent",
-      "resourceVersion": "1.0",
-      "name": ""
-    },
-    {
-      "isDnD": false,
-      "eventNum": 0,
-      "eventType": 3,
-      "collisionObjectId": null,
-      "resourceType": "GMEvent",
-      "resourceVersion": "1.0",
-      "name": ""
-    }
+    {"resourceType":"GMEvent","resourceVersion":"1.0","name":"","isDnD":false,"eventNum":0,"eventType":0,"collisionObjectId":null,},
+    {"resourceType":"GMEvent","resourceVersion":"1.0","name":"","isDnD":false,"eventNum":0,"eventType":3,"collisionObjectId":null,},
   ],
   "properties": [],
   "overriddenProperties": [],
-  "resourceType": "GMObject",
-  "resourceVersion": "1.0",
-  "name": "obj_piranneapplewater",
   "parent": {
-    "name": "Visuals",
-    "path": "folders/Objects/Visuals.yy",
-  }
+    "name": "Unused",
+    "path": "folders/Objects/Unused.yy",
+  },
 }

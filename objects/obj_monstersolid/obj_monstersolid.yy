@@ -1,7 +1,10 @@
 {
+  "resourceType": "GMObject",
+  "resourceVersion": "1.0",
+  "name": "obj_monstersolid",
   "spriteId": {
     "name": "spr_monstersolid",
-    "path": "sprites/spr_monstersolid/spr_monstersolid.yy"
+    "path": "sprites/spr_monstersolid/spr_monstersolid.yy",
   },
   "solid": false,
   "visible": true,
@@ -24,11 +27,8 @@
   "eventList": [],
   "properties": [],
   "overriddenProperties": [],
-  "resourceType": "GMObject",
-  "resourceVersion": "1.0",
-  "name": "obj_monstersolid",
   "parent": {
     "name": "World 5",
-    "path": "folders/Objects/Room structure/World 5.yy",
-  }
+    "path": "folders/Objects/Room Structure/World 5.yy",
+  },
 }

@@ -1,4 +1,7 @@
 {
+  "resourceType": "GMObject",
+  "resourceVersion": "1.0",
+  "name": "obj_throwableparent",
   "spriteId": null,
   "solid": false,
   "visible": true,
@@ -21,11 +24,8 @@
   "eventList": [],
   "properties": [],
   "overriddenProperties": [],
-  "resourceType": "GMObject",
-  "resourceVersion": "1.0",
-  "name": "obj_throwableparent",
   "parent": {
     "name": "Unused",
-    "path": "folders/Objects/Level/Unused.yy",
-  }
+    "path": "folders/Objects/Level Assets/Unused.yy",
+  },
 }

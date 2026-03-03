@@ -33,6 +33,6 @@
   "overriddenProperties": [],
   "parent": {
     "name": "Arenas",
-    "path": "folders/Objects/Room structure/Arenas.yy",
+    "path": "folders/Objects/Room Structure/Arenas.yy",
   },
 }

@@ -29,6 +29,6 @@
   "overriddenProperties": [],
   "parent": {
     "name": "Blocks",
-    "path": "folders/Objects/Level/Blocks.yy",
+    "path": "folders/Objects/Level Assets/Blocks.yy",
   },
 }

@@ -1,7 +1,10 @@
 {
+  "resourceType": "GMObject",
+  "resourceVersion": "1.0",
+  "name": "obj_alienfollow",
   "spriteId": {
     "name": "spr_alienfollow",
-    "path": "sprites/spr_alienfollow/spr_alienfollow.yy"
+    "path": "sprites/spr_alienfollow/spr_alienfollow.yy",
   },
   "solid": false,
   "visible": true,
@@ -10,7 +13,7 @@
   "persistent": true,
   "parentObjectId": {
     "name": "obj_followcharacter",
-    "path": "objects/obj_followcharacter/obj_followcharacter.yy"
+    "path": "objects/obj_followcharacter/obj_followcharacter.yy",
   },
   "physicsObject": false,
   "physicsSensor": false,
@@ -27,11 +30,8 @@
   "eventList": [],
   "properties": [],
   "overriddenProperties": [],
-  "resourceType": "GMObject",
-  "resourceVersion": "1.0",
-  "name": "obj_alienfollow",
   "parent": {
     "name": "Followers",
-    "path": "folders/Objects/Level/Followers.yy",
-  }
+    "path": "folders/Objects/Level Assets/Followers.yy",
+  },
 }

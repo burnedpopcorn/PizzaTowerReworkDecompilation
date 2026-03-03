@@ -1,4 +1,7 @@
 {
+  "resourceType": "GMObject",
+  "resourceVersion": "1.0",
+  "name": "obj_bigdestructibles",
   "spriteId": null,
   "solid": false,
   "visible": true,
@@ -7,7 +10,7 @@
   "persistent": false,
   "parentObjectId": {
     "name": "obj_destructibles",
-    "path": "objects/obj_destructibles/obj_destructibles.yy"
+    "path": "objects/obj_destructibles/obj_destructibles.yy",
   },
   "physicsObject": false,
   "physicsSensor": false,
@@ -24,11 +27,8 @@
   "eventList": [],
   "properties": [],
   "overriddenProperties": [],
-  "resourceType": "GMObject",
-  "resourceVersion": "1.0",
-  "name": "obj_bigdestructibles",
   "parent": {
     "name": "Blocks",
-    "path": "folders/Objects/Level/Blocks.yy",
-  }
+    "path": "folders/Objects/Level Assets/Blocks.yy",
+  },
 }

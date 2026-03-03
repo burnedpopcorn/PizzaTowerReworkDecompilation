@@ -1,4 +1,7 @@
 {
+  "resourceType": "GMObject",
+  "resourceVersion": "1.0",
+  "name": "obj_ghosttransparency",
   "spriteId": null,
   "solid": false,
   "visible": false,
@@ -21,11 +24,8 @@
   "eventList": [],
   "properties": [],
   "overriddenProperties": [],
-  "resourceType": "GMObject",
-  "resourceVersion": "1.0",
-  "name": "obj_ghosttransparency",
   "parent": {
     "name": "World 2",
-    "path": "folders/Objects/Level/World 2.yy",
-  }
+    "path": "folders/Objects/Level Assets/World 2.yy",
+  },
 }
