@@ -1,25 +1,31 @@
 sprite_index = spr_soldier_walk;
 g_dialog[0] = [dialog_create("Don't have anything to do")];
-g_dialog[1] = [dialog_create("The robot is busted", noone, function()
-{
-    if (!global.mrstickcutscene1)
-    {
-        global.mrstickcutscene1 = 1;
-        quick_ini_write_real(get_savefile_ini(), "cutscene", "mrstick1", 1);
-    }
-})];
+g_dialog[1] = 
+[
+	dialog_create("The robot is busted", noone, function()
+	{
+	    if (!global.mrstickcutscene1)
+	    {
+	        global.mrstickcutscene1 = 1;
+	        quick_ini_write_real(get_savefile_ini(), "cutscene", "mrstick1", 1);
+	    }
+	})
+];
 g_dialog[2] = [dialog_create("The robot has no gasoline")];
-g_dialog[3] = [dialog_create("Go right ahead", noone, function()
-{
-    if (!global.ghostsoldiercutscene)
-    {
-        global.ghostsoldiercutscene = 1;
-        quick_ini_write_real(get_savefile_ini(), "cutscene", "ghostsoldier", 1);
-    }
+g_dialog[3] = 
+[
+	dialog_create("Go right ahead", noone, function()
+	{
+	    if (!global.ghostsoldiercutscene)
+	    {
+	        global.ghostsoldiercutscene = 1;
+	        quick_ini_write_real(get_savefile_ini(), "cutscene", "ghostsoldier", 1);
+	    }
     
-    with (obj_pizzamech)
-        poweredon = 1;
-})];
+	    with (obj_pizzamech)
+	        poweredon = 1;
+	})
+];
 
 dialog_func = function()
 {

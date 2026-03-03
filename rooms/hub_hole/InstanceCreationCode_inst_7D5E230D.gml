@@ -14,6 +14,4 @@ else if (global.levelcomplete)
     scene_info = [[cutscene_save_game]];
 }
 else
-{
     scene_info = [[cutscene_wait, 20]];
-}
