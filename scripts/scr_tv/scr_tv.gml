@@ -36,7 +36,7 @@ function tv_push_prompt(_text, _type, _sprite, _scroll_speed)
         var b = [_text, _type, _sprite, _scroll_speed];
         var play = 0;
         
-        switch (arg1)
+        switch (_type)
         {
             case tvprompt.normal:
                 play = 1;
