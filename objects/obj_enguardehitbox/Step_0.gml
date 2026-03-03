@@ -9,9 +9,7 @@ y = baddieID.y + 48;
 image_xscale = baddieID.image_xscale;
 
 if (col_buffer > 0)
-{
     col_buffer--;
-}
 else if (col_buffer == 0)
 {
     col_buffer = -1;

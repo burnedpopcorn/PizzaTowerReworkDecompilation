@@ -1,8 +1,6 @@
 depth = -999;
-
-function get_player_hp()
-{
-}
+// unused
+function get_player_hp() { }
 
 player_hpmultiplier = 300;
 player_hpbase = player_hpmultiplier * 5;
@@ -41,8 +39,9 @@ vsy = -400;
 flamey = 0;
 flash = 0;
 flashed = 0;
+
 vstitle = spr_vstitle;
 playerspr = spr_vspeppino;
 playersprshadow = spr_vspeppinoshadow;
-bossspr = 1409;
+bossspr = spr_vsnoise;
 bosssprshadow = spr_vsnoiseshadow;

@@ -1,7 +1,5 @@
 if (buffer > 0)
-{
     buffer--;
-}
 else if (!expand)
 {
     expand = 1;

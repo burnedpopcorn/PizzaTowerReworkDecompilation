@@ -81,6 +81,4 @@ if (phase == 0 && attacking)
     }
 }
 else if (phase > 0)
-{
     event_inherited();
-}

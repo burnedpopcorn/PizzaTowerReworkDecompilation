@@ -59,16 +59,16 @@ targetstunnedminus[4] = 30;
 targetstunnedminus[5] = 30;
 targetstunnedminus[6] = 30;
 
-function boss_destroy(arg0)
+function boss_destroy(_boss)
 {
-    SUPER_boss_destroy(arg0);
+    SUPER_boss_destroy(_boss);
     targetstunned = 1000;
     stunned = 1000;
     global.mrstickcutscene3 = 1;
     quick_ini_write_real(get_savefile_ini(), "cutscene", "mrstick3", 1);
 }
 
-function boss_hurt(arg0, arg1)
+function boss_hurt(_hp, _boss)
 {
     if (targetstunned > 0)
     {
@@ -79,15 +79,13 @@ function boss_hurt(arg0, arg1)
             targetstunned = 1;
     }
     else
-    {
         targetstunned = 150;
-    }
     
-    SUPER_boss_hurt(arg0, arg1);
-    targetxscale = -arg1.xscale;
+    SUPER_boss_hurt(_hp, _boss);
+    targetxscale = -_boss.xscale;
 }
 
-function boss_hurt_noplayer(arg0)
+function boss_hurt_noplayer(_hp)
 {
     if (targetstunned > 0)
     {
@@ -98,23 +96,21 @@ function boss_hurt_noplayer(arg0)
             targetstunned = 1;
     }
     else
-    {
         targetstunned = 150;
-    }
     
-    SUPER_boss_hurt_noplayer(arg0);
+    SUPER_boss_hurt_noplayer(_hp);
 }
 
-function player_hurt(arg0, arg1)
+function player_hurt(_hp, _player)
 {
-    if (!arg1.inv_frames && (arg1.state != states.backbreaker || arg1.parry_inst == noone))
+    if (!_player.inv_frames && (_player.state != states.backbreaker || _player.parry_inst == noone))
     {
         hitstate = state;
         hithsp = hsp;
         hitvsp = vsp;
-        SUPER_player_hurt(arg0, arg1);
+        SUPER_player_hurt(_hp, _player);
         
-        with (arg1)
+        with (_player)
         {
             inv_frames = 1;
             alarm[1] = 15;

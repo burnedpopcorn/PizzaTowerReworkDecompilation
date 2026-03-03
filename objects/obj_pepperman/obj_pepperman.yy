@@ -1,19 +1,22 @@
 {
+  "resourceType": "GMObject",
+  "resourceVersion": "1.0",
+  "name": "obj_pepperman",
   "spriteId": {
     "name": "spr_pepperman_idle",
-    "path": "sprites/spr_pepperman_idle/spr_pepperman_idle.yy"
+    "path": "sprites/spr_pepperman_idle/spr_pepperman_idle.yy",
   },
   "solid": false,
   "visible": true,
   "managed": false,
   "spriteMaskId": {
     "name": "spr_pepperman_mask",
-    "path": "sprites/spr_pepperman_mask/spr_pepperman_mask.yy"
+    "path": "sprites/spr_pepperman_mask/spr_pepperman_mask.yy",
   },
   "persistent": false,
   "parentObjectId": {
     "name": "par_boss",
-    "path": "objects/par_boss/par_boss.yy"
+    "path": "objects/par_boss/par_boss.yy",
   },
   "physicsObject": false,
   "physicsSensor": false,
@@ -28,41 +31,14 @@
   "physicsKinematic": false,
   "physicsShapePoints": [],
   "eventList": [
-    {
-      "isDnD": false,
-      "eventNum": 0,
-      "eventType": 0,
-      "collisionObjectId": null,
-      "resourceType": "GMEvent",
-      "resourceVersion": "1.0",
-      "name": ""
-    },
-    {
-      "isDnD": false,
-      "eventNum": 0,
-      "eventType": 3,
-      "collisionObjectId": null,
-      "resourceType": "GMEvent",
-      "resourceVersion": "1.0",
-      "name": ""
-    },
-    {
-      "isDnD": false,
-      "eventNum": 0,
-      "eventType": 8,
-      "collisionObjectId": null,
-      "resourceType": "GMEvent",
-      "resourceVersion": "1.0",
-      "name": ""
-    }
+    {"resourceType":"GMEvent","resourceVersion":"1.0","name":"","isDnD":false,"eventNum":0,"eventType":0,"collisionObjectId":null,},
+    {"resourceType":"GMEvent","resourceVersion":"1.0","name":"","isDnD":false,"eventNum":0,"eventType":3,"collisionObjectId":null,},
+    {"resourceType":"GMEvent","resourceVersion":"1.0","name":"","isDnD":false,"eventNum":0,"eventType":8,"collisionObjectId":null,},
   ],
   "properties": [],
   "overriddenProperties": [],
-  "resourceType": "GMObject",
-  "resourceVersion": "1.0",
-  "name": "obj_pepperman",
   "parent": {
     "name": "Boss",
     "path": "folders/Objects/Baddie/Boss.yy",
-  }
+  },
 }

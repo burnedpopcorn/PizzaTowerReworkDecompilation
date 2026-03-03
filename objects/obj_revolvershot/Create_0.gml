@@ -3,20 +3,20 @@ dmg = 30;
 spd = 25;
 parryable = 1;
 
-function player_hurt(arg0, arg1)
+function player_hurt(_hp, _player)
 {
     if (!collisioned)
     {
-        var prevstate = arg1.state;
-        SUPER_player_hurt(arg0, arg1);
-        arg1.xscale = -image_xscale;
-        arg1.hitxscale = -image_xscale;
+        var prevstate = _player.state;
+        SUPER_player_hurt(_hp, _player);
+        _player.xscale = -image_xscale;
+        _player.hitxscale = -image_xscale;
         
         if (prevstate == states.boss_superattack)
         {
-            arg1.hithsp = 0;
-            arg1.hitvsp = 0;
-            arg1.hitstate = states.boss_superattack;
+            _player.hithsp = 0;
+            _player.hitvsp = 0;
+            _player.hitstate = states.boss_superattack;
             
             with (obj_vigilanteboss)
                 duel_buffer = duel_max + irandom(duel_random);

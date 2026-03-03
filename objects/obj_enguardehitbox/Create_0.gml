@@ -3,17 +3,17 @@ dmg = 10;
 col_buffer = 0;
 col_max = 20;
 
-function player_hurt(arg0, arg1)
+function player_hurt(_hp, _player)
 {
-    if (!collisioned && arg1.state != states.arenaround)
+    if (!collisioned && _player.state != states.arenaround)
     {
-        var _prevstate = arg1.state;
+        var _prevstate = _player.state;
         col_buffer = col_max;
-        SUPER_player_hurt(arg0, arg1);
+        SUPER_player_hurt(_hp, _player);
         
         if (_prevstate == states.knightpep)
         {
-            with (arg1)
+            with (_player)
             {
                 state = states.knightpep;
                 hsp = hithsp;

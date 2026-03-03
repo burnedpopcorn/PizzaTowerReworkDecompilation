@@ -71,15 +71,14 @@ superattack_hpthreshold = 500;
 superattack_buffer = 0;
 superattack_max = 360;
 
-function player_destroy(arg0)
-{
-    SUPER_player_destroy(arg0);
+function player_destroy(_player) {
+    SUPER_player_destroy(_player);
 }
 
-function boss_destroy(arg0)
+function boss_destroy(_player)
 {
     hitstate = states.normal;
-    SUPER_boss_destroy(arg0);
+    SUPER_boss_destroy(_player);
     
     with (obj_peppermanbrick)
         instance_destroy();
@@ -90,7 +89,7 @@ function boss_destroy(arg0)
     stunned = 1000;
 }
 
-function boss_hurt(arg0, arg1)
+function boss_hurt(_hp, _player)
 {
     if (targetstunned > 0)
     {
@@ -101,15 +100,13 @@ function boss_hurt(arg0, arg1)
             targetstunned = 1;
     }
     else
-    {
         targetstunned = 150;
-    }
     
-    SUPER_boss_hurt(arg0, arg1);
+    SUPER_boss_hurt(_hp, _player);
     targetxscale = -arg1.xscale;
 }
 
-function boss_hurt_noplayer(arg0)
+function boss_hurt_noplayer(_hp)
 {
     if (targetstunned > 0)
     {
@@ -120,19 +117,17 @@ function boss_hurt_noplayer(arg0)
             targetstunned = 1;
     }
     else
-    {
         targetstunned = 150;
-    }
     
-    SUPER_boss_hurt_noplayer(arg0);
+    SUPER_boss_hurt_noplayer(_hp);
 }
 
-function player_hurt(arg0, arg1)
+function player_hurt(_hp, _player)
 {
-    if (arg1.state != states.backbreaker || arg1.parry_inst == noone)
+    if (_player.state != states.backbreaker || _player.parry_inst == noone)
     {
         var _prevstate = state;
-        SUPER_player_hurt(arg0, arg1);
+        SUPER_player_hurt(_hp, _player);
         
         if (_prevstate == states.shoulderbash || _prevstate == states.boss_supershoulderbash || _prevstate == states.shoulder || _prevstate == states.superslam)
         {
@@ -171,7 +166,7 @@ function player_hurt(arg0, arg1)
     }
     else if (state == states.superslam)
     {
-        with (arg1)
+        with (_player)
         {
             if (state == states.hit || state == states.chainsaw)
             {

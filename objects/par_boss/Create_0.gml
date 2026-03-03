@@ -43,12 +43,12 @@ destroyed = 0;
 playerdestroyed = 0;
 colliding = 1;
 
-function SUPER_player_destroy(arg0)
+function SUPER_player_destroy(_player)
 {
-    depth = arg0.depth;
+    depth = _player.depth;
     playerdestroyed = 1;
     
-    with (arg0)
+    with (_player)
     {
         camera_zoom(1, 0.1);
         scr_soundeffect(sfx_killingblow);
@@ -84,14 +84,14 @@ function SUPER_player_destroy(arg0)
     }
 }
 
-function SUPER_boss_destroy(arg0)
+function SUPER_boss_destroy(_player)
 {
     destroyed = 1;
-    depth = arg0.depth;
+    depth = _player.depth;
     global.attackstyle = 0;
     global.savedattackstyle = 0;
     
-    with (arg0)
+    with (_player)
     {
         camera_zoom(1, 0.1);
         
@@ -146,12 +146,12 @@ function SUPER_boss_destroy(arg0)
     }
 }
 
-function SUPER_boss_hurt(arg0, arg1)
+function SUPER_boss_hurt(_hp, _player)
 {
     if (important)
-        hp -= arg0;
+        hp -= _hp;
     
-    with (arg1)
+    with (_player)
     {
         if (state == states.handstandjump)
             scr_pummel();
@@ -205,10 +205,10 @@ function SUPER_boss_hurt(arg0, arg1)
     }
 }
 
-function SUPER_boss_hurt_noplayer(arg0)
+function SUPER_boss_hurt_noplayer(_hp)
 {
     if (important)
-        hp -= arg0;
+        hp -= _hp;
     
     var lag = 8;
     
@@ -240,12 +240,12 @@ function SUPER_boss_hurt_noplayer(arg0)
     }
 }
 
-function SUPER_player_hurt(arg0, arg1)
+function SUPER_player_hurt(_hp, _player)
 {
     if (instance_exists(obj_bosscontroller))
-        obj_bosscontroller.player_hp -= arg0;
+        obj_bosscontroller.player_hp -= _hp;
     
-    with (arg1)
+    with (_player)
     {
         scr_soundeffect(sfx_killingblow);
         var lag = 8;
@@ -282,9 +282,7 @@ function SUPER_player_hurt(arg0, arg1)
                 hitstunned = 1;
         }
         else
-        {
             hitstunned = 100;
-        }
         
         hitvsp = -8;
         state = states.hit;
@@ -302,27 +300,22 @@ function SUPER_player_hurt(arg0, arg1)
     }
 }
 
-function player_destroy(arg0)
-{
-    SUPER_player_destroy(arg0);
+function player_destroy(_player) {
+    SUPER_player_destroy(_player);
 }
 
-function boss_destroy(arg0)
-{
-    SUPER_boss_destroy(arg0);
+function boss_destroy(_player) {
+    SUPER_boss_destroy(_player);
 }
 
-function player_hurt(arg0, arg1)
-{
-    SUPER_player_hurt(arg0, arg1);
+function player_hurt(_hp, _player) {
+    SUPER_player_hurt(_hp, _player);
 }
 
-function boss_hurt(arg0, arg1)
-{
-    SUPER_boss_hurt(arg0, arg1);
+function boss_hurt(_hp, _player) {
+    SUPER_boss_hurt(_hp, _player);
 }
 
-function boss_hurt_noplayer(arg0)
-{
-    SUPER_boss_hurt_noplayer(arg0);
+function boss_hurt_noplayer(_hp) {
+    SUPER_boss_hurt_noplayer(_hp);
 }

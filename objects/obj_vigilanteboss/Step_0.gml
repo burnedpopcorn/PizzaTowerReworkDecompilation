@@ -14,12 +14,12 @@ if (chooseparry_buffer > 0)
 
 if (important && honor && nexthonor && phase > 3 && state != states.boss_superattack)
 {
-    var ch = 0;
+    var ch = false;
     
     with (obj_player)
     {
         if (state == states.chainsawbump)
-            ch = 1;
+            ch = true;
     }
     
     if (instance_exists(obj_shotgunbullet) || ch)

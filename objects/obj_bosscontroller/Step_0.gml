@@ -52,9 +52,7 @@ switch (state)
         }
         
         if (playerx != 0)
-        {
             playerx += 5;
-        }
         else if (!flashed)
         {
             flash = 1;
@@ -71,13 +69,9 @@ switch (state)
         flamey -= 4;
         
         if (intro_buffer > 0)
-        {
             intro_buffer--;
-        }
         else if (use_countdown)
-        {
             state = states.arenaround;
-        }
         else
         {
             state = states.normal;
@@ -179,12 +173,12 @@ switch (state)
         }
         else
         {
-            var hit = 0;
+            var hit = false;
             
             with (obj_player)
             {
                 if (state == states.hit)
-                    hit = 1;
+                    hit = true;
             }
             
             if (!hit)

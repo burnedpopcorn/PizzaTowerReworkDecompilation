@@ -30,39 +30,33 @@ knightbuffer = 0;
 spawnpool = [obj_forknight, obj_cheeseslime];
 hitplayer = 0;
 
-function player_hurt(arg0, arg1)
+function player_hurt(_hp, _player)
 {
     var _prevstate = state;
     
     if (phase < 2)
+        SUPER_player_hurt(_hp, _player);
+    else if ((_player.state != states.backbreaker || _player.parry_inst == noone) && _player.state != states.Parry && ds_list_find_index(hitlist, _player) == -1)
     {
-        SUPER_player_hurt(arg0, arg1);
-    }
-    else if ((arg1.state != states.backbreaker || arg1.parry_inst == noone) && arg1.state != states.Parry && ds_list_find_index(hitlist, arg1) == -1)
-    {
-        ds_list_add(hitlist, arg1);
-        SUPER_player_hurt(arg0, arg1);
+        ds_list_add(hitlist, _player);
+        SUPER_player_hurt(_hp, _player);
         state = _prevstate;
         hitplayer = 1;
     }
 }
 
-function boss_hurt(arg0, arg1)
+function boss_hurt(_hp, _player)
 {
     if (phase == 0)
-    {
-        SUPER_boss_hurt(arg0, arg1);
-    }
+        SUPER_boss_hurt(_hp, _player);
     else
     {
-        var _removehp = 1;
+        var _removehp = true;
         
-        with (arg1)
+        with (_player)
         {
             if (state != states.lungeattack && state != states.knightpep)
-            {
                 scr_pummel();
-            }
             else if (state == states.knightpep && vsp > 0 && y < (other.y - 30))
             {
                 sprite_index = spr_knightpep_doublejump;
@@ -71,9 +65,7 @@ function boss_hurt(arg0, arg1)
                 movespeed = 6;
             }
             else if (state != states.lungeattack && state != states.Parry)
-            {
-                _removehp = 0;
-            }
+                _removehp = false;
             
             if (state == states.lungeattack)
                 movespeed = 4;
@@ -81,17 +73,17 @@ function boss_hurt(arg0, arg1)
         
         if (_removehp)
         {
-            hp -= arg0;
+            hp -= _hp;
             scr_soundeffect(sfx_killingblow);
         }
     }
 }
 
-function boss_hurt_noplayer(arg0)
+function boss_hurt_noplayer(_hp)
 {
     if (inv_timer <= 0)
     {
-        hp -= arg0;
+        hp -= _hp;
         inv_timer = 10;
     }
 }
