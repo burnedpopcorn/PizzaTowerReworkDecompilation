@@ -1,3 +1,4 @@
+///@description Room Doors
 savedhallwaydirection = hallwaydirection;
 savedhallway = hallway;
 savedvhallwaydirection = vhallwaydirection;

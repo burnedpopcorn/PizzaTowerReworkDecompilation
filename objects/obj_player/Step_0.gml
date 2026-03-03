@@ -1,4 +1,6 @@
-// set previous values
+///@description Resolve States
+
+// save previous values
 prevhsp = hsp;
 prevmove = move;
 prevmovespeed = movespeed;
@@ -6,7 +8,7 @@ previcemovespeed = icemovespeed;
 prevstate = state;
 prevxscale = xscale;
 
-// run state funcs
+#region Execute State Functions
 switch (state)
 {
     case states.normal:					scr_player_normal();				break;
@@ -24,6 +26,7 @@ switch (state)
     case states.hookshot:				scr_playerN_hookshot();				break;
     case states.slap:					scr_player_slap();					break;
     case states.tacklecharge:			scr_player_tacklecharge();			break;
+	
     case states.cheesepep:				scr_player_cheesepep();				break;
     case states.cheesepepjump:			scr_player_cheesepepjump();			break;
     case states.cheesepepfling:			scr_player_cheesepepfling();		break;
@@ -33,9 +36,11 @@ switch (state)
     case states.cheesepepstickup:		scr_player_cheesepepstickup();		break;
     case states.cheesepepstick:			scr_player_cheesepepstick();		break;
     case states.cheesepeplaunch:		scr_player_cheesepeplaunch();		break;
+	
     case states.boxxedpep:				scr_player_boxxedpep();				break;
     case states.boxxedpepjump:			scr_player_boxxedpepjump();			break;
     case states.boxxedpepspin:			scr_player_boxxedpepspin();			break;
+	
     case states.pistolaim:				scr_player_pistolaim();				break;
     case states.climbwall:				scr_player_climbwall();				break;
     case states.knightpepslopes:		scr_player_knightpepslopes();		break;
@@ -48,14 +53,18 @@ switch (state)
     case states.dashtumble:				scr_player_dashtumble();			break;
     case states.shoulderbash:			scr_player_shoulderbash();			break;
     case states.gottreasure:			scr_player_gottreasure();			break;
+	
     case states.knightpep:				scr_player_knightpep();				break;
     case states.knightpepattack:		scr_player_knightpepattack();		break;
     case states.knightpepbump:			scr_player_knightpepbump();			break;
+	
     case states.meteorpep:				scr_player_meteorpep();				break;
+	
     case states.bombpep:				scr_player_bombpep();				break;
     case states.bombpepup:				scr_player_bombpepup();				break;
     case states.bombpepside:			scr_player_bombpepside();			break;
     case states.bombgrab:				scr_player_bombgrab();				break;
+	
     case states.grabbing:				scr_player_grabbing();				break;
     case states.chainsawpogo:			scr_player_chainsawpogo();			break;
     case states.shotgunjump:			scr_player_shotgunjump();			break;
@@ -68,12 +77,14 @@ switch (state)
     case states.timesup:				scr_player_timesup();				break;
     case states.machroll:				scr_player_machroll();				break;
     case states.pistol:					scr_player_pistol();				break;
+	
     case states.shotgun:				scr_player_shotgun();				break;
     case states.shotguncrouch:			scr_player_shotguncrouch();			break;
     case states.shotguncrouchjump:		scr_player_shotguncrouchjump();		break;
     case states.shotgunshoot:			scr_player_shotgunshoot();			break;
     case states.shotgunfreefall:		scr_player_shotgunfreefall();		break;
     case states.shotgundash:			scr_player_shotgundash();			break;
+	
     case states.machfreefall:			scr_player_machfreefall();			break;
     case states.throwing:				scr_player_throwing();				break;
     case states.superslam:				scr_player_superslam();				break;
@@ -90,331 +101,93 @@ switch (state)
     case states.bossdefeat:				scr_player_bossdefeat();			break;
     case states.bossintro:				scr_player_bossintro();				break;
     case states.smirk:					scr_player_smirk();					break;
-    
-    case states.pizzathrow:
-        scr_player_pizzathrow();
-        break;
-    
-    case states.gameover:
-        scr_player_gameover();
-        break;
-    
-    case states.Sjumpland:
-        scr_player_Sjumpland();
-        break;
-    
-    case states.freefallprep:
-        scr_player_freefallprep();
-        break;
-    
-    case states.runonball:
-        scr_player_runonball();
-        break;
-    
-    case states.boulder:
-        scr_player_boulder();
-        break;
-    
-    case states.keyget:
-        scr_player_keyget();
-        break;
-    
-    case states.tackle:
-        scr_player_tackle();
-        break;
-    
-    case states.slipnslide:
-        scr_player_slipnslide();
-        break;
-    
-    case states.ladder:
-        scr_player_ladder();
-        break;
-    
-    case states.jump:
-        scr_player_jump();
-        break;
-    
-    case states.victory:
-        scr_player_victory();
-        break;
-    
-    case states.comingoutdoor:
-        scr_player_comingoutdoor();
-        break;
-    
-    case states.Sjump:
-        scr_player_Sjump();
-        break;
-    
-    case states.Sjumpprep:
-        scr_player_Sjumpprep();
-        break;
-    
-    case states.crouch:
-        scr_player_crouch();
-        break;
-    
-    case states.crouchjump:
-        scr_player_crouchjump();
-        break;
-    
-    case states.crouchslide:
-        scr_player_crouchslide();
-        break;
-    
-    case states.mach1:
-        scr_player_mach1();
-        break;
-    
-    case states.mach2:
-        scr_player_mach2();
-        break;
-    
-    case states.mach3:
-        scr_player_mach3();
-        break;
-    
-    case states.machslide:
-        scr_player_machslide();
-        break;
-    
-    case states.bump:
-        scr_player_bump();
-        break;
-    
-    case states.hurt:
-        scr_player_hurt();
-        break;
-    
-    case states.freefall:
-        scr_player_freefall();
-        break;
-    
-    case states.freefallland:
-        scr_player_freefallland();
-        break;
-    
-    case states.hang:
-        scr_player_hang();
-        break;
-    
-    case states.door:
-        scr_player_door();
-        break;
-    
-    case states.barrel:
-        scr_player_barrel();
-        break;
-    
-    case states.barreljump:
-        scr_player_barreljump();
-        break;
-    
-    case states.barrelslide:
-        scr_player_barrelslide();
-        break;
-    
-    case states.barrelclimbwall:
-        scr_player_barrelclimbwall();
-        break;
-    
-    case states.current:
-        scr_player_current();
-        break;
-    
-    case states.taxi:
-        scr_player_taxi();
-        break;
-    
-    case states.policetaxi:
-        scr_player_taxi();
-        break;
-    
-    case states.pogo:
-        scr_player_pogo();
-        break;
-    
-    case states.rideweenie:
-        scr_player_rideweenie();
-        break;
-    
-    case states.motorcycle:
-        scr_player_motorcycle();
-        break;
-    
-    case states.faceplant:
-        scr_player_faceplant();
-        break;
-    
-    case states.ghost:
-        scr_player_ghost();
-        break;
-    
-    case states.ghostpossess:
-        scr_player_ghostpossess();
-        break;
-    
-    case states.mort:
-        scr_player_mort();
-        break;
-    
-    case states.mortjump:
-        scr_player_mortjump();
-        break;
-    
-    case states.mortattack:
-        scr_player_mortattack();
-        break;
-    
-    case states.morthook:
-        scr_player_morthook();
-        break;
-    
-    case states.hook:
-        scr_player_hook();
-        break;
-    
-    case states.arenaintro:
-        scr_player_arenaintro();
-        break;
-    
-    case states.actor:
-        scr_player_actor();
-        break;
-    
-    case states.Parry:
-        scr_player_parry();
-        break;
-    
-    case states.golf:
-        scr_player_golf();
-        break;
-    
-    case states.tube:
-        scr_player_tube();
-        break;
-    
-    case states.pummel:
-        scr_player_pummel();
-        break;
-    
-    case states.slipbanan:
-        scr_player_slipbanan();
-        break;
-    
-    case states.bombdelete:
-        scr_player_bombdelete();
-        break;
-    
-    case states.rocket:
-        scr_player_rocket();
-        break;
-    
-    case states.rocketslide:
-        scr_player_rocketslide();
-        break;
-    
-    case states.gotoplayer:
-        scr_player_gotoplayer();
-        break;
-    
-    case states.trickjump:
-        scr_player_trickjump();
-        break;
-    
-    case states.ridecow:
-        scr_player_ridecow();
-        break;
-    
-    case states.ratmount:
-        scr_player_ratmount();
-        break;
-    
-    case states.ratmounthurt:
-        scr_player_ratmounthurt();
-        break;
-    
-    case states.ratmountjump:
-        scr_player_ratmountjump();
-        break;
-    
-    case states.ratmountattack:
-        scr_player_ratmountattack();
-        break;
-    
-    case states.ratmountspit:
-        scr_player_ratmountspit();
-        break;
-    
-    case states.ratmountclimbwall:
-        scr_player_ratmountclimbwall();
-        break;
-    
-    case states.ratmountgroundpound:
-        scr_player_ratmountgroundpound();
-        break;
-    
-    case states.ratmountbounce:
-        scr_player_ratmountbounce();
-        break;
-    
-    case states.ratmountballoon:
-        scr_player_ratmountballoon();
-        break;
-    
-    case states.ratmountgrind:
-        scr_player_ratmountgrind();
-        break;
-    
-    case states.ratmounttumble:
-        scr_player_ratmounttumble();
-        break;
-    
-    case states.ratmounttrickjump:
-        scr_player_ratmounttrickjump();
-        break;
-    
-    case states.blockstance:
-        scr_player_blockstance();
-        break;
-    
-    case states.balloon:
-        scr_player_balloon();
-        break;
-    
-    case states.debugstate:
-        scr_player_debugstate();
-        break;
-    
-    case states.trashjump:
-        scr_player_trashjump();
-        break;
-    
-    case states.trashroll:
-        scr_player_trashroll();
-        break;
-    
-    case states.stringfling:
-        scr_player_stringfling();
-        break;
-    
-    case states.stringjump:
-        scr_player_stringjump();
-        break;
-    
-    case states.noisejetpack:
-        scr_player_noisejetpack();
-        break;
-    
-    case states.spiderweb:
-        scr_player_spiderweb();
-        break;
-    
-    case states.animatronic:
-        scr_player_animatronic();
-        break;
+    case states.pizzathrow:				scr_player_pizzathrow();			break;
+    case states.gameover:				scr_player_gameover();				break;
+    case states.Sjumpland:				scr_player_Sjumpland();				break;
+    case states.freefallprep:			scr_player_freefallprep();			break;
+    case states.runonball:				scr_player_runonball();				break;
+    case states.boulder:				scr_player_boulder();				break;
+    case states.keyget:					scr_player_keyget();				break;
+    case states.tackle:					scr_player_tackle();				break;
+    case states.slipnslide:				scr_player_slipnslide();			break;
+    case states.ladder:					scr_player_ladder();				break;
+    case states.jump:					scr_player_jump();					break;
+    case states.victory:				scr_player_victory();				break;
+    case states.comingoutdoor:			scr_player_comingoutdoor();			break;
+    case states.Sjump:					scr_player_Sjump();					break;
+    case states.Sjumpprep:				scr_player_Sjumpprep();				break;
+    case states.crouch:					scr_player_crouch();				break;
+    case states.crouchjump:				scr_player_crouchjump();			break;
+    case states.crouchslide:			scr_player_crouchslide();			break;
+    case states.mach1:					scr_player_mach1();					break;
+    case states.mach2:					scr_player_mach2();					break;
+    case states.mach3:					scr_player_mach3();					break;
+    case states.machslide:				scr_player_machslide();				break;
+    case states.bump:					scr_player_bump();					break;
+    case states.hurt:					scr_player_hurt();					break;
+    case states.freefall:				scr_player_freefall();				break;
+    case states.freefallland:			scr_player_freefallland();			break;
+    case states.hang:					scr_player_hang();					break;
+    case states.door:					scr_player_door();					break;
+	
+    case states.barrel:					scr_player_barrel();				break;
+    case states.barreljump:				scr_player_barreljump();			break;
+    case states.barrelslide:			scr_player_barrelslide();			break;
+    case states.barrelclimbwall:		scr_player_barrelclimbwall();		break;
+	
+    case states.current:				scr_player_current();				break;
+    case states.taxi:					scr_player_taxi();					break;
+    case states.policetaxi:				scr_player_taxi();					break;
+    case states.pogo:					scr_player_pogo();					break;
+    case states.rideweenie:				scr_player_rideweenie();			break;
+    case states.motorcycle:				scr_player_motorcycle();			break;
+    case states.faceplant:				scr_player_faceplant();				break;
+    case states.ghost:					scr_player_ghost();					break;
+    case states.ghostpossess:			scr_player_ghostpossess();			break;
+    case states.mort:					scr_player_mort();					break;
+    case states.mortjump:				scr_player_mortjump();				break;
+    case states.mortattack:				scr_player_mortattack();			break;
+    case states.morthook:				scr_player_morthook();				break;
+    case states.hook:					scr_player_hook();					break;
+    case states.arenaintro:				scr_player_arenaintro();			break;
+    case states.actor:					scr_player_actor();					break;
+    case states.Parry:					scr_player_parry();					break;
+    case states.golf:					scr_player_golf();					break;    
+    case states.tube:					scr_player_tube();					break;    
+    case states.pummel:					scr_player_pummel();				break;    
+    case states.slipbanan:				scr_player_slipbanan();				break;    
+    case states.bombdelete:				scr_player_bombdelete();			break;    
+    case states.rocket:					scr_player_rocket();				break;    
+    case states.rocketslide:			scr_player_rocketslide();			break;    
+    case states.gotoplayer:				scr_player_gotoplayer();			break;    
+    case states.trickjump:				scr_player_trickjump();				break;    
+    case states.ridecow:				scr_player_ridecow();				break;   
+	
+    case states.ratmount:				scr_player_ratmount();				break;    
+    case states.ratmounthurt:			scr_player_ratmounthurt();			break;    
+    case states.ratmountjump:			scr_player_ratmountjump();			break;    
+    case states.ratmountattack:			scr_player_ratmountattack();		break;    
+    case states.ratmountspit:			scr_player_ratmountspit();			break;    
+    case states.ratmountclimbwall:		scr_player_ratmountclimbwall();		break;    
+    case states.ratmountgroundpound:	scr_player_ratmountgroundpound();	break;    
+    case states.ratmountbounce:			scr_player_ratmountbounce();		break;    
+    case states.ratmountballoon:		scr_player_ratmountballoon();		break;    
+    case states.ratmountgrind:			scr_player_ratmountgrind();			break;    
+    case states.ratmounttumble:			scr_player_ratmounttumble();		break;    
+    case states.ratmounttrickjump:		scr_player_ratmounttrickjump();		break;  
+	
+    case states.blockstance:			scr_player_blockstance();			break;    
+    case states.balloon:				scr_player_balloon();				break;    
+    case states.debugstate:				scr_player_debugstate();			break;    
+    case states.trashjump:				scr_player_trashjump();				break;    
+    case states.trashroll:				scr_player_trashroll();				break;    
+    case states.stringfling:			scr_player_stringfling();			break;    
+    case states.stringjump:				scr_player_stringjump();			break;    
+    case states.noisejetpack:			scr_player_noisejetpack();			break;    
+    case states.spiderweb:				scr_player_spiderweb();				break;    
+    case states.animatronic:			scr_player_animatronic();			break;
 }
+#endregion
 
 if (state != states.animatronic)
     animatronic_buffer = 360;
@@ -425,6 +198,7 @@ if (state == states.boxxedpep && grounded && vsp > 0)
 if (verticalbuffer > 0)
     verticalbuffer--;
 
+#region Slope Angles
 if (!scr_slope())
     angle = 0;
 else if (!place_meeting(x, y + 1, obj_solid))
@@ -444,7 +218,8 @@ else if (!place_meeting(x, y + 1, obj_solid))
             other.angle = -30;
     }
 }
-
+#endregion
+#region Ice Momentum
 if (grounded && vsp > 0)
     icemomentum = place_meeting(x, y + 1, obj_iceblock) || place_meeting(x, y + 1, obj_iceblockslope);
 else if (icemomentum)
@@ -470,6 +245,7 @@ if (state == states.climbwall)
 
 hsp_carry += (icedir * icemovespeed);
 icemovespeed = Approach(icemovespeed, 0, 0.1);
+#endregion
 
 if (state == states.jump || state == states.mach1 || state == states.mach2 || state == states.mach3)
     scr_do_noisejetpack();
@@ -480,6 +256,7 @@ if (walljumpbuffer > 0)
 if (grounded && vsp > 0 && state != states.noisejetpack)
     jetpackfuel = jetpackmax;
 
+#region Gustavo
 if (state == states.ratmounttrickjump || state == states.ratmount || state == states.ratmountattack || state == states.ratmountbounce || state == states.ratmountclimbwall || state == states.ratmountgroundpound || state == states.ratmounthurt || state == states.ratmountjump || state == states.ratmountspit || state == states.unused_3 || state == states.ratmountballoon || state == states.ratmounttumble || state == states.ratmountgrind)
     isgustavo = 1;
 else
@@ -492,7 +269,8 @@ if (tauntstoredisgustavo)
     if (state != states.backbreaker && state != states.Parry && state != states.graffiti)
         tauntstoredisgustavo = 0;
 }
-
+#endregion
+#region Buffers and Effects
 if (state != states.mach3)
 {
     launch = 0;
@@ -568,6 +346,7 @@ else
     
     hurt_buffer = -1;
 }
+#endregion
 
 if (room == Realtitlescreen && instance_exists(obj_mainmenuselect))
     state = states.titlescreen;
@@ -682,6 +461,7 @@ if (state != states.grabbed && state != states.hurt)
 if (state != states.freefall && (state != states.chainsaw || tauntstoredstate != states.freefall))
     freefallsmash = 0;
 
+#region Game over
 if (global.playerhealth <= 0 && state != states.gameover)
 {
     image_index = 0;
@@ -709,6 +489,7 @@ if (state == states.gameover && y > (room_height * 2))
         room = hub_reception;
     }
 }
+#endregion
 
 if (mort == 1)
 {
@@ -743,6 +524,7 @@ if (sprite_index == spr_winding && state != states.normal)
 if (state != states.grab)
     swingdingbuffer = 0;
 
+#region Set Gravity for certain states
 if (state != states.grabbing && state != states.barrel && state != states.boxxedpepspin && state != states.boxxedpepjump && state != states.tumble && state != states.ghost && state != states.ghostpossess && sprite_index != spr_player_mortjump)
     grav = 0.5;
 else if (state == states.barrel || state == states.tumble)
@@ -756,6 +538,7 @@ else if (state == states.boxxedpepjump)
 
 if (state == states.barrel && key_jump2 && !jumpstop)
     grav = 0.4;
+#endregion
 
 if (sprite_index == spr_player_idlevomit && image_index > 28 && image_index < 43)
     instance_create(x + random_range(-5, 5), y + 46, obj_vomit);
@@ -822,7 +605,7 @@ if (input_down_buffer > 0)
 if (input_buffer_walljump > 0)
     input_buffer_walljump--;
 #endregion
-
+#region Set Variables
 if (key_particles == 1)
     create_particle(x + random_range(-25, 25), y + random_range(-35, 25), particle.keyparticles, 0);
 
@@ -921,6 +704,7 @@ if (toomuchalarm1 > 0)
         toomuchalarm1 = 6;
     }
 }
+#endregion
 
 if (y > (room_height + 200) && room != custom_lvl_room && state != states.gameover && state != states.gotoplayer)
 {
@@ -943,6 +727,7 @@ if (character == "S")
         state = states.normal;
 }
 
+#region Collison Masks
 if (character != "M")
 {
     if (!place_meeting(x, y, obj_solid))
@@ -962,6 +747,7 @@ if (character == "S" && state == states.bombpep)
     mask_index = spr_player_mask;
 else if (character == "S")
     mask_index = spr_crouchmask;
+#endregion
 
 if (state == states.gottreasure || sprite_index == spr_knightpepstart || sprite_index == spr_knightpepthunder || state == states.keyget || state == states.chainsaw || state == states.door || state == states.ejected || state == states.victory || state == states.comingoutdoor || state == states.gameover || state == states.gotoplayer || state == states.policetaxi || state == states.actor)
     cutscene = 1;
@@ -983,6 +769,7 @@ if (movespeed >= 16 && !instance_exists(speedlineseffectid))
     }
 }
 
+#region Collision and Movement
 scr_collide_destructibles();
 
 if (state != states.ghostpossess && state != states.gotoplayer && state != states.debugstate && state != states.titlescreen && state != states.tube && state != states.grabbed && state != states.door && state != states.Sjump && state != states.ejected && state != states.comingoutdoor && state != states.boulder && state != states.keyget && state != states.victory && state != states.portal && state != states.timesup && state != states.gottreasure && state != states.gameover)
@@ -996,3 +783,4 @@ if (state == states.tube || state == states.gotoplayer || state == states.debugs
 
 if (state == states.boulder)
     scr_collide_player();
+#endregion
