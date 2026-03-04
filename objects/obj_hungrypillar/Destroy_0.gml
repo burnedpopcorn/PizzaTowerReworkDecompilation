@@ -44,10 +44,12 @@ if (ds_list_find_index(global.saveroom, id) == -1 && global.snickchallenge == 0)
     with (instance_create(x, y, obj_sausageman_dead))
         sprite_index = spr_hungrypillar_dead;
     
+	// start pizza time
     scr_soundeffect(sfx_killenemy);
     instance_create(x, y + 600, obj_itspizzatime);
     global.panic = 1;
     
+	#region Set Level Panic Times
     switch (room)
     {
         case entrance_10:
@@ -175,6 +177,7 @@ if (ds_list_find_index(global.saveroom, id) == -1 && global.snickchallenge == 0)
             global.seconds = 30;
             break;
     }
-    
+    #endregion
+	
     ds_list_add(global.saveroom, id);
 }

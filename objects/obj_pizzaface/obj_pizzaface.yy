@@ -37,7 +37,7 @@
   "properties": [],
   "overriddenProperties": [],
   "parent": {
-    "name": "Level Assets",
-    "path": "folders/Objects/Level Assets.yy",
+    "name": "Baddie",
+    "path": "folders/Objects/Baddie.yy",
   },
 }

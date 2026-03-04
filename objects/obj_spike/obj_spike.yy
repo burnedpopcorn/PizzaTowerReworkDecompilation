@@ -37,7 +37,7 @@
   "properties": [],
   "overriddenProperties": [],
   "parent": {
-    "name": "Blocks",
-    "path": "folders/Objects/Room Structure/Generic/Blocks.yy",
+    "name": "Generic",
+    "path": "folders/Objects/Room Structure/Generic.yy",
   },
 }

@@ -1,10 +1,8 @@
 if (spawn_buffer > 0)
-{
     spawn_buffer--;
-}
 else if (content != noone)
 {
-    var _collidewithplayer = 0;
+    var _collidewithplayer = false;
     
     with (obj_player)
     {
@@ -12,7 +10,7 @@ else if (content != noone)
         mask_index = spr_player_mask;
         
         if (place_meeting(x, y, other))
-            _collidewithplayer = 1;
+            _collidewithplayer = true;
         
         mask_index = _oldmask;
     }

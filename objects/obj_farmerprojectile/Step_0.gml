@@ -16,9 +16,7 @@ if (num > 0)
                 state = states.transitioncutscene;
                 
                 if (other.func(b, other.id))
-                {
                     t = spr_cheeseblob;
-                }
                 else
                 {
                     state = states.normal;

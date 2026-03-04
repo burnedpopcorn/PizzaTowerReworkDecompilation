@@ -8,9 +8,7 @@ if (playerid.state != states.backbreaker)
         sprite_index = spr_idle;
 }
 else
-{
     sprite_index = spr_pose;
-}
 
 if (sprite_index == spr_run && scr_solid(x, y + 1) && visible == true)
     steppy--;

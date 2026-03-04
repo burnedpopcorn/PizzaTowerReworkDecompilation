@@ -1,9 +1,7 @@
 drawing = place_meeting(x, y, obj_player);
 
 if (place_meeting(x, y, obj_player))
-{
     image_speed = 0.35;
-}
 else
 {
     image_speed = 0;

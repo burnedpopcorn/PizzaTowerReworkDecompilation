@@ -1,6 +1,6 @@
 if (state != states.robotintro && state != states.robotchase && state != states.robotroaming && !hallway && use_hallway && image_xscale == sign(other.image_xscale))
 {
-    var _destroy = 0;
+    var _destroy = false;
     
     with (obj_monstertrackingrooms)
     {
@@ -11,7 +11,7 @@ if (state != states.robotintro && state != states.robotchase && state != states.
         {
             _monsterpos.x += _dir;
             monster_dir[other.monsterid].x = _dir;
-            _destroy = 1;
+            _destroy = true;
             alarm[other.monsterid] = monster_alarm[other.monsterid];
         }
     }

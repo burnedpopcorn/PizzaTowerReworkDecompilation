@@ -32,7 +32,7 @@
   "properties": [],
   "overriddenProperties": [],
   "parent": {
-    "name": "Level Assets",
-    "path": "folders/Objects/Level Assets.yy",
+    "name": "World 3",
+    "path": "folders/Objects/Level Assets/World 3.yy",
   },
 }

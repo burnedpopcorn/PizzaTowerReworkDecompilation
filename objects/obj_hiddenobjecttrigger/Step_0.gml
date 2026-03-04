@@ -1,4 +1,4 @@
-var _sound = 0;
+var _sound = false;
 
 if (place_meeting(x, y, obj_player))
 {
@@ -6,7 +6,7 @@ if (place_meeting(x, y, obj_player))
     {
         if (!activated && trigger == other.trigger)
         {
-            _sound = 1;
+            _sound = true;
             event_user(0);
         }
     }

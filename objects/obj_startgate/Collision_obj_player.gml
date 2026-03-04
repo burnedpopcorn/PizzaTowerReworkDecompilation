@@ -1,20 +1,9 @@
 switch (targetRoom)
 {
-    case space_1:
-        global.levelcompletename = "SPACE";
-        break;
-    
-    case forest_1:
-        global.levelcompletename = "FOREST";
-        break;
-    
-    case chateau_1:
-        global.levelcompletename = "CHATEAU";
-        break;
-    
-    default:
-        global.levelcompletename = noone;
-        break;
+    case space_1: global.levelcompletename = "SPACE"; break;
+    case forest_1: global.levelcompletename = "FOREST"; break;
+    case chateau_1: global.levelcompletename = "CHATEAU"; break;
+    default: global.levelcompletename = noone; break;
 }
 
 with (obj_player1)

@@ -12,9 +12,7 @@ if (playerid.state != states.ladder && playerid.state != states.door && playerid
         space -= spaceaccel;
 }
 else
-{
     space = Approach(space, 0, spaceaccel);
-}
 
 if (dir != playerid.xscale)
     dir = playerid.xscale;

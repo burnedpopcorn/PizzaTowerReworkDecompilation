@@ -8,9 +8,7 @@ switch (state)
             state = states.gottreasure;
         
         if (cutscene_count > 0)
-        {
             cutscene_count--;
-        }
         else
         {
             with (obj_player)
@@ -56,9 +54,7 @@ switch (state)
                     }
                 }
                 else
-                {
                     instance_deactivate_object(b[1]);
-                }
             }
         }
         
@@ -83,12 +79,12 @@ switch (state)
         break;
     
     case states.arena:
-        var _doorfinish = 1;
+        var _doorfinish = true;
         
         with (obj_arenadoor)
         {
             if (!finish)
-                _doorfinish = 0;
+                _doorfinish = false;
         }
         
         if (!instance_exists(obj_baddie) && !instance_exists(obj_arena_pizzaportal) && (!instance_exists(obj_arenadoor) || _doorfinish))

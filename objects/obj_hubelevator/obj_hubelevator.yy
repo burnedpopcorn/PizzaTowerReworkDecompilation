@@ -33,7 +33,7 @@
   "properties": [],
   "overriddenProperties": [],
   "parent": {
-    "name": "Warps",
-    "path": "folders/Objects/Room Structure/Generic/Warps.yy",
+    "name": "Hub",
+    "path": "folders/Objects/Room Structure/Hub.yy",
   },
 }
