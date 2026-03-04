@@ -6,6 +6,4 @@ if (use_palette)
     shader_reset();
 }
 else
-{
     draw_self();
-}

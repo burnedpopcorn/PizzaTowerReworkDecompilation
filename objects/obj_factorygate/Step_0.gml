@@ -12,9 +12,7 @@ switch (state)
             }
         }
         else if (sprite_index == spr_arenagate_close)
-        {
             image_index = image_number - 1;
-        }
         
         break;
     

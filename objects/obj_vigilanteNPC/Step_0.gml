@@ -41,12 +41,12 @@ with (obj_player)
 
 if (waitforhurt && !instance_exists(obj_dialogcontroller))
 {
-    var b = 0;
+    var b = false;
     
     with (obj_player)
     {
         if (state == states.hurt)
-            b = 1;
+            b = true;
     }
     
     if (!b)

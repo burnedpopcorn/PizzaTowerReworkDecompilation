@@ -1,5 +1,5 @@
 prevclosed = closed;
-var _closed = 0;
+var _closed = false;
 
 if (!graffiti)
 {
@@ -7,7 +7,7 @@ if (!graffiti)
     {
         if (check_player_coop() && x > other.bbox_right)
         {
-            _closed = 1;
+            _closed = true;
             
             if (!other.closed)
                 other.closed = 1;
@@ -24,9 +24,7 @@ if (!graffiti)
     }
 }
 else
-{
     closed = 0;
-}
 
 if (prevclosed != closed)
 {

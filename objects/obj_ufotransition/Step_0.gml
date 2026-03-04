@@ -1,7 +1,5 @@
 if (touch == 0)
-{
     y += 2;
-}
 else
 {
     obj_player.sprite_index = spr_player_ufotransition;
